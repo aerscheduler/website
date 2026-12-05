@@ -112,14 +112,10 @@ export const SUPPORT_EMAIL = "support@aerscheduler.com";
  * flag that turns it on lives on the organization row in the database and is set by
  * hand when an account signs, there is no signup URL to point at, deliberately.
  *
- * Keep this list in step with the console's `web/src/lib/enterprise.ts`, which shows
- * the same four (plus SSO) to a school that lands on the API-keys screen without it.
+ * Keep this list in step with the console's `web/src/lib/entitlements.ts`. The API is not
+ * on it: since 2026-12-05 the REST API and the MCP server are included in every plan.
  */
 export const ENTERPRISE_FEATURES: { title: string; body: string; soon?: boolean }[] = [
-  {
-    title: "The AerScheduler API",
-    body: "Issue API keys and drive your schedule, fleet, and billing from your own software. Available on Enterprise only.",
-  },
   {
     title: "Custom integrations",
     body: "We build the connection into the systems you already run, instead of handing you a spec.",

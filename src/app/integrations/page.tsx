@@ -254,7 +254,7 @@ export default function IntegrationsPage() {
             </div>
           ))}
 
-          {/* The API, which is the one thing on Enterprise. */}
+          {/* The API and the MCP server, on every plan since 2026-12-05. */}
           <div className="pt-16">
             <h2 className="pb-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-black/35">Developers</h2>
             <Reveal className="grid gap-4 border-y border-black/[0.08] py-8 md:grid-cols-[0.9fr_2fr] md:gap-12">
@@ -265,18 +265,23 @@ export default function IntegrationsPage() {
                 <div>
                   <h3 className="text-xl font-semibold tracking-tight">AerScheduler API</h3>
                   <span className="mt-1 inline-block rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-semibold text-black/55">
-                    Enterprise
+                    Every plan
                   </span>
                 </div>
               </div>
               <div>
-                <p className="text-lg font-medium leading-snug tracking-tight">A documented public REST API for your own systems.</p>
+                <p className="text-lg font-medium leading-snug tracking-tight">A documented REST API, and an MCP server for AI agents.</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-black/55">
-                  Connect your school&apos;s data to your own systems. The reference is public, so you can read it before you ask for access.
+                  Connect your school&apos;s data to your own systems with an API key, or connect ChatGPT, Claude, Gemini or Cursor and let them book, look things up and set things up for you.
                 </p>
-                <Link href="/docs/api" className="mt-4 inline-flex items-center gap-1.5 text-[15px] text-black/60 hover:text-[#0b0b0d]">
-                  API reference <span aria-hidden>→</span>
-                </Link>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  <Link href="/mcp" className="inline-flex items-center gap-1.5 text-[15px] text-black/60 hover:text-[#0b0b0d]">
+                    MCP server <span aria-hidden>→</span>
+                  </Link>
+                  <Link href="/docs/api" className="inline-flex items-center gap-1.5 text-[15px] text-black/60 hover:text-[#0b0b0d]">
+                    API reference <span aria-hidden>→</span>
+                  </Link>
+                </div>
               </div>
             </Reveal>
           </div>

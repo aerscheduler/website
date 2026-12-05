@@ -1177,7 +1177,7 @@ export const FEATURE_LANDING: Partial<Record<FeatureSlug, FeatureLanding>> = {
       },
       {
         q: "Is there an API?",
-        a: "Yes, a documented REST API, available on the Enterprise plan.",
+        a: "Yes, a documented REST API and an MCP server for AI agents, both on every plan.",
       },
     ],
     ctaTitle: "Connect Stripe, your calendar and QuickBooks",

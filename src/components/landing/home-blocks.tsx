@@ -377,9 +377,9 @@ export function PricingBand({
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-sm">
-              <span className="text-white/60">API access and custom integrations</span>
-              <Link href="/pricing" className="inline-flex items-center gap-1 font-semibold text-white hover:underline">
-                See Enterprise
+              <span className="text-white/60">Use it from ChatGPT, Claude or Gemini</span>
+              <Link href="/mcp" className="inline-flex items-center gap-1 font-semibold text-white hover:underline">
+                MCP server
                 <ChevronRight className="size-3.5" />
               </Link>
             </div>

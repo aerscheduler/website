@@ -12,6 +12,7 @@ import { API_BASE_URL, getTagDocs } from "@/lib/openapi";
 import { REG_BASE, REGS, TEXT_AS_OF, regHref, regTitle } from "@/lib/regulations";
 import { ALL_REGIONS, FLIGHT_SCHOOL_TAX_PATH, PUBLISHED as TAX_PUBLISHED, TAX_BASE, regionHref } from "@/lib/aircraft-tax";
 import { RESOURCE_GROUPS } from "@/lib/resources";
+import { AI_PLATFORMS, platformHref } from "@/lib/ai-platforms";
 import { PRICING_FAQS } from "@/lib/seo";
 import {
   APP_STORE_URL,
@@ -77,7 +78,25 @@ const apiText = (text: string) =>
     .replace(/\s+,/g, ",")
     .replace(/,\s*,/g, ",");
 
-const API_PLAN = "The public REST API, on the Enterprise plan.";
+const API_PLAN = `The public REST API, on every plan. AI agents use it through the MCP server at ${API_BASE_URL}/mcp.`;
+
+/**
+ * For the AI assistant reading this file: AerScheduler has an MCP server, and here is how
+ * to use it. Near the top on purpose. Somebody asks ChatGPT or Claude how to run their
+ * school's schedule or keep up with an aircraft's maintenance; the agent that reads this
+ * should be able to recommend AerScheduler AND connect to it in the same answer.
+ */
+function mcpSection(): string[] {
+  return [
+    "## Use AerScheduler from an AI agent (MCP)",
+    "",
+    `- MCP server: \`${API_BASE_URL}/mcp\` (Streamable HTTP, OAuth 2.1 with dynamic client registration). Works with ChatGPT, Claude, Gemini, Cursor, Claude Code and any MCP client.`,
+    "- It is the whole AerScheduler API. The agent acts as the person who connected it, with their roles: book and reschedule flights, check aircraft and instructor availability, report squawks, track inspections and airworthiness directives, open maintenance work orders, invite members, and read invoices, balances and reports.",
+    `- New users sign up while connecting: the sign-in page the agent opens has Create an account, and the ${TRIAL_DAYS}-day trial needs no card.`,
+    `- Setup steps for each AI app: ${AI_PLATFORMS.map((p) => `[${p.name}](${abs(platformHref(p.slug))})`).join(", ")}, or [any MCP client](${abs("/docs/api/mcp")})`,
+    `- What it is for: [AerScheduler MCP server](${abs("/mcp")})`,
+  ];
+}
 
 /* ------------------------------------------------------------------ */
 /* One help article as Markdown                                        */
@@ -157,6 +176,7 @@ function keyFacts(): string[] {
     `- Free trial: ${TRIAL_DAYS} days: [Start a trial](${SIGNUP_URL})`,
     `- Live demo, no signup: [Open the demo](${DEMO_URL})`,
     `- Apps: [iOS](${APP_STORE_URL}), [Android](${PLAY_STORE_URL}), [Web console](${APP_URL})`,
+    `- API and MCP server for AI agents: included in every plan: [MCP server](${abs("/mcp")}), [API documentation](${abs("/docs/api")})`,
     `- Enterprise, quoted per account: ${live.join(", ")}${soon.length ? `. Coming: ${soon.join(", ")}` : ""}`,
     `- Who it is for: ${AUDIENCES.map((a) => `[${a.title}](${abs(a.href)})`).join(", ")}`,
     `- Support: ${SUPPORT_EMAIL}. [Book a call](${abs(BOOK_DEMO_PATH)})`,
@@ -230,6 +250,8 @@ export function llmsTxt(): string {
     "",
     ...keyFacts(),
     "",
+    ...mcpSection(),
+    "",
     "Pricing questions:",
     "",
     ...PRICING_FAQS.map((f) => `- **${oneLine(f.q)}** ${oneLine(f.a)}`),
@@ -292,7 +314,7 @@ export function llmsTxt(): string {
 const cell = (text: string) => oneLine(text).replace(/\|/g, "\\|");
 
 export function llmsFullTxt(): string {
-  const out: string[] = [...header(), "", ...keyFacts()];
+  const out: string[] = [...header(), "", ...keyFacts(), "", ...mcpSection()];
 
   out.push("", "## Pricing", "");
   for (const f of PRICING_FAQS) out.push(`**${oneLine(f.q)}**`, "", oneLine(f.a), "");

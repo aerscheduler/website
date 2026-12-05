@@ -321,8 +321,8 @@ export default function ResourcesPage() {
             Developers
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            A documented REST API over the schedule, the fleet and billing,
-            available on the Enterprise plan.
+            A documented REST API over the schedule, the fleet and billing, and
+            an MCP server so AI agents can use it. Both on every plan.
           </p>
           <div className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
             {DEVELOPER_LINKS.map((item) => (

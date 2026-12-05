@@ -53,6 +53,35 @@ export const config = {
    * Every real page, and nothing else. Skipping `_next`, the API routes and anything
    * with a file extension keeps this off the hot path for hashed assets, images and
    * the sitemap, which have no consent banner to inform.
+   *
+   * And only for a visitor it can still tell something. Vercel bills every request
+   * this runs on, and it used to run on every page view by every crawler: about
+   * 240,000 a day in November 2026, almost all of it bots reading the AD library.
+   * The `missing` conditions are evaluated by Vercel's router BEFORE the function is
+   * invoked, so a request that already carries the country cookie, or that comes from
+   * a crawler, never starts it at all.
+   *
+   * What a skipped request loses is the trailing-slash redirect above. A crawler or a
+   * returning visitor on `/pricing/` gets the page rather than a 308; every page names
+   * its canonical URL, so search engines still index one address.
    */
-  matcher: ["/((?!api|ingest|_next/static|_next/image|.*\\.[\\w]+$).*)"],
+  matcher: [
+    {
+      source: "/((?!api|ingest|_next/static|_next/image|.*\\.[\\w]+$).*)",
+      missing: [
+        // COUNTRY_COOKIE, spelled out: Next reads this config at build time and ignores
+        // anything that is not a literal.
+        { type: "cookie", key: "aer_country" },
+        // Crawlers and link unfurlers, which never run the consent banner. Character
+        // classes because a JS regex string has no case-insensitive flag here. "bot"
+        // covers GPTBot, ClaudeBot, Googlebot, bingbot, OAI-SearchBot, Amazonbot, CCBot,
+        // Applebot; the rest name the ones that do not say bot.
+        {
+          type: "header",
+          key: "user-agent",
+          value: ".*([Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|meta-external|meta-webindexer|facebookexternalhit|[Pp]erplexity|ChatGPT-User|Claude-User|[Hh]eadless).*",
+        },
+      ],
+    },
+  ],
 };

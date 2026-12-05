@@ -404,6 +404,8 @@ const PAGE_META = {
   "/product": { group: "Pages", title: "Product overview" },
   "/features": { group: "Features", title: "All features" },
   "/integrations": { group: "Features", title: "Integrations" },
+  "/mcp": { group: "Features", title: "MCP server for AI agents" },
+  "/docs/api/mcp": { group: "API reference", title: "Connect an AI agent (MCP)" },
   "/app": { group: "Pages", title: "iPhone app" },
   "/demo": { group: "Pages", title: "Live demo" },
   "/book-a-demo": { group: "Pages", title: "Book a demo" },
@@ -547,6 +549,23 @@ const interpolate = (text) =>
         body: "",
       });
     }
+  }
+}
+
+// One page per AI app (/mcp/[platform]), expanded from its registry like the tax pages.
+{
+  const { AI_PLATFORMS, platformHref } = await import(pathToFileURL(path.join(root, "src", "content", "ai-platforms", "registry.mjs")).href);
+  for (const p of AI_PLATFORMS) {
+    push({
+      id: `mcp:${p.slug}`,
+      type: "feature",
+      title: `AerScheduler in ${p.name}`,
+      href: platformHref(p.slug),
+      path: ["Features", "MCP server"],
+      description: p.summary,
+      keywords: `${p.name} ${p.maker} mcp connector ai agent assistant chatgpt claude gemini`,
+      body: p.steps.join(" "),
+    });
   }
 }
 
@@ -752,7 +771,7 @@ for (const route of routes) {
     continue;
   }
 
-  const type = meta.group === "Guides" ? "guide" : meta.group === "Features" ? "feature" : "page";
+  const type = meta.group === "Guides" ? "guide" : meta.group === "Features" ? "feature" : meta.group === "API reference" ? "api" : "page";
   push({
     id: `page:${route}`,
     type,

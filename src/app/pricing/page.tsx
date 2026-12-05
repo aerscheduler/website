@@ -242,8 +242,8 @@ export default function PricingPage() {
                 at ${PRICE_PER_AIRCRAFT} per aircraft
               </h2>
               <p className="text-lg leading-relaxed text-black/60 sm:text-xl md:pt-2">
-                No tiers and no modules to unlock. The only thing on Enterprise is
-                the public API and the work that comes with it.
+                No tiers and no modules to unlock. The API and the MCP server for
+                AI agents are included too.
               </p>
             </Reveal>
             <RevealGroup className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -328,9 +328,9 @@ export default function PricingPage() {
               for larger operations
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-black/60">
-              For larger fleets and multi-location operations that need our API,
-              their own integrations and a person to call. Tell us your fleet size
-              and what you need to connect, and we come back with a number.
+              For larger fleets and multi-location operations that want their own
+              integrations built for them and a person to call. Tell us your fleet
+              size and what you need to connect, and we come back with a number.
             </p>
             {/* Enterprise is quoted per account, so this button opens a calendar:
                 a school at this size wants a time and a name, not a reply tomorrow. */}

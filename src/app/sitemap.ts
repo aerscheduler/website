@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { FEATURE_LIST } from "@/lib/features";
 import { COMPETITOR_LIST, competitorHref } from "@/lib/competitors";
 import { apiDocRoutes } from "@/lib/developers";
+import { AI_PLATFORMS, platformHref } from "@/lib/ai-platforms";
 import { docRoutes } from "@/lib/docs";
 import { PARTS_WITH_PAGES, REG_BASE, REGS, TEXT_AS_OF, partHref, regHref } from "@/lib/regulations";
 import { ALL_REGIONS, COUNTRY_LIST, FLIGHT_SCHOOL_TAX_PATH, PUBLISHED as TAX_PUBLISHED, TAX_BASE, countryHref, lastChecked, regionHref } from "@/lib/aircraft-tax";
@@ -23,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/product", priority: 0.9, changeFrequency: "monthly" },
     { path: "/app", priority: 0.9, changeFrequency: "monthly" },
     { path: "/integrations", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/mcp", priority: 0.85, changeFrequency: "monthly" },
     { path: "/login", priority: 0.85, changeFrequency: "monthly" },
     { path: "/resources", priority: 0.85, changeFrequency: "weekly" },
     {
@@ -139,6 +141,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/docs/api" ? 0.85 : 0.7,
   }));
 
+  // One page per AI app under /mcp, from the registry, so a new app is listed by adding it there.
+  const aiPlatformEntries: MetadataRoute.Sitemap = AI_PLATFORMS.map((p) => ({
+    url: `${SITE_URL}${platformHref(p.slug)}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
   // Help documentation: the hub, one page per section, one per article. Like the
   // API reference these are generated from the registry rather than listed by
   // hand, so a new article is submitted the moment it is routed. Listing docs
@@ -196,6 +206,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...featureRoutes,
     ...compareEntries,
     ...apiDocEntries,
+    ...aiPlatformEntries,
     ...helpDocEntries,
   ];
 }

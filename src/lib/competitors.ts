@@ -185,7 +185,7 @@ const PROOF_REALTIME: CompareProof = {
  * - **Running in parallel** needs nothing from us: two systems, no integration.
  * - **CSV export** is real. The report engine serialises to CSV for ordinary
  *   users (`server/src/routes/reports/engine.routes.ts`). Note it says reports,
- *   not "all your data", because the public API is Enterprise-only.
+ *   not "all your data". (The public API was Enterprise-only until 2026-12-05.)
  *
  * `{name}` is substituted with the competitor's own name by `compare-page.tsx`.
  */
@@ -346,7 +346,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ],
       [
         "API",
-        "A documented public REST API on the Enterprise plan.",
+        "A documented public REST API and an MCP server for AI agents, on every plan.",
         "A custom API, enabled case by case.",
         "Connecting",
       ],
@@ -492,7 +492,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ],
       [
         "API",
-        "A documented public REST API on the Enterprise plan.",
+        "A documented public REST API and an MCP server for AI agents, on every plan.",
         "By arrangement: contact them.",
         "Connecting",
       ],
@@ -616,7 +616,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ],
       [
         "Integrations",
-        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API on the Enterprise plan.",
+        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API and an MCP server for AI agents, on every plan.",
         "Not published",
         "Connecting",
       ],
@@ -754,7 +754,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ],
       [
         "Integrations",
-        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API on the Enterprise plan.",
+        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API and an MCP server for AI agents, on every plan.",
         "QuickBooks through the Financial Module, and an Integration Module add-on",
         "Connecting",
       ],
@@ -885,7 +885,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ],
       [
         "Integrations",
-        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API on the Enterprise plan.",
+        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API and an MCP server for AI agents, on every plan.",
         "Not published",
         "Reports and integrations",
       ],
@@ -1119,7 +1119,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ],
       [
         "Integrations",
-        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API on the Enterprise plan.",
+        "Stripe, Google Calendar and QuickBooks Online, plus a public REST API and an MCP server for AI agents, on every plan.",
         "iCalendar feed",
         "Connecting",
       ],

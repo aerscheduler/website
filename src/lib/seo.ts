@@ -144,11 +144,11 @@ export const PRICING_FAQS = [
   },
   {
     q: "What is on the Enterprise plan?",
-    a: "Enterprise adds the AerScheduler REST API (your own API keys), custom integrations we build for you, live training for your team, and dedicated support. Single sign-on is coming. It is priced per account rather than per aircraft, so get in touch and we will quote it.",
+    a: "Enterprise adds custom integrations we build for you, live training for your team, and dedicated support. Single sign-on is coming. It is priced per account rather than per aircraft, so get in touch and we will quote it.",
   },
   {
     q: "Can I use the API on the standard plan?",
-    a: "No. API keys are an Enterprise feature. Everything else, scheduling, billing, maintenance, training records, reports, the iOS and Android apps, is included in the standard per-aircraft price.",
+    a: "Yes. The REST API and the MCP server, which lets ChatGPT, Claude, Gemini or Cursor work in AerScheduler for you, are included in every plan with no per-call charge.",
   },
   {
     q: "What about Google Calendar or QuickBooks?",

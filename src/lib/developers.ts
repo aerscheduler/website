@@ -13,9 +13,14 @@ import type { ResourceLink } from "@/lib/resources";
  */
 export const DEVELOPER_LINKS: ResourceLink[] = [
   {
+    href: "/mcp",
+    label: "MCP server for AI agents",
+    description: "Use AerScheduler from ChatGPT, Claude, Gemini or Cursor.",
+  },
+  {
     href: "/docs/api",
     label: "API documentation",
-    description: `${endpointCount()} REST endpoints, on the Enterprise plan.`,
+    description: `${endpointCount()} REST endpoints, on every plan.`,
   },
   {
     href: "/docs/api/reservations",
@@ -37,5 +42,6 @@ export const DEVELOPER_LINKS: ResourceLink[] = [
 /** Every reference page, for the sitemap and the docs index. */
 export const apiDocRoutes = (): string[] => [
   "/docs/api",
+  "/docs/api/mcp",
   ...getTagDocs().map((tag) => `/docs/api/${tag.slug}`),
 ];

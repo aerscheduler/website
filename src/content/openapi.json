@@ -4,7 +4,7 @@
     "title": "AerScheduler API",
     "version": "1.0.0",
     "summary": "Schedule aircraft, close out flights, and bill for them , from your own software.",
-    "description": "The AerScheduler REST API. Schedule aircraft, close flights out, invoice them, and pull the numbers back , from your own software.\n\n## Getting started\n\n**The API is part of the Enterprise plan.** API keys can only be created, and only\nwork, for an organization on Enterprise. If **Settings → API keys** is not in your\nconsole, that is why , talk to us at https://www.aerscheduler.com/contact and we will turn it on.\n\n**The API is used with an API key**, and only with an API key.\n\nCreate one in the web console at **Settings → API keys**. Give it a name you'll\nrecognise and tick the roles it needs. The secret is shown once, at that moment,\nand is never retrievable again , we store only a hash.\n\nThe roles a key may hold are `admin`, `dispatcher`, `instructor`, `student`,\n`renter` and `technician`. `owner` cannot be granted to a key. Give a key the\nleast it needs , one that reads the schedule is a `dispatcher`, not an\n`admin` , because every permission rule that applies to a person holding those\nroles applies to the key.\n\nRevoking is in the same place, and takes effect on the very next request.\n\n**Key management is deliberately absent from the reference below**, and that is\nnot an oversight. `/apiKeys` is the one part of this API a key cannot use: a key\ncannot create, list or revoke a key, even one holding the admin role. If it\ncould, a single leaked key would be a permanent foothold , you revoke it and\nwhatever took it has already issued itself three more. So those routes answer\n403 to a key, and documenting them beside endpoints that work would be a trap.\nEverything in the reference works with the credential this page tells you to use.\n\nEverything after that , every request your software makes , uses the key:\n\n```bash\nexport AERSCHEDULER_KEY=ask_live_…\n\ncurl -s https://api.aerscheduler.com/resources/aircraft \\\n  -H \"Authorization: Bearer $AERSCHEDULER_KEY\"\n```\n\nThat is the whole setup. There is no sign-in step and no token to refresh: a key\nis a long-lived credential you store once, and it keeps working until you revoke\nit or its expiry passes.\n\nKeys carry **roles**, so a key is scoped to what it actually needs. A key that\nreads the schedule should be a `dispatcher`, not an `admin`. Every permission\nrule that applies to a person holding those roles applies to the key.\n\nCreating and revoking keys requires a signed-in administrator , a key cannot mint\nanother key, so a leaked key cannot issue itself replacements.\n\n## Conventions\n\nEvery one of these holds across the whole API, so you can write one client wrapper and stop thinking about it:\n\n- **Responses are wrapped.** A body-bearing success is `{ \"data\": … }`. An error is `{ \"message\": \"…\" }`, and the message is written to be safe to show a user. A few endpoints noted individually break this: `/health`, the CSV export, and the OAuth redirects.\n- **Status codes mean what they say.** `200` read or update, `201` created, `204` done with nothing to return, `400` your request was wrong, `401` sign in again, `403` signed in but not allowed, `404` no such thing, `429` slow down.\n- **`401` and `403` are different.** `401` means the token is dead , get a new one. `403` means the token is fine and the answer is still no; retrying will not help.\n- **Collections are `GET /thing`, items are `GET /thing/{id}`.** Create is `POST` to the collection, update is `PATCH` to the item, delete is `DELETE` on the item. Where a resource deviates, the endpoint says so.\n- **Your organization is implied.** The token carries it. You never pass an organization id, and you can never read another organization's records.\n- **Ids are integers** and stable for the life of the record.\n- **Money is in cents**, as an integer. Never a float.\n\n## Time zones\n\nScheduling is anchored to the **airport's** time zone, not the caller's device. A booking made at 7am at the field is 7am at the field regardless of where the person making it happens to be.\n\nIn practice that means: send `start` and `end` with an **explicit UTC offset or `Z`**. A bare local datetime like `2026-08-04T15:00:00` is rejected , it would be read in the server's zone and silently book a different instant than the person picked. Send `timeZoneName` (an IANA zone) alongside so the booking knows which zone it was made in.\n\n## Reservation types\n\nWhich `type` a caller may create depends on the roles they hold. Roles are additive: an instructor who is also a technician may create both sets.\n\n| Role | May create |\n|---|---|\n| owner, admin, dispatcher | solo, dual, ground, guest, sim, rental, maintenance |\n| instructor | solo, dual, ground, guest, sim |\n| student | solo, dual, ground, sim |\n| renter | rental |\n| technician | maintenance |\n\n## Rate limits\n\nLimits are applied per signed-in account, not per IP, so a whole organization behind one office address does not share one budget.\n\n| | Limit |\n|---|---|\n| Per account | 300 requests/minute, 5,000/hour |\n| Unauthenticated | 100 requests per 5 minutes, per IP |\n| Unauthenticated endpoints | Tighter still, and limited per IP |\n\nEvery response carries `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset`. A `429` carries `Retry-After` in seconds , honour it rather than retrying on a fixed interval.\n\n## Pagination\n\n**Every list is capped at 1,000 rows**, whether or not you ask for a limit. Pass `limit` and `offset` to page:\n\n```\nGET /reservations?startDate=…&endDate=…&limit=100&offset=200\n```\n\nEvery list response carries a `pagination` object beside `data`:\n\n```json\n{\n  \"data\": [ … ],\n  \"pagination\": { \"total\": 7823, \"limit\": 1000, \"offset\": 0, \"returned\": 1000, \"hasMore\": true }\n}\n```\n\n- `total` , how many there are in all, before the page was taken.\n- `returned` , how many are in `data` right now.\n- `hasMore` , whether another page exists. **Check it.** It is how you find out a collection is bigger than one page, and some of ours are: our largest organization has over 7,000 reservations.\n\nAsking for more than 1,000 gives you 1,000 rather than an error, so you never need to know the ceiling to write a working request. `offset` past the end returns an empty `data` and `hasMore: false`.\n\nCursor pagination is coming and will be additive , `limit`/`offset` will keep working.\n\n### Ordering\n\n`sort` names a field to order by, as a dot path into the row, and `order` is `asc` (the default) or `desc`:\n\n```\nGET /invoices?sort=total&order=desc&limit=50\n```\n\n**Sort here rather than after you receive the page.** Ordering is applied to the whole collection before the page is cut, so `sort=total&order=desc&limit=50` gives you the fifty largest invoices. Sorting the page yourself orders the fifty rows you happen to be holding, which is a different , and usually wrong , answer.\n\nNumbers order as numbers and ISO timestamps as instants, so `total` does not put `1000` before `90`. Empty values sort last in both directions: an invoice with no `paidAt` is not the most recent payment. Ties keep the endpoint's own order, so paging a sort by a coarse field like status will not skip or repeat rows.\n\nOmit `sort` and you get the order the endpoint has always used.\n\n## Versioning\n\n**The unprefixed paths are v1.** `https://api.aerscheduler.com/reservations` is the v1 reservations endpoint; there is no `/v1/` to add and adding one will 404. That is deliberate , a version segment you never change is decoration, and we would rather not pretend.\n\nThis document describes **v1.0.0**, which you can read at `info.version` in the spec.\n\n**What can change under you, without notice:**\n\n- New endpoints.\n- New fields on an existing response.\n- New optional request parameters.\n- New values in an enum you are already handling.\n\nSo parse leniently: ignore fields you do not recognise, and do not assume an enum is closed. An integration that breaks when we add a field is an integration that will break.\n\n**What will never change within v1:**\n\n- An endpoint disappearing, or moving.\n- A field disappearing from a response, or changing type.\n- A previously optional request parameter becoming required.\n- A success status code changing.\n\nAnything in that second list means **v2**, which would be served alongside v1 at `/v2/…` rather than replacing it. You would get notice by email before it existed, and v1 would keep working for a stated period afterwards , we are not going to break a customer's software to save ourselves a route table.\n\n**Deprecations** are announced in the changelog and carry a `Deprecation` header on the affected endpoint before anything is removed.",
+    "description": "The AerScheduler REST API. Schedule aircraft, close flights out, invoice them, and pull the numbers back , from your own software.\n\n## Getting started\n\n**The API is included in every AerScheduler plan.** Any administrator can create a\nkey in **Settings → API keys**.\n\n**Using an AI agent? Connect it to the MCP server instead:** `https://api.aerscheduler.com/mcp`.\nThe MCP server is this same API: every operation in the reference below is available to\nthe agent under the same operationId, and it signs in as you over OAuth, so it can do\nwhat you can do in AerScheduler and nothing more. Setup for ChatGPT, Claude, Gemini and\nCursor is at https://www.aerscheduler.com/docs/api/mcp. An API key works there too, for an\nagent you run yourself.\n\n**The API is used with an API key**, and only with an API key.\n\nCreate one in the web console at **Settings → API keys**. Give it a name you'll\nrecognise and tick the roles it needs. The secret is shown once, at that moment,\nand is never retrievable again , we store only a hash.\n\nThe roles a key may hold are `admin`, `dispatcher`, `instructor`, `student`,\n`renter` and `technician`. `owner` cannot be granted to a key. Give a key the\nleast it needs , one that reads the schedule is a `dispatcher`, not an\n`admin` , because every permission rule that applies to a person holding those\nroles applies to the key.\n\nRevoking is in the same place, and takes effect on the very next request.\n\n**Key management is deliberately absent from the reference below**, and that is\nnot an oversight. `/apiKeys` is the one part of this API a key cannot use: a key\ncannot create, list or revoke a key, even one holding the admin role. If it\ncould, a single leaked key would be a permanent foothold , you revoke it and\nwhatever took it has already issued itself three more. So those routes answer\n403 to a key, and documenting them beside endpoints that work would be a trap.\nEverything in the reference works with the credential this page tells you to use.\n\nEverything after that , every request your software makes , uses the key:\n\n```bash\nexport AERSCHEDULER_KEY=ask_live_…\n\ncurl -s https://api.aerscheduler.com/resources/aircraft \\\n  -H \"Authorization: Bearer $AERSCHEDULER_KEY\"\n```\n\nThat is the whole setup. There is no sign-in step and no token to refresh: a key\nis a long-lived credential you store once, and it keeps working until you revoke\nit or its expiry passes.\n\nKeys carry **roles**, so a key is scoped to what it actually needs. A key that\nreads the schedule should be a `dispatcher`, not an `admin`. Every permission\nrule that applies to a person holding those roles applies to the key.\n\nCreating and revoking keys requires a signed-in administrator , a key cannot mint\nanother key, so a leaked key cannot issue itself replacements.\n\n## Conventions\n\nEvery one of these holds across the whole API, so you can write one client wrapper and stop thinking about it:\n\n- **Responses are wrapped.** A body-bearing success is `{ \"data\": … }`. An error is `{ \"message\": \"…\" }`, and the message is written to be safe to show a user. A few endpoints noted individually break this: `/health`, the CSV export, and the OAuth redirects.\n- **Status codes mean what they say.** `200` read or update, `201` created, `204` done with nothing to return, `400` your request was wrong, `401` sign in again, `403` signed in but not allowed, `404` no such thing, `429` slow down.\n- **`401` and `403` are different.** `401` means the token is dead , get a new one. `403` means the token is fine and the answer is still no; retrying will not help.\n- **Collections are `GET /thing`, items are `GET /thing/{id}`.** Create is `POST` to the collection, update is `PATCH` to the item, delete is `DELETE` on the item. Where a resource deviates, the endpoint says so.\n- **Your organization is implied.** The token carries it. You never pass an organization id, and you can never read another organization's records.\n- **Ids are integers** and stable for the life of the record.\n- **Money is in cents**, as an integer. Never a float.\n\n## Time zones\n\nScheduling is anchored to the **airport's** time zone, not the caller's device. A booking made at 7am at the field is 7am at the field regardless of where the person making it happens to be.\n\nIn practice that means: send `start` and `end` with an **explicit UTC offset or `Z`**. A bare local datetime like `2026-08-04T15:00:00` is rejected , it would be read in the server's zone and silently book a different instant than the person picked. Send `timeZoneName` (an IANA zone) alongside so the booking knows which zone it was made in.\n\n## Reservation types\n\nWhich `type` a caller may create depends on the roles they hold. Roles are additive: an instructor who is also a technician may create both sets.\n\n| Role | May create |\n|---|---|\n| owner, admin, dispatcher | solo, dual, ground, guest, sim, rental, maintenance |\n| instructor | solo, dual, ground, guest, sim |\n| student | solo, dual, ground, sim |\n| renter | rental |\n| technician | maintenance |\n\n## Rate limits\n\nLimits are applied per signed-in account, not per IP, so a whole organization behind one office address does not share one budget.\n\n| | Limit |\n|---|---|\n| Per account | 300 requests/minute, 5,000/hour |\n| Unauthenticated | 100 requests per 5 minutes, per IP |\n| Unauthenticated endpoints | Tighter still, and limited per IP |\n\nEvery response carries `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset`. A `429` carries `Retry-After` in seconds , honour it rather than retrying on a fixed interval.\n\n## Pagination\n\n**Every list is capped at 1,000 rows**, whether or not you ask for a limit. Pass `limit` and `offset` to page:\n\n```\nGET /reservations?startDate=…&endDate=…&limit=100&offset=200\n```\n\nEvery list response carries a `pagination` object beside `data`:\n\n```json\n{\n  \"data\": [ … ],\n  \"pagination\": { \"total\": 7823, \"limit\": 1000, \"offset\": 0, \"returned\": 1000, \"hasMore\": true }\n}\n```\n\n- `total` , how many there are in all, before the page was taken.\n- `returned` , how many are in `data` right now.\n- `hasMore` , whether another page exists. **Check it.** It is how you find out a collection is bigger than one page, and some of ours are: our largest organization has over 7,000 reservations.\n\nAsking for more than 1,000 gives you 1,000 rather than an error, so you never need to know the ceiling to write a working request. `offset` past the end returns an empty `data` and `hasMore: false`.\n\nCursor pagination is coming and will be additive , `limit`/`offset` will keep working.\n\n### Ordering\n\n`sort` names a field to order by, as a dot path into the row, and `order` is `asc` (the default) or `desc`:\n\n```\nGET /invoices?sort=total&order=desc&limit=50\n```\n\n**Sort here rather than after you receive the page.** Ordering is applied to the whole collection before the page is cut, so `sort=total&order=desc&limit=50` gives you the fifty largest invoices. Sorting the page yourself orders the fifty rows you happen to be holding, which is a different , and usually wrong , answer.\n\nNumbers order as numbers and ISO timestamps as instants, so `total` does not put `1000` before `90`. Empty values sort last in both directions: an invoice with no `paidAt` is not the most recent payment. Ties keep the endpoint's own order, so paging a sort by a coarse field like status will not skip or repeat rows.\n\nOmit `sort` and you get the order the endpoint has always used.\n\n## Versioning\n\n**The unprefixed paths are v1.** `https://api.aerscheduler.com/reservations` is the v1 reservations endpoint; there is no `/v1/` to add and adding one will 404. That is deliberate , a version segment you never change is decoration, and we would rather not pretend.\n\nThis document describes **v1.0.0**, which you can read at `info.version` in the spec.\n\n**What can change under you, without notice:**\n\n- New endpoints.\n- New fields on an existing response.\n- New optional request parameters.\n- New values in an enum you are already handling.\n\nSo parse leniently: ignore fields you do not recognise, and do not assume an enum is closed. An integration that breaks when we add a field is an integration that will break.\n\n**What will never change within v1:**\n\n- An endpoint disappearing, or moving.\n- A field disappearing from a response, or changing type.\n- A previously optional request parameter becoming required.\n- A success status code changing.\n\nAnything in that second list means **v2**, which would be served alongside v1 at `/v2/…` rather than replacing it. You would get notice by email before it existed, and v1 would keep working for a stated period afterwards , we are not going to break a customer's software to save ourselves a route table.\n\n**Deprecations** are announced in the changelog and carry a `Deprecation` header on the affected endpoint before anything is removed.",
     "contact": {
       "name": "AerScheduler support",
       "email": "support@aerscheduler.com",
@@ -7011,7 +7011,7 @@
           {
             "name": "startDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -7021,7 +7021,7 @@
           {
             "name": "endDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -7778,7 +7778,7 @@
           {
             "name": "startDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -7788,7 +7788,7 @@
           {
             "name": "endDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -7918,7 +7918,7 @@
           {
             "name": "startDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -7928,7 +7928,7 @@
           {
             "name": "endDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -27267,6 +27267,637 @@
         ]
       }
     },
+    "/work-orders/parts": {
+      "get": {
+        "tags": [
+          "Work orders"
+        ],
+        "summary": "List saved parts",
+        "description": "**Owners, admins and technicians only.** The shop's saved parts by name, live ones unless `archived=true`. `q` matches the name, part number or vendor.",
+        "responses": {
+          "200": {
+            "description": "The saved parts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ShopPart"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a shop role.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listShopParts",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search the name, part number or vendor."
+          },
+          {
+            "name": "archived",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "`true` for archived parts only."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1000
+            },
+            "description": "Rows to return, 1,1000. Defaults to 1000; a larger value is clamped rather than rejected."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "Rows to skip, for paging. Defaults to 0."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Field to order by before paging, as a dot path into the row , `total`, `user.firstName`. Omit to keep the endpoint's own order. Numbers and ISO timestamps order as numbers and instants, not as text, and empty values always sort last regardless of direction. Ordering happens before the page is cut, so it orders the whole collection rather than the page you are holding."
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc"
+            },
+            "description": "`asc` (default) or `desc`. Only meaningful with `sort`."
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Work orders"
+        ],
+        "summary": "Save a part",
+        "description": "**Owners, admins and technicians only.** A part or outside work needs a cost or a fixed price; a supply, freight, fee or other needs a price. Without **Shop pricing** (admins, and whoever an admin gives `priceShopWork`), a part is saved only at the shop's pricing: a cost, no fixed price, no tax choice (403 otherwise). 409 `SHOP_PART_DUPLICATE` when a live part already has that number.",
+        "responses": {
+          "201": {
+            "description": "The saved part.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ShopPart"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Failed validation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a shop role, or pricing without Shop pricing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "That part number is already saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "createShopPart",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "The part.",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "part",
+                      "outside_service",
+                      "supply",
+                      "freight",
+                      "fee",
+                      "other"
+                    ]
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "partNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 40
+                  },
+                  "vendor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "costCents": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "priceCents": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "taxable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/work-orders/parts/suggestions": {
+      "get": {
+        "tags": [
+          "Work orders"
+        ],
+        "summary": "Suggest parts from past jobs",
+        "description": "**Shop pricing only.** One suggestion per part number (or description) already used on a job and not yet saved, with the latest line's figures and how often it was used. Send the chosen ones to `/work-orders/parts/import`.",
+        "responses": {
+          "200": {
+            "description": "The suggestions: each a saved part's fields plus `timesUsed` and `lastUsedAt`, not yet saved (no `id`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ShopPart"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Without Shop pricing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "suggestShopParts",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1000
+            },
+            "description": "Rows to return, 1,1000. Defaults to 1000; a larger value is clamped rather than rejected."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "Rows to skip, for paging. Defaults to 0."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Field to order by before paging, as a dot path into the row , `total`, `user.firstName`. Omit to keep the endpoint's own order. Numbers and ISO timestamps order as numbers and instants, not as text, and empty values always sort last regardless of direction. Ordering happens before the page is cut, so it orders the whole collection rather than the page you are holding."
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc"
+            },
+            "description": "`asc` (default) or `desc`. Only meaningful with `sort`."
+          }
+        ]
+      }
+    },
+    "/work-orders/parts/import": {
+      "post": {
+        "tags": [
+          "Work orders"
+        ],
+        "summary": "Save several parts",
+        "description": "**Shop pricing only.** Up to 500 at once; a part number already saved is skipped and counted, not refused.",
+        "responses": {
+          "201": {
+            "description": "What was saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "created": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/ShopPart"
+                          }
+                        },
+                        "skipped": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Without Shop pricing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "importShopParts",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "The parts.",
+                "properties": {
+                  "parts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "maxItems": 500
+                  }
+                },
+                "required": [
+                  "parts"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/work-orders/parts/{partId}": {
+      "patch": {
+        "tags": [
+          "Work orders"
+        ],
+        "summary": "Change or archive a saved part",
+        "description": "**Shop pricing only.** Any subset of the fields on create, plus `archived` true or false. Lines already on jobs never change.",
+        "responses": {
+          "200": {
+            "description": "The saved part.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/ShopPart"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Without Shop pricing.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not one of this organization's saved parts.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "That part number is already saved.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "updateShopPart",
+        "parameters": [
+          {
+            "name": "partId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The saved part id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Any subset.",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "partNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 40
+                  },
+                  "vendor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 80
+                  },
+                  "costCents": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "priceCents": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "taxable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 200
+                  },
+                  "archived": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/work-orders/settings": {
       "get": {
         "tags": [
@@ -27560,7 +28191,7 @@
           "Work orders"
         ],
         "summary": "Add a line",
-        "description": "**Owners, admins and technicians only.** Labor is priced from `minutes` at `rateCents` (the shop rate by default); a part or outside work from `costCents` plus the markup (the organization default by default) unless `unitPriceCents` is sent. A line can be at most $999,999.99. Refused once the job has a live invoice.\n\n**Only an admin prices.** Anyone else in the shop sends `rateCents`, `markupBps`, `billable` and `taxable` only with the shop's defaults, and `unitPriceCents` only for supplies, freight, fees and other (403 otherwise).",
+        "description": "**Owners, admins and technicians only.** Labor is priced from `minutes` at `rateCents` (the shop rate by default); a part or outside work from `costCents` plus the markup (the organization default by default) unless `unitPriceCents` is sent. A line can be at most $999,999.99. Refused once the job has a live invoice.\n\n**Only an admin, or someone with Shop pricing (`priceShopWork`), prices.** Anyone else in the shop sends `rateCents`, `markupBps`, `billable` and `taxable` only with the shop's defaults, and `unitPriceCents` only for supplies, freight, fees and other (403 otherwise).",
         "responses": {
           "201": {
             "description": "The line.",
@@ -27608,7 +28239,7 @@
             }
           },
           "404": {
-            "description": "Not one of this organization's jobs.",
+            "description": "Not one of this organization's jobs, or the saved part is archived or not this organization's.",
             "content": {
               "application/json": {
                 "schema": {
@@ -27797,12 +28428,19 @@
                       "null"
                     ],
                     "description": "An item on the same job."
+                  },
+                  "shopPartId": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Pick a saved part: its fields fill whatever this body leaves out, its cost is marked up by this job's markup, and its fixed price and tax count as defaults anyone may send. `category` and `description` may then be omitted."
+                  },
+                  "saveToParts": {
+                    "type": "boolean",
+                    "description": "Also save this line to the shop's saved parts (not for labor). A part number already saved links the line to that part instead."
                   }
-                },
-                "required": [
-                  "category",
-                  "description"
-                ]
+                }
               }
             }
           }
@@ -37948,7 +38586,7 @@
           {
             "name": "startDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -37958,7 +38596,7 @@
           {
             "name": "endDate",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -43730,7 +44368,7 @@
           },
           "plan": {
             "type": "string",
-            "description": "Which plan the organization is on: `standard` or `enterprise`. Enterprise is what makes this API available at all.",
+            "description": "Which plan the organization is on: `standard` or `enterprise`. Every plan includes this API.",
             "example": "enterprise"
           },
           "billingCurrency": {
@@ -48015,6 +48653,13 @@
               "null"
             ]
           },
+          "shopPartId": {
+            "description": "The saved part it was picked from. The line keeps its own figures, so a later change to the saved part never changes the line.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "createdByOrgUserId": {
             "description": "Who entered the line. Somebody who may not set prices changes only their own lines.",
             "type": [
@@ -48049,6 +48694,98 @@
               "integer",
               "null"
             ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "ShopPart": {
+        "type": "object",
+        "description": "A part, supply, outside work or fee the shop uses often, saved to pick onto a job instead of typing it. A template for a line, never a stock count.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Saved part id."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it was saved."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it last changed."
+          },
+          "category": {
+            "type": "string",
+            "description": "The kind of line it becomes. Never labor.",
+            "enum": [
+              "part",
+              "outside_service",
+              "supply",
+              "freight",
+              "fee",
+              "other"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "What it is; becomes the line's description.",
+            "maxLength": 200
+          },
+          "partNumber": {
+            "description": "Part number. One live saved part per number, case-insensitive.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vendor": {
+            "description": "Where it comes from.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "costCents": {
+            "description": "What the shop pays, per unit, in cents. Marked up by the job's own markup when picked.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "priceCents": {
+            "description": "A fixed price each, in cents. Null: the cost plus the job's markup.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "taxable": {
+            "description": "Tax on the line it becomes; null follows the organization's rule.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "notes": {
+            "description": "Notes for the shop.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "archivedAt": {
+            "format": "date-time",
+            "description": "When it was archived; archived parts cannot be picked.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timesUsed": {
+            "type": "integer",
+            "description": "How many job lines were picked from it."
           }
         },
         "additionalProperties": true

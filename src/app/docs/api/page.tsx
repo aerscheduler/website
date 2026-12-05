@@ -20,7 +20,7 @@ const COUNT = endpointCount();
 
 export const metadata: Metadata = {
   title: "API Documentation: Flight School Scheduling API",
-  description: `The ${SITE_NAME} REST API. Book aircraft, close out flights, and pull billing and utilization data from your own software. ${COUNT} documented endpoints, OpenAPI 3.1, on the Enterprise plan.`,
+  description: `The ${SITE_NAME} REST API. Book aircraft, close out flights, and pull billing and utilization data from your own software. ${COUNT} documented endpoints, OpenAPI 3.1, and an MCP server for AI agents. On every plan.`,
   keywords: [
     "flight school API",
     "aircraft scheduling API",
@@ -47,7 +47,11 @@ const FAQS = [
   },
   {
     q: "Is the API included in the price?",
-    a: "API keys are on the Enterprise plan, which is quoted per account. Everything else, including the iOS and Android apps, is in the standard per-aircraft price. There is no per-call charge, and the reference on this page is public, so you can read it before you ask for access.",
+    a: "Yes. The API and the MCP server are included in every plan, with no per-call charge.",
+  },
+  {
+    q: "Can I use the API from ChatGPT, Claude or Gemini?",
+    a: "Yes, through the AerScheduler MCP server at https://api.aerscheduler.com/mcp. It is this same API: an AI agent signs in as you and can use every operation your roles allow. See the MCP setup guide at /docs/api/mcp.",
   },
   {
     q: "How do I authenticate with the AerScheduler API?",
@@ -114,7 +118,11 @@ export default function ApiDocsPage() {
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
               Book aircraft, close flights out, invoice them, and pull the numbers back. {COUNT}{" "}
-              endpoints, described in OpenAPI 3.1, on the Enterprise plan.
+              endpoints, described in OpenAPI 3.1, on every plan. Using an AI agent?{" "}
+              <Link href="/docs/api/mcp" className="font-medium text-foreground underline-offset-4 hover:underline">
+                Connect it over MCP
+              </Link>
+              .
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="#quickstart" size="lg">
