@@ -11607,7 +11607,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             },
             "description": "The template key, e.g. `ppl-asel-part61`."
           }
@@ -22558,7 +22558,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             },
             "description": "One of `reservation`, `invoice`, `squawk`, `resource`, `orgUser`, `joinRequest`, `workOrder` (owners, admins and technicians only)."
           },
@@ -23781,9 +23781,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             },
-            "description": "The AD number."
+            "description": "The AD number, e.g. `2013-11-11`."
           }
         ],
         "requestBody": {
@@ -23931,9 +23931,9 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             },
-            "description": "The AD number."
+            "description": "The AD number, e.g. `2013-11-11`."
           }
         ]
       }
@@ -24353,7 +24353,7 @@
             "in": "path",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             },
             "description": "The AD number, e.g. `2013-11-11`."
           }
