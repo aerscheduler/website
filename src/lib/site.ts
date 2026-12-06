@@ -97,7 +97,8 @@ export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.aerscheduler.aerscheduler";
 
 export const PRICE_PER_AIRCRAFT = 20;
-export const TRIAL_DAYS = 14;
+/** Every new signup since 2026-12-06 (was 14). Must match the server's TRIAL_DAYS. */
+export const TRIAL_DAYS = 90;
 
 export const SITE_NAME = "AerScheduler";
 export const SITE_TAGLINE = "The command deck for your flight school.";

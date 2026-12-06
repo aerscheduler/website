@@ -1,4 +1,4 @@
-import { PRICE_PER_AIRCRAFT } from "@/lib/site";
+import { PRICE_PER_AIRCRAFT, TRIAL_DAYS } from "@/lib/site";
 
 /**
  * Competitor comparison pages.
@@ -206,7 +206,7 @@ export const SWITCH_OFFER = {
     },
     {
       title: "Nothing to sign, nothing locked in",
-      body: "14 days free and no card to start. Every report exports to CSV, so the answer to \"what if we change our mind\" is a download rather than a support ticket.",
+      body: `${TRIAL_DAYS} days free and no card to start. Every report exports to CSV, so the answer to "what if we change our mind" is a download rather than a support ticket.`,
     },
   ],
 };
@@ -1042,7 +1042,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ["Billing flights", "Not included; payments are a possible future option"],
       ["Member dues", "Not included"],
     ],
-    intro: "BookOurPlane has given flying clubs a free calendar since 2004, and if a calendar is genuinely all your club needs then keep it. Clubs move when the money starts costing somebody their evenings: billing the flight from Hobbs, chasing monthly dues, and knowing an aircraft is not overdue an inspection before a member takes it. We help move your roster and set the club up, and the first 14 days cost nothing.",
+    intro: `BookOurPlane has given flying clubs a free calendar since 2004, and if a calendar is genuinely all your club needs then keep it. Clubs move when the money starts costing somebody their evenings: billing the flight from Hobbs, chasing monthly dues, and knowing an aircraft is not overdue an inspection before a member takes it. We help move your roster and set the club up, and the first ${TRIAL_DAYS} days cost nothing.`,
     angles: {
       scheduling: {
         note: "Both have member roles and instructor availability. Here members book from a native app and get a push notification when the schedule changes.",
@@ -1178,7 +1178,7 @@ export const COMPETITOR_FAQS: Record<
     },
     {
       q: "Can I switch from Flight Schedule Pro without a sales call?",
-      a: "Yes. Signup is self-serve, the trial is 14 days, and no credit card is required. You can add an aircraft and put a flight on the board the same afternoon.",
+      a: `Yes. Signup is self-serve, the trial is ${TRIAL_DAYS} days, and no credit card is required. You can add an aircraft and put a flight on the board the same afternoon.`,
     },
     {
       q: "Does AerScheduler have a mobile app?",
@@ -1200,7 +1200,7 @@ export const COMPETITOR_FAQS: Record<
     },
     {
       q: "Can I try it before talking to anyone?",
-      a: "Yes. There is a live demo you can open with no signup, and a 14-day trial that needs no credit card and no sales call.",
+      a: `Yes. There is a live demo you can open with no signup, and a ${TRIAL_DAYS}-day trial that needs no credit card and no sales call.`,
     },
     {
       q: "Does it handle multi-day and overnight rentals?",

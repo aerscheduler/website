@@ -6,9 +6,11 @@
 // their menus, so steps name the screen loosely and always lead with the server URL, which
 // does not move. `logo` is a file in public/ai-platforms/ (from Simple Icons, CC0 path data;
 // the marks belong to their owners) or null, which shows a plain tile with the initial:
-//   - ChatGPT: Simple Icons removed the OpenAI mark after v13. Use OpenAI's own brand assets
-//     only once their terms are checked.
-//   - OpenClaw: no mark in any CC0 set.
+//   - ChatGPT: Simple Icons removed the OpenAI mark after v13 at OpenAI's request, and
+//     openai.com/brand (checked 2026-12-06) makes any use of the logo permission-based
+//     (partnercomms@openai.com). It stays a lettered tile until OpenAI says yes.
+//   - OpenClaw: the official mascot from openclaw.ai/brand (MIT project, no brand policy
+//     restricting it; checked 2026-12-06).
 //
 // RULES: claim only what the vendor documents. Where a step is reported by third parties
 // rather than the vendor (Muse custom connectors), say so in `note`.
@@ -100,7 +102,7 @@ export const AI_PLATFORMS = [
     name: "OpenClaw",
     maker: "OpenClaw",
     kind: "agent",
-    logo: null,
+    logo: "/ai-platforms/openclaw.svg",
     color: "#E2533D",
     summary: "Give your OpenClaw agent the AerScheduler MCP server and it can run your bookings and keep an eye on your aircraft.",
     steps: [

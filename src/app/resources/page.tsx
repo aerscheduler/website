@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { COMPETITOR_LIST, competitorHref } from "@/lib/competitors";
 import { DEVELOPER_LINKS } from "@/lib/developers";
 import { POPULAR_DOC_LINKS } from "@/lib/docs";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, TRIAL_DAYS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -58,7 +58,7 @@ const GUIDE_CLUSTERS: {
       {
         href: "/pricing",
         title: "Pricing",
-        body: "$20 per aircraft per month. Simulators and classrooms free. Unlimited users. 14-day trial.",
+        body: `$20 per aircraft per month. Simulators and classrooms free. Unlimited users. ${TRIAL_DAYS}-day trial.`,
       },
     ],
   },
