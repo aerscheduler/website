@@ -17,7 +17,7 @@ import { JsonLd } from "@/components/json-ld";
 import { DocsMobileNav, DocsNav } from "@/components/docs/docs-nav";
 import { DOC_SECTIONS, allArticles } from "@/lib/docs";
 import { endpointCount } from "@/lib/openapi";
-import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SUPPORT_EMAIL, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * The documentation home.
@@ -45,6 +45,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/docs" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `${SITE_NAME} Documentation`,
     description: `Step-by-step guides for every part of ${SITE_NAME}, plus the full REST API reference.`,
     url: "/docs",

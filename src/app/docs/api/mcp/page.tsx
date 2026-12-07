@@ -5,8 +5,9 @@ import { JsonLd } from "@/components/json-ld";
 import { CodeBlock } from "@/components/api-docs";
 import { faqJsonLd } from "@/lib/seo";
 import { API_BASE_URL } from "@/lib/openapi";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, OG_DEFAULTS } from "@/lib/site";
 import { getPlatform, platformHref } from "@/lib/ai-platforms";
+import { MCP_GENERIC_TOOLS, MCP_TOOL_COUNT, getMcpToolGroups } from "@/lib/mcp-tools";
 
 /*
  * How to connect an AI app to the AerScheduler MCP server, one section per client.
@@ -20,11 +21,22 @@ import { getPlatform, platformHref } from "@/lib/ai-platforms";
 
 const MCP_URL = `${API_BASE_URL}/mcp`;
 
+/** Plain words for the server's three general tools. A new or renamed one fails the build here. */
+const GENERIC_TOOL_WORDS: Record<string, string> = {
+  find_operations: "search the operations you may use, by keyword or area.",
+  describe_operation: "the description and input schema of one operation.",
+  call_operation: "call any of them by operationId.",
+};
+for (const g of MCP_GENERIC_TOOLS) {
+  if (!GENERIC_TOOL_WORDS[g.name]) throw new Error(`[mcp docs] no words for the general tool ${g.name}`);
+}
+
 export const metadata: Metadata = {
-  title: "Connect an AI Agent: AerScheduler MCP Server Setup",
+  title: "MCP Server Setup: Connect an AI Agent",
   description: `Connect ChatGPT, Claude, Gemini CLI, Cursor, VS Code or Claude Code to the ${SITE_NAME} MCP server at ${MCP_URL}. Sign in with OAuth or use an API key.`,
   alternates: { canonical: "/docs/api/mcp" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `Connect an AI agent to ${SITE_NAME}`,
     description: `Setup steps for ChatGPT, Claude, Gemini, Cursor and more. Server URL: ${MCP_URL}`,
     url: "/docs/api/mcp",
@@ -223,23 +235,56 @@ export default function McpDocsPage() {
 
         <Section id="tools" title="Tools">
           <p>
-            The common jobs have a tool of their own, named after the API operation it calls: <code>listReservations</code>,{" "}
-            <code>createReservation</code>, <code>getResourceAvailability</code>, <code>getOrgUserLedger</code>,{" "}
-            <code>listCurrencies</code>, <code>createSquawk</code>, <code>listWorkOrders</code>, <code>inviteMember</code> and
-            others. Each person sees only the ones their roles allow: a student gets booking and their own account, a
-            technician gets maintenance and work orders, an admin gets the desk and the money as well. Everything else in
-            the API is reached with three more:
+            {`The ${MCP_TOOL_COUNT} jobs people ask an agent for most`} have a tool of their own, named after the API operation it
+            calls, so the agent can do them in one step. Each person&rsquo;s agent is shown only the tools their roles allow.
+            Each name links to the operation in the{" "}
+            <Link href="/docs/api" className="font-medium text-foreground underline-offset-4 hover:underline">
+              API reference
+            </Link>
+            , which lists its inputs.
           </p>
+          {getMcpToolGroups().map((group) => (
+            <div key={group.name}>
+              <h3 className="mt-6 text-base font-semibold text-foreground">{group.name}</h3>
+              <div className="mt-2 overflow-x-auto">
+                {/* Fixed columns, so the tables under each heading line up. */}
+                <table className="w-full min-w-[34rem] table-fixed border-collapse text-sm">
+                  <thead>
+                    <tr className="border-b border-border text-left">
+                      <th className="w-[38%] py-2.5 pr-4 font-semibold text-foreground">Tool</th>
+                      <th className="w-[37%] py-2.5 pr-4 font-semibold text-foreground">What it does</th>
+                      <th className="py-2.5 font-semibold text-foreground">Who sees it</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {group.tools.map((t) => (
+                      <tr key={t.name} className="border-b border-border/70 last:border-0 align-top">
+                        <td className="py-2.5 pr-4">
+                          <Link href={t.href} className="break-all font-mono text-[13px] text-foreground underline-offset-4 hover:underline">
+                            {t.name}
+                          </Link>
+                        </td>
+                        <td className="py-2.5 pr-4 text-muted-foreground">{t.summary}</td>
+                        <td className="py-2.5 text-muted-foreground">{t.audience}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          <p className="mt-6">
+            &ldquo;Everyone&rdquo; means every member of the organization. A tool still answers only with what that person may
+            see: a student&rsquo;s agent gets that student&rsquo;s own balance and invoices, nobody else&rsquo;s.
+          </p>
+          <h3 className="mt-6 text-base font-semibold text-foreground">Everything else in the API</h3>
+          <p>Every other operation a person may use is reached with three general tools:</p>
           <ul className="list-disc space-y-1.5 pl-5">
-            <li>
-              <code>find_operations</code>: search the operations you may use, by keyword or area.
-            </li>
-            <li>
-              <code>describe_operation</code>: the description and input schema of one operation.
-            </li>
-            <li>
-              <code>call_operation</code>: call any of them by operationId.
-            </li>
+            {MCP_GENERIC_TOOLS.map((g) => (
+              <li key={g.name}>
+                <code>{g.name}</code>: {GENERIC_TOOL_WORDS[g.name]}
+              </li>
+            ))}
           </ul>
           <p>
             Inputs are the operation&rsquo;s path and query parameters by name, with the request body under{" "}

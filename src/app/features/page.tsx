@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { FEATURES, featureHref } from "@/lib/features";
 import { MODULES, CROSS_CUTTING } from "@/lib/modules";
-import { DEMO_URL, PRICE_PER_AIRCRAFT, SIGNUP_URL, TRIAL_DAYS } from "@/lib/site";
+import { DEMO_URL, PRICE_PER_AIRCRAFT, SIGNUP_URL, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Flight School Software Features",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     "The five modules that run a flight school: scheduling and dispatch, billing and payments, training records, maintenance and airworthiness, and reporting. Plus native iOS and Android apps and integrations, on every plan.",
   alternates: { canonical: "/features" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "Flight School Software Features",
     description:
       "Scheduling, billing, training records, maintenance and reporting, with the mobile app and integrations included.",

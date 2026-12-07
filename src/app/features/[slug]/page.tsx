@@ -6,6 +6,7 @@ import {
   getFeature,
   type FeatureSlug,
 } from "@/lib/features";
+import { OG_DEFAULTS } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -133,6 +134,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: seo.description,
     alternates: { canonical: `/features/${feature.slug}` },
     openGraph: {
+      ...OG_DEFAULTS,
       title: seo.title,
       description: seo.description,
       url: `/features/${feature.slug}`,

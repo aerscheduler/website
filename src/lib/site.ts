@@ -134,3 +134,21 @@ export const ENTERPRISE_FEATURES: { title: string; body: string; soon?: boolean 
 
 /** Longer default meta description for SEO. */
 export const SITE_DESCRIPTION = `Flight school management software for scheduling, billing, training records, maintenance, and reporting. Native iOS and Android apps. Self-serve from $${PRICE_PER_AIRCRAFT}/mo per aircraft.`;
+
+/**
+ * What every page's `openGraph` starts from: `...OG_DEFAULTS` first, then the page's own
+ * title, description and url.
+ *
+ * Next.js REPLACES the whole openGraph object when a page sets one, so a page that wrote
+ * only a title lost the share image, the site name and the type. Every page but the home
+ * page had shipped with no preview image on Slack, LinkedIn, iMessage and X (found
+ * 2026-12-07). The image is app/opengraph-image.tsx. Twitter/X tags are NOT set per page:
+ * Next fills them from openGraph wherever the twitter block leaves a field out, which is why
+ * the layout's twitter block holds only the card type.
+ */
+export const OG_DEFAULTS = {
+  type: "website" as const,
+  locale: "en_US",
+  siteName: SITE_NAME,
+  images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${SITE_NAME} - flight school management software` }],
+};

@@ -21,6 +21,7 @@ import {
   SITE_URL,
   SUPPORT_EMAIL,
   TRIAL_DAYS,
+  OG_DEFAULTS,
 } from "@/lib/site";
 
 const TITLE = "Book a Demo: Talk to a Real Person";
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/book-a-demo" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `Book a ${SITE_NAME} demo`,
     description:
       "Pick a time and talk to a real person. A guided tour of the product, honest answers, and a migration plan for the data you're carrying over.",

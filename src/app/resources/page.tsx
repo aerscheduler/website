@@ -5,13 +5,14 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { COMPETITOR_LIST, competitorHref } from "@/lib/competitors";
 import { DEVELOPER_LINKS } from "@/lib/developers";
 import { POPULAR_DOC_LINKS } from "@/lib/docs";
-import { SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resources",
   description: `Guides on flight school scheduling, billing and split costs, airworthiness and inspection due dates, training records, and reporting. Plus help documentation, platform comparisons, and the REST API. From ${SITE_NAME}.`,
   alternates: { canonical: "/resources" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `Resources | ${SITE_NAME}`,
     description:
       "Guides on flight school software, airworthiness, billing, training records and reporting, plus documentation and platform comparisons.",

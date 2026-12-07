@@ -4,13 +4,14 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { PhoneMock } from "@/components/phone-mock";
 import { StoreBadges } from "@/components/store-badges";
-import { APP_STORE_URL, PLAY_STORE_URL, SIGNUP_URL, SITE_NAME } from "@/lib/site";
+import { APP_STORE_URL, PLAY_STORE_URL, SIGNUP_URL, SITE_NAME, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "iOS and Android App",
   description: `Download the ${SITE_NAME} native iOS and Android apps. Book aircraft, pay invoices, log squawks, and run your flight school from your phone.`,
   alternates: { canonical: "/app" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `${SITE_NAME} iOS and Android App`,
     description:
       "Native flight school apps for booking, invoices, documents, and squawks.",

@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Splitting the Bill: Group Ground School and Shared Flights";
 const PATH = "/resources/split-billing-shared-flights";
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: `How to bill a ground school class per student, split a shared aircraft between two pilots, and charge each pilot for the hours they actually flew, without creating a reservation each. From ${SITE_NAME}.`,
   alternates: { canonical: PATH },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "One booking, one invoice per person. Charge a class per head, divide a shared aircraft, or bill each pilot for their own logged time.",

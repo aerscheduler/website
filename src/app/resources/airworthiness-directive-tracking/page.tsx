@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Airworthiness Directive Tracking for Flight Schools";
 const PATH = "/resources/airworthiness-directive-tracking";
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "What AD tracking actually means: finding the directives that name each aircraft, deciding which apply, proving what you did about them, and keeping a lapsed one off the schedule. What AerScheduler does for each, and where ADlog or AVTRAK still fit. Written for flight school owners and the mechanics who sign.",
   alternates: { canonical: PATH },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "Finding the ADs that name each aircraft, deciding which apply, recording compliance, and a schedule that grounds the aeroplane when one lapses.",

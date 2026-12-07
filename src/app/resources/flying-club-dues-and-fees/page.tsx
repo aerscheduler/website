@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Flying Club Dues and Joining Fees: How Clubs Structure Them";
 const PATH = "/resources/flying-club-dues-and-fees";
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: `What flying clubs actually charge to join and to stay: joining fees, monthly dues, membership tiers, and how clubs handle members who join mid-month or take a season off. From ${SITE_NAME}.`,
   alternates: { canonical: PATH },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "Joining fees, monthly dues, tiers, and the awkward cases: mid-month joiners, seasonal members, and members who leave.",

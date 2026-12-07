@@ -5,13 +5,14 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Flight School Scheduling Software",
   description: `${SITE_NAME} is flight school scheduling software with dispatch boards, self-booking, billing, maintenance, and native iOS and Android apps. From $${PRICE_PER_AIRCRAFT}/mo per aircraft.`,
   alternates: { canonical: "/resources/flight-school-scheduling-software" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "Flight School Scheduling Software",
     description:
       "Dispatch, self-booking, billing, and a mobile app for flight schools.",

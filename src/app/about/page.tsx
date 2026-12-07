@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
-import { SIGNUP_URL, SITE_NAME } from "@/lib/site";
+import { SIGNUP_URL, SITE_NAME, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description: `${SITE_NAME} builds flight school management software for scheduling, billing, maintenance, and compliance. Self-serve, with native iOS and Android apps.`,
   alternates: { canonical: "/about" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `About ${SITE_NAME}`,
     description:
       "Flight school software for modern schools, clubs, and instructors.",

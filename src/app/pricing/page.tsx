@@ -15,6 +15,7 @@ import {
   PRICE_PER_AIRCRAFT,
   SIGNUP_URL,
   TRIAL_DAYS,
+  OG_DEFAULTS,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
   description: `Simple flight school software pricing at $${PRICE_PER_AIRCRAFT}/mo per aircraft. Simulators and classrooms free. ${TRIAL_DAYS}-day free trial, no credit card. Enterprise available for larger operations.`,
   alternates: { canonical: "/pricing" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "Flight School Software Pricing",
     description: `$${PRICE_PER_AIRCRAFT}/mo per aircraft. Sims and rooms free. ${TRIAL_DAYS}-day trial.`,
     url: "/pricing",

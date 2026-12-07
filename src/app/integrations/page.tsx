@@ -8,7 +8,7 @@ import { Panel, Tag } from "@/components/landing/product-ui";
 import { STATUS } from "@/components/landing/product-tokens";
 import { Reveal } from "@/components/reveal";
 import { contactHref } from "@/lib/contact";
-import { DEMO_URL, signupUrl } from "@/lib/site";
+import { DEMO_URL, signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Flight School Software Integrations",
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "AerScheduler integrates with Stripe, Google Calendar, Google Meet, Zoom, Apple Calendar, Outlook, QuickBooks Online, the FAA aircraft registry, and aviation weather. Connect the tools your flight school already uses, on every plan.",
   alternates: { canonical: "/integrations" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "Flight School Software Integrations",
     description:
       "Stripe, Google Calendar, Google Meet, Zoom, Apple Calendar, Outlook, QuickBooks Online, the FAA aircraft registry, and aviation weather, available now on every plan.",

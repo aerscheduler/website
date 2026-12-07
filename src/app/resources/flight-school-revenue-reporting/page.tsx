@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Flight School Revenue Reporting";
 
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "Track flight school revenue by aircraft, instructor, customer, and lesson type. Billed vs collected vs outstanding, where revenue leaks, and how to close the month without a spreadsheet.",
   alternates: { canonical: "/resources/flight-school-revenue-reporting" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "Billed, collected, and outstanding, broken down by aircraft, instructor, customer, and lesson type.",

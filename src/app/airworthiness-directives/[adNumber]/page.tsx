@@ -10,7 +10,7 @@ import { LibraryNotice } from "@/components/ad-library/notice";
 import { TailCheckForm } from "@/components/ad-library/tail-check-form";
 import { faaCovers, faaRequires, faaWhy, glanceTitle } from "@/lib/ad-glance.mjs";
 import { AD_BASE, adAbout, adDate, adHref, adPublished, adTitle, getAd, KINDS, pageHref, PRODUCT_LABEL, segmentFor } from "@/lib/ad-library";
-import { SITE_URL, signupUrl } from "@/lib/site";
+import { SITE_URL, signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * One Airworthiness Directive, readable: what it applies to, the FAA's own summary, what it
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: adHref(ad.adNumber), types: { "text/markdown": `${adHref(ad.adNumber)}.md` } },
     // Not offered to search engines until it is published, or when its layout could not be read.
     robots: readable && !ad.onPublicInspection ? undefined : { index: false, follow: true },
-    openGraph: { title, description, url: adHref(ad.adNumber), type: "article" },
+    openGraph: { ...OG_DEFAULTS, title, description, url: adHref(ad.adNumber), type: "article" },
   };
 }
 

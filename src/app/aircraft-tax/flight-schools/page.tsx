@@ -15,6 +15,7 @@ import {
   type TaxStatus,
 } from "@/lib/aircraft-tax";
 import { faqJsonLd } from "@/lib/seo";
+import { OG_DEFAULTS } from "@/lib/site";
 
 /**
  * Sales tax on flight instruction and aircraft rental in every US state, for the people who
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   description:
     "Is flight instruction taxed? Are aircraft rentals? The answer for all 50 states and DC, for flight schools and flying clubs, each quoted from the state's own source.",
   alternates: { canonical: FLIGHT_SCHOOL_TAX_PATH },
-  openGraph: { title: "Sales tax for flight schools, by state", url: FLIGHT_SCHOOL_TAX_PATH },
+  openGraph: { ...OG_DEFAULTS, title: "Sales tax for flight schools, by state", url: FLIGHT_SCHOOL_TAX_PATH },
   ...(PUBLISHED ? {} : { robots: { index: false, follow: true } }),
 };
 

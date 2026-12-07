@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Aircraft Utilization Reports for Flight Schools";
 
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "How to measure aircraft utilization at a flight school: booked vs flown vs billed hours, revenue per tail, and the two gaps that quietly cost you money. Built into AerScheduler.",
   alternates: { canonical: "/resources/aircraft-utilization-report" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "Booked vs flown vs billed hours per aircraft. The utilization numbers that show where a flight school is losing revenue.",

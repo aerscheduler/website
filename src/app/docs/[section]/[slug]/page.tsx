@@ -16,7 +16,7 @@ import {
 import { tableOfContents } from "@/lib/docs-toc";
 import { faqJsonLd } from "@/lib/seo";
 import { resolveRelated } from "@/lib/docs-related";
-import { SITE_NAME, SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SUPPORT_EMAIL, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * One statically-generated page per help article.
@@ -64,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // article without the page around it (`app/md/docs`, `lib/llms.ts`).
     alternates: { canonical: href, types: { "text/markdown": `${href}.md` } },
     openGraph: {
+      ...OG_DEFAULTS,
       title: `${article.title} | ${SITE_NAME} docs`,
       description: article.description,
       url: href,

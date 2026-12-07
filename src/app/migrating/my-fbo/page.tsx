@@ -6,7 +6,7 @@ import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { contactHref } from "@/lib/contact";
 import { faqJsonLd, MYFBO_MIGRATION_FAQS } from "@/lib/seo";
-import { PRICE_PER_AIRCRAFT, SIGNUP_URL, TRIAL_DAYS } from "@/lib/site";
+import { PRICE_PER_AIRCRAFT, SIGNUP_URL, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   // Absorbs the old /resources/myfbo-alternative page, which redirects here.
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "MyFBO is shutting down. AerScheduler is a self-serve alternative: scheduling, billing, maintenance and a native app. Back up your data and be running this week.",
   alternates: { canonical: "/migrating/my-fbo" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "MyFBO Alternative & Migration Guide",
     description:
       "MyFBO is closing. Self-serve replacement for flight schools. No sales call required.",

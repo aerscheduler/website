@@ -11,7 +11,7 @@ import { API_BASE_URL } from "@/lib/openapi";
 import { faqJsonLd } from "@/lib/seo";
 import { AI_PLATFORMS, KIND_LABEL, MCP_ASK, platformHref } from "@/lib/ai-platforms";
 import { PlatformLogo } from "@/components/platform-logo";
-import { TRIAL_DAYS, signupUrl } from "@/lib/site";
+import { TRIAL_DAYS, signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 /*
  * The MCP server's page: what it is for, for a school owner who has heard "connect it to
@@ -26,11 +26,12 @@ import { TRIAL_DAYS, signupUrl } from "@/lib/site";
 const MCP_URL = `${API_BASE_URL}/mcp`;
 
 export const metadata: Metadata = {
-  title: "MCP Server for Flight School Scheduling and Aircraft Maintenance",
+  title: "Flight School MCP Server for ChatGPT and Claude",
   description:
     "Connect ChatGPT, Claude, Gemini or Cursor to AerScheduler. Book flights, find a free aircraft, report squawks, track inspections and ADs, and read invoices by asking your AI assistant. Included on every plan.",
   alternates: { canonical: "/mcp" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "AerScheduler MCP server",
     description: "Run your flight school, club or aircraft from ChatGPT, Claude or Gemini. Included on every plan.",
     url: "/mcp",

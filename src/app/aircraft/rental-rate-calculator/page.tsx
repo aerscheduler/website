@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { RentalRateCalculator, type RentalModel } from "@/components/aircraft-guides/rental-rate-calculator";
 import { defaultTbo, FUEL_BURN, getGuide, GUIDE_BASE, guideHref, guideTitle, RATE_CALCULATOR_PATH } from "@/lib/aircraft-guides";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * What to charge to rent an aircraft: the owner's costs per hour rented, plus a margin, as a wet
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description:
     "Work out what to charge to rent an aircraft: fuel, engine and propeller reserves, 100-hour inspections and a year's fixed costs per hour, plus your margin, as a wet and a dry rate. Shows its working.",
   alternates: { canonical: RATE_CALCULATOR_PATH },
-  openGraph: { title: "Aircraft rental rate calculator", url: RATE_CALCULATOR_PATH },
+  openGraph: { ...OG_DEFAULTS, title: "Aircraft rental rate calculator", url: RATE_CALCULATOR_PATH },
 };
 
 const FAQS = [

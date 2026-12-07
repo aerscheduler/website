@@ -11,7 +11,7 @@ import {
   softwareApplicationJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, OG_DEFAULTS } from "@/lib/site";
 import "./globals.css";
 
 const instrument = Instrument_Sans({
@@ -46,27 +46,14 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   openGraph: {
-    type: "website",
-    locale: "en_US",
+    ...OG_DEFAULTS,
     url: SITE_URL,
-    siteName: SITE_NAME,
     title: `${SITE_NAME} | Flight School Management Software`,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} - flight school management software`,
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${SITE_NAME} | Flight School Management Software`,
-    description: SITE_DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
+  // Only the card type: Next fills title, description and image from each page's openGraph,
+  // and a title here would be inherited by every page instead (see OG_DEFAULTS).
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,

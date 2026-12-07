@@ -33,6 +33,7 @@ import {
   SITE_DESCRIPTION,
   SITE_NAME,
   TRIAL_DAYS,
+  OG_DEFAULTS,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `${SITE_NAME} | Flight School Management Software`,
     description: SITE_DESCRIPTION,
     url: "/",

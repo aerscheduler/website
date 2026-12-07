@@ -9,7 +9,7 @@ import { CodeBlock } from "@/components/api-docs";
 import { AerSchedulerTile, PlatformLogo } from "@/components/platform-logo";
 import { AI_PLATFORMS, KIND_LABEL, MCP_ASK, MCP_LIMITS, MCP_URL, getPlatform, platformHref, sharedFaqs } from "@/lib/ai-platforms";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 /*
  * One page per AI app: "Use AerScheduler in Claude". The list and each app's setup steps
@@ -28,12 +28,13 @@ type Props = { params: Promise<{ platform: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPlatform((await params).platform);
   if (!p) return {};
-  const title = `Use AerScheduler in ${p.name}: Flight School Scheduling and Aircraft Maintenance`;
+  // Kept near 60 characters, where Google cuts a title off. Absolute, so the layout's
+  // "| AerScheduler" suffix does not name the brand twice. It used to run to 95.
   return {
-    title,
+    title: { absolute: `Connect ${p.name} to AerScheduler | Flight School MCP` },
     description: `${p.summary} Connect ${p.name} to the AerScheduler MCP server in a few steps. Included in every plan.`,
     alternates: { canonical: platformHref(p.slug) },
-    openGraph: { title: `AerScheduler in ${p.name}`, description: p.summary, url: platformHref(p.slug) },
+    openGraph: { ...OG_DEFAULTS, title: `AerScheduler in ${p.name}`, description: p.summary, url: platformHref(p.slug) },
   };
 }
 

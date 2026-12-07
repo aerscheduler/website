@@ -7,13 +7,14 @@ import { TaxMatrix } from "@/components/aircraft-tax/matrix";
 import { HubSearch, type HubSearchItem } from "@/components/hub-search";
 import { ALL_REGIONS, COUNTRY_LIST, FLIGHT_SCHOOL_TAX_PATH, PUBLISHED, TAX_BASE, TOPICS, countryHref, countryOf, question, regionHref, regionsIn } from "@/lib/aircraft-tax";
 import { faqJsonLd } from "@/lib/seo";
+import { OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Aircraft Sales Tax, Use Tax and Rental Tax by State",
   description:
     "What each state taxes when you buy, base, rent out, teach in or maintain an aircraft, and what it charges every year. Every answer quotes the state's own source.",
   alternates: { canonical: TAX_BASE },
-  openGraph: { title: "Aircraft tax by state", url: TAX_BASE },
+  openGraph: { ...OG_DEFAULTS, title: "Aircraft tax by state", url: TAX_BASE },
   ...(PUBLISHED ? {} : { robots: { index: false, follow: true } }),
 };
 

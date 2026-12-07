@@ -7,7 +7,7 @@ import { AD_BASE, adAbout, adHref, fmt } from "@/lib/ad-library";
 import { COMPARE_BASE, compareHref, compareRows, differences, PAIRS, pairsFor, pairTitle, parsePair } from "@/lib/aircraft-compare";
 import { getGuide, getGuides, GUIDE_BASE, guideHref, guideTitle, type Guide, type GuideSummary } from "@/lib/aircraft-guides";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * Two ownership guides side by side: fleet, engines, ADs, what gets reported, accidents and
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = pairTitle(d.a, d.b);
   const description = `${t}, side by side: ${fmt(d.a.fleetCount)} and ${fmt(d.b.fleetCount)} registered, their ages, engines, Airworthiness Directives, what mechanics report, accident records and fuel burn.`;
   const href = compareHref(...parsePair(pair)!);
-  return { title: `${t}: Fleet, ADs, Problems and Accidents Compared`, description, alternates: { canonical: href, types: { "text/markdown": `${href}.md` } }, openGraph: { title: t, description, url: href, type: "article" } };
+  return { title: `${t}: Fleet, ADs, Problems and Accidents Compared`, description, alternates: { canonical: href, types: { "text/markdown": `${href}.md` } }, openGraph: { ...OG_DEFAULTS, title: t, description, url: href, type: "article" } };
 }
 
 export default async function ComparePage({ params }: Props) {

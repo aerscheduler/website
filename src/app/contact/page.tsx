@@ -12,6 +12,7 @@ import {
   SITE_URL,
   SUPPORT_EMAIL,
   TRIAL_DAYS,
+  OG_DEFAULTS,
 } from "@/lib/site";
 
 const DESCRIPTION = `Contact ${SITE_NAME} about flight school scheduling software. Ask a product question, request an integration or feature, or get help migrating. We reply within one business day.`;
@@ -21,6 +22,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/contact" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `Contact ${SITE_NAME}`,
     description:
       "Ask a question, request an integration or a feature, or get help moving your flight school over. We reply within one business day.",

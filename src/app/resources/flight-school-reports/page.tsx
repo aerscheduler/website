@@ -10,7 +10,7 @@ import {
   REPORT_CATEGORIES,
   REPORTING_ROADMAP,
 } from "@/lib/reports";
-import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Flight School Reports: What to Track and Why";
 
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   description: `The reports a flight school actually needs (aircraft utilization, revenue, instructor activity, squawks, and currency) and how to build a dashboard that answers them. From ${SITE_NAME}.`,
   alternates: { canonical: "/resources/flight-school-reports" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description: `Aircraft utilization, revenue by tail, instructor activity, and compliance. The reporting a flight school needs, and how ${SITE_NAME} delivers it.`,
     url: "/resources/flight-school-reports",

@@ -22,6 +22,7 @@ import {
 } from "@/lib/aircraft-tax";
 import { CALC } from "@/content/aircraft-tax/calc.mjs";
 import { faqJsonLd } from "@/lib/seo";
+import { OG_DEFAULTS } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${r.name} Aircraft Sales and Use Tax, Rentals and Flight Instruction`,
     description: r.summary.length > 160 ? `${r.summary.slice(0, r.summary.lastIndexOf(" ", 155))}.` : r.summary,
     alternates: { canonical: href, types: { "text/markdown": `${href}.md` } },
-    openGraph: { title: `${r.name} aircraft tax`, description: r.summary, url: href, type: "article" },
+    openGraph: { ...OG_DEFAULTS, title: `${r.name} aircraft tax`, description: r.summary, url: href, type: "article" },
     ...(PUBLISHED ? {} : { robots: { index: false, follow: true } }),
   };
 }

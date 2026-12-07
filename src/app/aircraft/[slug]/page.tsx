@@ -11,7 +11,7 @@ import { CostEstimator } from "@/components/aircraft-guides/cost-estimator";
 import { defaultTbo, FUEL_BURN, getGuide, getGuides, GUIDE_BASE, guideHref, guideTitle, rateCalculatorHref, share } from "@/lib/aircraft-guides";
 import { faqJsonLd } from "@/lib/seo";
 import { pairsFor } from "@/lib/aircraft-compare";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * One aircraft model's ownership guide: the US fleet from the FAA registry, the model's ADs
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${t} Ownership Guide: Fleet, ADs and What to Check`,
     description,
     alternates: { canonical: guideHref(g.slug), types: { "text/markdown": `${guideHref(g.slug)}.md` } },
-    openGraph: { title: `${t} ownership guide`, description, url: guideHref(g.slug), type: "article" },
+    openGraph: { ...OG_DEFAULTS, title: `${t} ownership guide`, description, url: guideHref(g.slug), type: "article" },
   };
 }
 

@@ -9,7 +9,7 @@ import { HubSearch, type HubSearchItem } from "@/components/hub-search";
 import { TOPICS } from "@/content/regulations/registry.mjs";
 import { PARTS_WITH_PAGES, REG_BASE, REGS, TEXT_AS_OF, farCite, fullCite, partHref, regHref, regsInPart, regsInTopic, shortCite } from "@/lib/regulations";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FAA Regulations in Plain English for Owners, Flight Schools and Pilots",
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "The 14 CFR sections aircraft owners, flight schools, mechanics, instructors and renters look up most: inspections, maintenance records, ADs, medicals, currency and Part 141. Each explained in plain English beside the official eCFR text.",
   alternates: { canonical: REG_BASE, types: { "text/markdown": `${REG_BASE}.md` } },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "FAA regulations in plain English",
     description: "The FARs owners, flight schools and pilots look up most, explained beside the official text.",
     url: REG_BASE,

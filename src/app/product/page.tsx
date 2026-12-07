@@ -17,6 +17,7 @@ import { ProductMock } from "@/components/product-mock";
 import {
   SIGNUP_URL,
   TRIAL_DAYS,
+  OG_DEFAULTS,
 } from "@/lib/site";
 import { StoreBadges } from "@/components/store-badges";
 
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
     "Aircraft dispatch, fleet, billing, maintenance, and native iOS and Android apps. See how AerScheduler runs a flight school from desk to ramp.",
   alternates: { canonical: "/product" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "Flight School Management Product",
     description:
       "Dispatch, fleet, billing, and a native mobile app for flight schools, clubs, and FBOs.",

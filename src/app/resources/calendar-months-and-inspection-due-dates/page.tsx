@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "What 12 Calendar Months Means for an Annual Inspection";
 const PATH = "/resources/calendar-months-and-inspection-due-dates";
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "A calendar month runs to the end of the month, not to the anniversary and not to 30 days. What that means for the annual, the transponder check, the static system and the ELT, worked through with dates, and what it costs a flight school to get it wrong.",
   alternates: { canonical: PATH },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "An annual signed on 15 February is good through 28 February the following year. Why, which inspections work this way, and why tracking them as 365 days grounds airworthy aeroplanes.",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Check, Info } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, OG_DEFAULTS } from "@/lib/site";
 import { changelogDate, getChangelog, type ChangelogBlock } from "@/lib/changelog";
 
 export const metadata: Metadata = {
@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description: `What is new in ${SITE_NAME}: the features we ship for flight schools, flying clubs and maintenance shops, newest first.`,
   alternates: { canonical: "/changelog" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `${SITE_NAME} changelog`,
     description: "New features in AerScheduler, newest first.",
     url: "/changelog",

@@ -32,7 +32,7 @@ import {
   type RegPart,
 } from "@/lib/regulations";
 import { faqJsonLd } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * One address shape for two kinds of page: `/regulations/91-409` (a section)
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: regTitle(reg),
       description: reg.summary.description,
       alternates: { canonical: href, types: { "text/markdown": `${href}.md` } },
-      openGraph: { title: regTitle(reg), description: reg.summary.answer, url: href, type: "article" },
+      openGraph: { ...OG_DEFAULTS, title: regTitle(reg), description: reg.summary.answer, url: href, type: "article" },
     };
   }
   const part = getPart(slug);
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `14 CFR Part ${part.part}: ${part.title}, in plain English`,
     description: `The sections of 14 CFR Part ${part.part} (${part.title}) that owners, flight schools and pilots look up most, each explained in plain English beside the official eCFR text.`,
     alternates: { canonical: partHref(part.part), types: { "text/markdown": `${partHref(part.part)}.md` } },
-    openGraph: { title: `14 CFR Part ${part.part}: ${part.title}`, url: partHref(part.part) },
+    openGraph: { ...OG_DEFAULTS, title: `14 CFR Part ${part.part}: ${part.title}`, url: partHref(part.part) },
   };
 }
 

@@ -1,0 +1,186 @@
+{
+  "tools": [
+    {
+      "name": "listOrganizations",
+      "group": "Who and where",
+      "audience": "Everyone"
+    },
+    {
+      "name": "search",
+      "group": "Who and where",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listReservations",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "getReservation",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "createReservation",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "updateReservation",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "cancelReservation",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "getResourceAvailability",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "getMyAvailability",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listAircraft",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
+      "name": "getOrgUserLedger",
+      "group": "My account",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listInvoicesForMember",
+      "group": "My account",
+      "audience": "Everyone"
+    },
+    {
+      "name": "getMyMembership",
+      "group": "My account",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listCurrencies",
+      "group": "My account",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listEnrollments",
+      "group": "My account",
+      "audience": "Everyone"
+    },
+    {
+      "name": "createSquawk",
+      "group": "Maintenance",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listSquawks",
+      "group": "Maintenance",
+      "audience": "Admins, dispatchers and technicians"
+    },
+    {
+      "name": "listReminders",
+      "group": "Maintenance",
+      "audience": "Admins, dispatchers and technicians"
+    },
+    {
+      "name": "listFleetAirworthinessDirectives",
+      "group": "Maintenance",
+      "audience": "Owners, admins and technicians"
+    },
+    {
+      "name": "setResourceGrounding",
+      "group": "Maintenance",
+      "audience": "Admins and technicians"
+    },
+    {
+      "name": "listWorkOrders",
+      "group": "Maintenance",
+      "audience": "Owners, admins and technicians"
+    },
+    {
+      "name": "createWorkOrder",
+      "group": "Maintenance",
+      "audience": "Owners, admins and technicians"
+    },
+    {
+      "name": "listMyAircraft",
+      "group": "My aircraft at a shop",
+      "audience": "People who own an aircraft the shop works on"
+    },
+    {
+      "name": "requestWork",
+      "group": "My aircraft at a shop",
+      "audience": "People who own an aircraft the shop works on"
+    },
+    {
+      "name": "answerMyJob",
+      "group": "My aircraft at a shop",
+      "audience": "People who own an aircraft the shop works on"
+    },
+    {
+      "name": "createResource",
+      "group": "Running the organization",
+      "audience": "Admins"
+    },
+    {
+      "name": "listOrgUsers",
+      "group": "Running the organization",
+      "audience": "Everyone"
+    },
+    {
+      "name": "inviteMember",
+      "group": "Running the organization",
+      "audience": "Admins"
+    },
+    {
+      "name": "listInvoices",
+      "group": "Running the organization",
+      "audience": "Admins"
+    },
+    {
+      "name": "listOrganizationLedgerAccounts",
+      "group": "Running the organization",
+      "audience": "Admins"
+    },
+    {
+      "name": "updateOrganization",
+      "group": "Running the organization",
+      "audience": "Admins"
+    },
+    {
+      "name": "createLocation",
+      "group": "Running the organization",
+      "audience": "Admins"
+    },
+    {
+      "name": "runReport",
+      "group": "Running the organization",
+      "audience": "Everyone"
+    }
+  ],
+  "generic": [
+    {
+      "name": "find_operations",
+      "title": "Find AerScheduler operations",
+      "description": "Search every AerScheduler API operation you are allowed to use, by keyword and/or area. Returns operationIds with a one-line summary. Use describe_operation next for the inputs, then call_operation."
+    },
+    {
+      "name": "describe_operation",
+      "title": "Describe an AerScheduler operation",
+      "description": "The full description and input schema of one operation, by operationId (from find_operations)."
+    },
+    {
+      "name": "call_operation",
+      "title": "Call an AerScheduler operation",
+      "description": "Call any AerScheduler API operation you are allowed to use, by operationId. Put path and query parameters in `arguments` by name, and the request body in `arguments.body`, exactly as describe_operation lists them. Say what you are about to change before calling anything that is not a read."
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Flight Training Records, Syllabi, and Endorsements";
 const PATH = "/resources/flight-training-records";
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description: `What a flight school has to keep, and why a shared drive of PDFs stops working: versioned syllabi, hour requirements that move independently of lessons, records that cannot be edited after signing, and endorsements from AC 61-65K. Part 61 and Part 141, from ${SITE_NAME}.`,
   alternates: { canonical: PATH },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "Versioned syllabi, hours against lessons, append-only records, and signed endorsements. What Part 61 and Part 141 schools need to keep.",

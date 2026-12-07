@@ -5,13 +5,14 @@ import { AircraftTaxCalculator, type CalcState } from "@/components/aircraft-tax
 import { CALC } from "@/content/aircraft-tax/calc.mjs";
 import { ALL_REGIONS, PUBLISHED, TAX_BASE, regionHref } from "@/lib/aircraft-tax";
 import type { CalcRule } from "@/lib/aircraft-tax-calc";
+import { OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Aircraft Sales Tax Calculator by State",
   description:
     "Estimate the sales or use tax on buying or basing an aircraft, and the yearly state registration fee, from each state's quoted rules. Shows its working.",
   alternates: { canonical: `${TAX_BASE}/calculator` },
-  openGraph: { title: "Aircraft sales tax calculator", url: `${TAX_BASE}/calculator` },
+  openGraph: { ...OG_DEFAULTS, title: "Aircraft sales tax calculator", url: `${TAX_BASE}/calculator` },
   ...(PUBLISHED ? {} : { robots: { index: false, follow: true } }),
 };
 

@@ -59,6 +59,20 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
         ],
       },
+      /**
+       * Where an AI client looks for MCP servers on aerscheduler.com (MCP Server Cards,
+       * SEP-2127). It points at the Server Card the API serves at /mcp/server-card; the API
+       * serves the same catalog at api.aerscheduler.com/.well-known/ai-catalog.json from
+       * server/src/mcp/card.ts, so change both together.
+       */
+      {
+        source: "/.well-known/ai-catalog.json",
+        headers: [
+          { key: "Content-Type", value: "application/ai-catalog+json" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Cache-Control", value: "public, max-age=3600" },
+        ],
+      },
     ];
   },
   /**

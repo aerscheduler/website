@@ -13,7 +13,7 @@ import {
   endpointCount,
   getTagDocs,
 } from "@/lib/openapi";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, OG_DEFAULTS } from "@/lib/site";
 
 const TAGS = getTagDocs();
 const COUNT = endpointCount();
@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/docs/api" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `${SITE_NAME} API Documentation`,
     description: `Book aircraft, close out flights, and pull billing data from your own software. ${COUNT} endpoints, OpenAPI 3.1.`,
     url: "/docs/api",

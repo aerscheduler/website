@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
-import { LOGIN_URL, SIGNUP_URL, SITE_NAME } from "@/lib/site";
+import { LOGIN_URL, SIGNUP_URL, SITE_NAME, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Login",
   description: `Sign in to ${SITE_NAME} to manage your flight school schedule, billing, fleet, and team on web or in the native app.`,
   alternates: { canonical: "/login" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: `Login | ${SITE_NAME}`,
     description: `Sign in to your ${SITE_NAME} account.`,
     url: "/login",

@@ -6,6 +6,7 @@ import {
   competitorHref,
   getCompetitor,
 } from "@/lib/competitors";
+import { OG_DEFAULTS } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: competitor.seoDescription,
     alternates: { canonical: url },
     openGraph: {
+      ...OG_DEFAULTS,
       title: competitor.seoTitle,
       description: competitor.ogDescription,
       url,

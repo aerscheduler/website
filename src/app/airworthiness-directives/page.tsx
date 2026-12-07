@@ -9,7 +9,7 @@ import { TailCheckForm } from "@/components/ad-library/tail-check-form";
 import { LibraryNotice } from "@/components/ad-library/notice";
 import { AD_BASE, adDate, CHECK_BASE, fmt, getPages, getRecent, getStats, KINDS, pageHref, type KindSegment } from "@/lib/ad-library";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 export const revalidate = 604800; // A week; the API refreshes it the moment ADs change (AD_CACHE_TAG in lib/ad-library.ts).
 
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "Search FAA Airworthiness Directives by AD number, aircraft model, engine, propeller or equipment. Readable text, supersession links, new ADs within the hour, email alerts and CSV. Free, no account.",
   alternates: { canonical: AD_BASE, types: { "application/rss+xml": `${AD_BASE}/feed.xml` } },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "FAA Airworthiness Directive search",
     description: "FAA ADs, readable, by aircraft, engine, propeller and equipment. Free.",
     url: AD_BASE,

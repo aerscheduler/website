@@ -5,13 +5,14 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { PRICE_PER_AIRCRAFT, signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "QuickBooks Online Integration for Flight Schools",
   description: `${SITE_NAME} syncs paid flight school invoices to QuickBooks Online as Sales Receipts, matched to customers by email, on every plan. No CSV exports.`,
   alternates: { canonical: "/resources/quickbooks-integration" },
   openGraph: {
+    ...OG_DEFAULTS,
     title: "QuickBooks Online Integration for Flight Schools",
     description:
       "Paid AerScheduler invoices post to QuickBooks Online as Sales Receipts. Self-serve connect, every plan.",

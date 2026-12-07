@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Aircraft Maintenance Records a Flight School Has to Keep";
 const PATH = "/resources/aircraft-maintenance-records";
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "What 14 CFR 91.417 and 43.9 actually ask for, which records transfer with the aircraft when you sell it, and why a tracking system is not a logbook. Written for flight school owners, chief instructors and the mechanics who sign.",
   alternates: { canonical: PATH },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "The two lists in 91.417, the entry contents in 43.9, what transfers at sale, and the difference between a tracking record and a logbook entry.",

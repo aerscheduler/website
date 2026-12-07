@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 import { EndpointSection, plainText, renderInline } from "@/components/api-docs";
 import { ApiDocsMobileNav, ApiDocsNav } from "@/components/api-docs-nav";
 import { API_BASE_URL, getTagDoc, getTagDocs } from "@/lib/openapi";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * One statically-generated reference page per API area.
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "flight school software API",
     ],
     alternates: { canonical: `/docs/api/${tag.slug}` },
-    openGraph: { title, description, url: `/docs/api/${tag.slug}`, type: "article" },
+    openGraph: { ...OG_DEFAULTS, title, description, url: `/docs/api/${tag.slug}`, type: "article" },
   };
 }
 

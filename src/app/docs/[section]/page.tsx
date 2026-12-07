@@ -7,7 +7,7 @@ import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { DocsMobileNav, DocsNav } from "@/components/docs/docs-nav";
 import { DOC_SECTIONS, articleHref, getSection, type DocKind } from "@/lib/docs";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * A section landing page: every article in one area, grouped by what kind of
@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ],
     alternates: { canonical: `/docs/${section.slug}` },
     openGraph: {
+      ...OG_DEFAULTS,
       title: `${section.title}: ${SITE_NAME} documentation`,
       description,
       url: `/docs/${section.slug}`,

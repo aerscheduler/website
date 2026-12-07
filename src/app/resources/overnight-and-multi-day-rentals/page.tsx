@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/button";
 import { JsonLd } from "@/components/json-ld";
 import { faqJsonLd } from "@/lib/seo";
-import { signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { signupUrl, SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 const TITLE = "Overnight and Multi-Day Aircraft Rentals";
 const PATH = "/resources/overnight-and-multi-day-rentals";
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: `How to let a member keep an aircraft overnight without losing the weekend's revenue: multi-day bookings, a minimum charge per night away, and the disclosure that stops an argument at the front desk. From ${SITE_NAME}.`,
   alternates: { canonical: PATH },
   openGraph: {
+    ...OG_DEFAULTS,
     title: TITLE,
     description:
       "Book a trip that spans nights, charge a minimum per night away, and tell the member the price before they agree to it.",

@@ -8,7 +8,7 @@ import { FollowForm } from "@/components/ad-library/follow-form";
 import { PageGrid } from "@/components/ad-library/page-grid";
 import { LibraryNotice } from "@/components/ad-library/notice";
 import { AD_BASE, adDate, csvHref, fmt, getModelPage, getPages, KINDS, pageHref, type KindSegment } from "@/lib/ad-library";
-import { signupUrl } from "@/lib/site";
+import { signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 /**
  * One page of the library: every AD that names one aircraft model, engine family, or propeller
@@ -28,7 +28,7 @@ export async function modelMetadata(segment: KindSegment, slug: string): Promise
   if (!page) return { title: "Not found", robots: { index: false } };
   const title = titleFor(segment, page.name);
   const description = `All ${page.figures.total} Airworthiness Directives that name the ${page.name}, ${page.figures.notSuperseded} not superseded, laid out readably, with a CSV and email alerts for new ones.`;
-  return { title, description, alternates: { canonical: pageHref(page.kind, page.slug) }, openGraph: { title, description, url: pageHref(page.kind, page.slug) } };
+  return { title, description, alternates: { canonical: pageHref(page.kind, page.slug) }, openGraph: { ...OG_DEFAULTS, title, description, url: pageHref(page.kind, page.slug) } };
 }
 
 export async function ModelPageView({ segment, slug }: { segment: KindSegment; slug: string }) {
