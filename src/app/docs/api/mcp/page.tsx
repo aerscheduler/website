@@ -130,6 +130,13 @@ export default function McpDocsPage() {
             <strong>Allow</strong>. You are sent back to the app and it is connected.
           </p>
           <p>
+            Under the app&rsquo;s name, that page says who stands behind it. <strong>Published by claude.ai</strong> (or
+            vscode.dev, and so on) means the app publishes its details on its own website and {SITE_NAME} read them from
+            there. <strong>Unverified app</strong> means the app registered itself and could have chosen any name. The page
+            also shows where approving sends you; an app on your own computer gets an extra warning, because any program
+            there could borrow a known app&rsquo;s name. Only approve an app you just started connecting from yourself.
+          </p>
+          <p>
             The app then acts as you, in that organization, with your roles. It is shown only the operations your roles
             allow, every request is checked the same way the console checks it, and it can never change your password,
             create API keys, or delete your account or organization.
@@ -304,7 +311,14 @@ export default function McpDocsPage() {
             <li>
               Authorization server metadata: <code>{API_BASE_URL}/.well-known/oauth-authorization-server</code>
             </li>
-            <li>Dynamic client registration (RFC 7591), authorization code with PKCE (S256 only), scope <code>mcp</code>.</li>
+            <li>Authorization code with PKCE (S256 only), scope <code>mcp</code>.</li>
+            <li>
+              Client ID Metadata Documents: use the https URL of your client metadata document as the{" "}
+              <code>client_id</code> and skip registration (<code>client_id_metadata_document_supported</code> is true). We read
+              it with no redirects followed, up to 5 kB, and keep it for its <code>Cache-Control</code> max-age, held between 5
+              minutes and a day. Public clients only: <code>token_endpoint_auth_method</code> <code>none</code>.
+            </li>
+            <li>Dynamic client registration (RFC 7591) works too.</li>
             <li>Access tokens last an hour; refresh tokens rotate on every use and last 90 days.</li>
             <li>Stateless Streamable HTTP: one JSON-RPC request per POST, answered with JSON.</li>
           </ul>

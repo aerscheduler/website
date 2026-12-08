@@ -90,7 +90,7 @@ function mcpSection(): string[] {
   return [
     "## Use AerScheduler from an AI agent (MCP)",
     "",
-    `- MCP server: \`${API_BASE_URL}/mcp\` (Streamable HTTP, OAuth 2.1 with dynamic client registration). Works with ChatGPT, Claude, Gemini, Cursor, Claude Code and any MCP client.`,
+    `- MCP server: \`${API_BASE_URL}/mcp\` (Streamable HTTP, OAuth 2.1 with Client ID Metadata Documents or dynamic client registration). Works with ChatGPT, Claude, Gemini, Cursor, Claude Code and any MCP client.`,
     "- It is the whole AerScheduler API. The agent acts as the person who connected it, with their roles: book and reschedule flights, check aircraft and instructor availability, report squawks, track inspections and airworthiness directives, open maintenance work orders, invite members, and read invoices, balances and reports.",
     `- New users sign up while connecting: the sign-in page the agent opens has Create an account, and the ${TRIAL_DAYS}-day trial needs no card.`,
     `- Setup steps for each AI app: ${AI_PLATFORMS.map((p) => `[${p.name}](${abs(platformHref(p.slug))})`).join(", ")}, or [any MCP client](${abs("/docs/api/mcp")})`,
