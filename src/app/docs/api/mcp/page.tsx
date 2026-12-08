@@ -149,8 +149,11 @@ export default function McpDocsPage() {
             Students and renters can ask about themselves in their own words: &ldquo;When is my next flight?&rdquo;,
             &ldquo;What do I owe, and send me the link to pay it&rdquo;, &ldquo;What lesson am I on and what&rsquo;s
             next?&rdquo;, &ldquo;Am I current to rent the 172?&rdquo;, &ldquo;Move my Thursday flight an hour later.&rdquo;
-            Instructors can ask &ldquo;Which of my students haven&rsquo;t flown in two weeks?&rdquo; One tool,{" "}
-            <code>getMySummary</code>, answers most of these in a single call.
+            Instructors can ask &ldquo;Which of my students haven&rsquo;t flown in two weeks?&rdquo;, &ldquo;Which
+            flights do I still need to grade?&rdquo;, &ldquo;Grade Jordan&rsquo;s lesson 7 from this morning, satisfactory, and
+            sign it&rdquo; or &ldquo;What does Jordan have left before the stage check?&rdquo; One tool,{" "}
+            <code>getMySummary</code>, answers most of these in a single call. The tools tell an assistant to read the grades back
+            before it signs, because a signed lesson is frozen.
           </p>
         </Section>
 

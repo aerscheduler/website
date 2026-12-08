@@ -13376,6 +13376,18 @@
               "type": "integer"
             },
             "description": "The enrollment id."
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "summary"
+              ]
+            },
+            "description": "`summary` for the short version: the next lesson, the current stage with what is left before its stage check, hour standings (tenths), the last five lessons, anything graded but not yet signed, pace and what blocks graduation. Use it to answer questions about a student; leave it out for the full syllabus and every record."
           }
         ]
       }
@@ -14205,7 +14217,7 @@
           "Training"
         ],
         "summary": "Grade a lesson",
-        "description": "Creates or updates a training record. Editable until it is signed and **frozen the moment it is**. A passing grade on a lesson the syllabus marked sign-off optional also signs and posts credits (`signed: true` on the response), because the console then treats the lesson as complete and hides Sign. Pass `reservationId` to tie it to the booking it came from. Requires the **instructor** or **admin** role.",
+        "description": "Creates or updates a training record. Editable until it is signed and **frozen the moment it is**. A passing grade on a lesson the syllabus marked sign-off optional also signs and posts credits (`signed: true` on the response), because the console then treats the lesson as complete and hides Sign. Pass `reservationId` to tie it to the booking it came from. Requires the **instructor** or **admin** role.\n\n**Grading a lesson from a conversation:** find the lesson and its task ids with `listCandidateLessons` (`orgUserId` = the student, `q` = the lesson as named, and the booking `type`); its `recordId` is a draft to update, if there is one. Save the grade here with `taskGrades` (`lessonTaskId` from the lesson's `tasks`) and `reservationId`; hours are tenths. Then `signLessonRecord` with the returned record id, which freezes it, so read the grades back to the instructor before signing.",
         "responses": {
           "200": {
             "description": "Saved. `warning` carries a Part 141 out-of-order notice, if any. `signed` is true when a passing grade on a sign-off-optional lesson also posted its credits.",
@@ -15424,7 +15436,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "The student."
+            "description": "The student's member id."
           },
           {
             "name": "type",
@@ -15434,6 +15446,15 @@
               "type": "string"
             },
             "description": "The booking type: dual, solo, ground or sim. Omit for every lesson."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only lessons whose name matches, as the person said it: \"lesson 7\" (a number matches whole, so not lesson 17), \"steep turns\"."
           },
           {
             "name": "limit",
@@ -39060,7 +39081,7 @@
           "Members"
         ],
         "summary": "Where I stand",
-        "description": "One read about the signed-in person: **start here for any question about yourself.** It answers \"when is my next flight\", \"what do I owe and how do I pay\", \"am I current\", \"what lesson am I on and what is next\", \"who is my instructor\", \"which aircraft can I book\" and, for an instructor, \"which of my students have not flown lately\".\n\n- `me`: name, `memberId` (the id bookings, invoices and training take), `userId` (the id availability takes), roles, whether grounded.\n- `nextBookings`: up to six bookings in the next 30 days that have not finished, soonest first. `status` is scheduled, out, overdue or back.\n- `money`: `owedCents` is everything outstanding (unpaid invoices, plus a negative prepaid balance where the school uses prepaid accounts). `unpaidInvoices.oldest` lists up to five with a `payLink` to pay each one.\n- `currencies`: anything that expires, worst first, with `state` good, warning (30 days or less) or expired.\n- `training`: the live course, `nextLesson` by name and stage, lessons complete of total, and hour standings against the course's requirements (`creditedDeci` / `requiredDeci` in tenths).\n- `myInstructors`: the instructors assigned to this student.\n- `booking`: `needsApproval` (book with `createBookingRequest` instead of `createReservation`), `onlyApprovedAircraft`, and `approvedAircraft`.\n- `instructing` (instructors only): upcoming flights, lessons waiting for a grade, flights not closed out, and each assigned student with `daysSinceFlown`, `nextBookingAt` and their next lesson, longest since flying first.\n- `maintenance` (admins, dispatchers, technicians): open and grounding squawks, overdue and due-soon inspections.\n- `fleet`: today's status of each aircraft.\n\nMoney is in cents (`money.currency`), hours in tenths.",
+        "description": "One read about the signed-in person: **start here for any question about yourself.** It answers \"when is my next flight\", \"what do I owe and how do I pay\", \"am I current\", \"what lesson am I on and what is next\", \"who is my instructor\", \"which aircraft can I book\" and, for an instructor, \"which of my students have not flown lately\".\n\n- `me`: name, `memberId` (the id bookings, invoices and training take), `userId` (the id availability takes), roles, whether grounded.\n- `nextBookings`: up to six bookings in the next 30 days that have not finished, soonest first. `status` is scheduled, out, overdue or back.\n- `money`: `owedCents` is everything outstanding (unpaid invoices, plus a negative prepaid balance where the school uses prepaid accounts). `unpaidInvoices.oldest` lists up to five with a `payLink` to pay each one.\n- `currencies`: anything that expires, worst first, with `state` good, warning (30 days or less) or expired.\n- `training`: the live course, `nextLesson` by name and stage, lessons complete of total, and hour standings against the course's requirements (`creditedDeci` / `requiredDeci` in tenths).\n- `myInstructors`: the instructors assigned to this student.\n- `booking`: `needsApproval` (book with `createBookingRequest` instead of `createReservation`), `onlyApprovedAircraft`, and `approvedAircraft`.\n- `instructing` (instructors only): upcoming flights; `flightsToGrade`, the dual, ground and sim flights they taught in the last 30 days with no lesson recorded for an enrolled student (each with the `reservationId`, student and `enrollmentId` that `saveLessonRecord` needs); flights not closed out today; and each assigned student with `daysSinceFlown`, `nextBookingAt` and their next lesson, longest since flying first.\n- `maintenance` (admins, dispatchers, technicians): open and grounding squawks, overdue and due-soon inspections.\n- `fleet`: today's status of each aircraft.\n\nMoney is in cents (`money.currency`), hours in tenths.",
         "responses": {
           "200": {
             "description": "Success.",

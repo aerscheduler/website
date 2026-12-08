@@ -86,6 +86,26 @@
       "audience": "Everyone"
     },
     {
+      "name": "getEnrollmentProgress",
+      "group": "Training",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listCandidateLessons",
+      "group": "Training",
+      "audience": "Instructors and admins"
+    },
+    {
+      "name": "saveLessonRecord",
+      "group": "Training",
+      "audience": "Instructors and admins"
+    },
+    {
+      "name": "signLessonRecord",
+      "group": "Training",
+      "audience": "Instructors and admins"
+    },
+    {
       "name": "createSquawk",
       "group": "Maintenance",
       "audience": "Everyone"
