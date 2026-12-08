@@ -21,6 +21,16 @@
       "audience": "Everyone"
     },
     {
+      "name": "listConversations",
+      "group": "Messages",
+      "audience": "Everyone"
+    },
+    {
+      "name": "sendMessage",
+      "group": "Messages",
+      "audience": "Everyone"
+    },
+    {
       "name": "listReservations",
       "group": "The schedule",
       "audience": "Everyone"
@@ -178,17 +188,17 @@
     {
       "name": "updateOrganization",
       "group": "Running the organization",
-      "audience": "Admins"
+      "audience": "Admins of an organization still being set up"
     },
     {
       "name": "createLocation",
       "group": "Running the organization",
-      "audience": "Admins"
+      "audience": "Admins of an organization still being set up"
     },
     {
       "name": "runReport",
       "group": "Running the organization",
-      "audience": "Everyone"
+      "audience": "Admins, dispatchers and technicians"
     }
   ],
   "generic": [

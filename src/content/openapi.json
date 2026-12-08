@@ -41,6 +41,10 @@
       "description": "Booking, rescheduling, and closing out flights."
     },
     {
+      "name": "Messages",
+      "description": "A member's own conversations: read them and send messages, as that person. Not available to API keys."
+    },
+    {
       "name": "Cost splitting",
       "description": "How a booking's cost divides when more than one person is on it. Each person is billed separately, so a shared booking produces one invoice per payer. An organization that sets no rules bills one person for the whole booking."
     },
@@ -608,6 +612,110 @@
                     "type": "boolean"
                   }
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/orgUser/grounding": {
+      "patch": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Ground or reinstate a member",
+        "description": "Takes a member off the schedule (\"medical expired\", \"owes money\") or puts them back. A grounded member cannot be booked on an aircraft, and the reason is shown to them and wherever their name appears. The member is told, and the audit trail records who did it, only when this changes something. Takes the member's **user id** (`user.id` on `listOrgUsers`). Requires the **admin** or **dispatcher** role.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "`memberId`, `userId`, `name`, `grounded`, `groundedReason`."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`grounded` missing, or grounding without a reason.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not an admin or dispatcher, or not a member of your organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "setMemberGrounding",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The member's user id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Which way, and why.",
+                "properties": {
+                  "grounded": {
+                    "type": "boolean",
+                    "description": "`true` grounds them, `false` puts them back on the schedule."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 60,
+                    "description": "Required when grounding."
+                  }
+                },
+                "required": [
+                  "grounded"
+                ]
               }
             }
           }
@@ -6945,7 +7053,7 @@
         "description": "Bookings overlapping a date window. **`startDate` and `endDate` are required** , unlike every other list in this API, this one will not return an unbounded set.",
         "responses": {
           "200": {
-            "description": "The bookings.",
+            "description": "The bookings (short rows with `view=summary`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -7105,6 +7213,27 @@
               "format": "date-time"
             },
             "description": "Only bookings that finished before this instant, ISO 8601. Note the date range is an *overlap* query , narrowing `endDate` will not exclude a flight that is still out, and this will."
+          },
+          {
+            "name": "awaitingCloseOut",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Set `true` for only the flights that have ended, were not cancelled, and are not fully closed out: readings missing, or a pilot still to sign off. The same rule as the flights report's Closed out and Signed off columns."
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "summary"
+              ]
+            },
+            "description": "`summary` for one short row per booking (about a tenth the size): id, title, type, start, end, time zone, aircraft, the instructors, students and renters by member id and name, ramp status, and whether it is closed out and signed off. Use it to read a day's board."
           },
           {
             "name": "limit",
@@ -23484,7 +23613,7 @@
         "description": "Live reminders across the fleet, most urgent first.\n\nEach reminder carries a computed `due` block , how many hours are left on the meter, or how many days until the date , so you don't have to recombine the template's interval with the aircraft's meters yourself.",
         "responses": {
           "200": {
-            "description": "The reminders.",
+            "description": "The reminders. Hour figures in the `due` block are TENTHS of an hour (`hoursRemaining: 50` is 5.0 hours).",
             "content": {
               "application/json": {
                 "schema": {
@@ -23572,6 +23701,26 @@
               "type": "string"
             },
             "description": "Free-text over the reminder, its template and the tail number."
+          },
+          {
+            "name": "dueWithinHours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Only reminders due within this many HOURS of meter time (whole hours, not tenths), overdue included: \"what's due in the next 50 hours\" is `50`."
+          },
+          {
+            "name": "dueWithinDays",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "description": "Only reminders due within this many days, overdue included. With `dueWithinHours`, either clock counts."
           },
           {
             "name": "limit",
@@ -23809,6 +23958,45 @@
               "type": "integer"
             },
             "description": "The aircraft's resource id."
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only ADs in these states: `to_review`, `applies`, `not_applicable`. Comma-separate for several."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Items to return, 1 to 200. `page` on the answer says how many there are."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Items to skip."
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "`false` leaves out each AD's applicability, summary and details (read one AD in full with `getAirworthinessDirective`). The list is far smaller."
           }
         ]
       }
@@ -23948,6 +24136,18 @@
               "type": "string"
             },
             "description": "The AD number, e.g. `2013-11-11`."
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "summary"
+              ]
+            },
+            "description": "`summary` answers with the aircraft's `counts` and the one AD just decided (`item`) instead of the whole list."
           }
         ],
         "requestBody": {
@@ -24364,7 +24564,48 @@
             }
           }
         },
-        "operationId": "listFleetAirworthinessDirectives"
+        "operationId": "listFleetAirworthinessDirectives",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only ADs in these states: `to_review`, `applies`, `not_applicable`. Comma-separate for several."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "description": "Items to return, 1 to 200. `page` on the answer says how many there are."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Items to skip."
+          },
+          {
+            "name": "resourceId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only these aircraft. Comma-separate for several."
+          }
+        ]
       }
     },
     "/maintenance/airworthiness-directives/coverage": {
@@ -38430,7 +38671,7 @@
           "Reports"
         ],
         "summary": "List available reports",
-        "description": "Every report you may run, with its id and category. **Start here**: the ids returned are what `POST /reports/run` and `POST /reports/export` take, and the catalog is filtered to what your roles allow, so you never see a report you cannot run.",
+        "description": "Every report you may run, with its id and category. **Start here**: the ids returned are what `POST /reports/run` and `POST /reports/export` take, and the catalog is filtered to what your roles allow, so you never see a report you cannot run.\n\n`view=compact` sends each report's id, name and description, `columns` as `{ key: type }` (money is cents, hours are tenths), the column keys it can be `groupBy`, and `filters` as `{ key: type }` (with the `values` of a short fixed list), without the dropdown choices: about a fifth of the size. Use it to choose a report and its arguments.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -38495,7 +38736,21 @@
             }
           }
         },
-        "operationId": "listReports"
+        "operationId": "listReports",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "compact"
+              ]
+            },
+            "description": "`compact` for the short catalog."
+          }
+        ]
       }
     },
     "/reports/run": {
@@ -38504,7 +38759,7 @@
           "Reports"
         ],
         "summary": "Run a report",
-        "description": "Runs one report from the catalog (`listReports`) and returns columns, rows, and totals.\n\n**Units.** A column's `type` says how to read it: `money` is integer **cents** in the organization's currency (`currency` on the result; 1061277 is 10,612.77), `hours` is integer **tenths of an hour** (1431 is 143.1 h), `percent` is 0..1.\n\n**Grouping.** A report has a default grouping; `groupBy: null` gives one row per record instead (for example `ar-aging` with `groupBy: null` lists each customer and what they owe). Group by any column key the catalog lists for the report.",
+        "description": "Runs one report from the catalog (`listReports`) and returns columns, rows, and totals.\n\n**Units.** A column's `type` says how to read it: `money` is integer **cents** in the organization's currency (`currency` on the result; 1061277 is 10,612.77), `hours` is integer **tenths of an hour** (1431 is 143.1 h), `percent` is 0..1.\n\n**Grouping.** A report has a default grouping; `groupBy: null` gives one row per record instead (for example `ar-aging` with `groupBy: null` lists each customer and what they owe). Group by any column key the catalog lists for the report.\n\n**The reports**, by `reportId` (your roles decide which you may run; `listReports` with `view=compact` has each one's columns and filters): `revenue` (Revenue), `payments` (Payments received), `items-sold` (Items sold), `memberships` (Memberships and dues), `tax` (Tax collected), `ar-aging` (Accounts receivable), `utilization` (Utilization), `flights` (Flight log), `cancellations` (Cancellations & no-shows), `booking-requests` (Booking requests), `aircraft` (Fleet), `squawks` (Squawks & downtime), `maintenance` (Maintenance due), `airworthiness` (Airworthiness compliance), `ad-status` (AD status), `shop-jobs` (Work orders), `shop-lines` (Labor and parts), `instructors` (Instructor activity), `customers` (Customer activity), `training-progress` (Student progress), `documents` (Document expirations), `currency` (Pilot currency), `endorsements` (Endorsement expirations), `training-records` (Training records).",
         "responses": {
           "200": {
             "description": "Success.",
@@ -39069,6 +39324,528 @@
                     }
                   }
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/conversations": {
+      "get": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "My conversations",
+        "description": "The signed-in person's conversations, pinned first and then newest activity first, each with its title, the people in it, the last message and how many are unread. **The person signed in themselves only**: a connected AI app signed in as them, or their own session. An API key acts for the organization and is refused, as is a support session. `nextCursor` on the answer is `before` for the next page.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "An API key or a support session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listConversations",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Only conversations whose title or a person in them matches."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Conversations to return, 1 to 100. Defaults to 30."
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The `nextCursor` of the previous page."
+          }
+        ]
+      }
+    },
+    "/conversations/search": {
+      "get": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Search my messages",
+        "description": "Messages whose words contain `q`, newest first, across every conversation the person is in (or one, with `conversationId`). Each hit carries its conversation's title. **The person signed in themselves only**: a connected AI app signed in as them, or their own session. An API key acts for the organization and is refused, as is a support session.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "An API key or a support session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "searchMessages",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Two characters or more."
+          },
+          {
+            "name": "conversationId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Only this conversation."
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A message id, to page back."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Messages to return."
+          }
+        ]
+      }
+    },
+    "/conversations/direct": {
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Open a conversation with someone",
+        "description": "Finds, or starts, the one-to-one conversation with another member (their member id, `id` on `listOrgUsers`). Send to it with `sendMessage`. **The person signed in themselves only**: a connected AI app signed in as them, or their own session. An API key acts for the organization and is refused, as is a support session.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "The conversation, with its `id`."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "An API key or a support session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Nobody you may message has that id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "openDirectConversation",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Who.",
+                "properties": {
+                  "orgUserId": {
+                    "type": "integer",
+                    "description": "The other person's member id."
+                  }
+                },
+                "required": [
+                  "orgUserId"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/conversations/{conversationId}/messages": {
+      "get": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Read a conversation",
+        "description": "Messages oldest first. `before` (a message id) pages back through history; `after` returns only what arrived since. **The person signed in themselves only**: a connected AI app signed in as them, or their own session. An API key acts for the organization and is refused, as is a support session.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "An API key or a support session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not a conversation you are in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listMessages",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The conversation id."
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A message id: older messages than it."
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "A message id: newer messages than it."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Messages to return."
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Messages"
+        ],
+        "summary": "Send a message",
+        "description": "Posts a message in a conversation the person is in, as them; the others are notified as for any message. **Read the words back to the person before sending.** `clientId` makes a retry safe: the same one returns the message already sent rather than posting it twice. **The person signed in themselves only**: a connected AI app signed in as them, or their own session. An API key acts for the organization and is refused, as is a support session.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Already sent with this `clientId`."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "The message sent."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "An API key or a support session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not a conversation you are in.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The other person is no longer a member.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "sendMessage",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The conversation id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "The message.",
+                "properties": {
+                  "body": {
+                    "type": "string",
+                    "maxLength": 4000,
+                    "description": "What to say."
+                  },
+                  "clientId": {
+                    "type": "string",
+                    "maxLength": 64,
+                    "description": "Your own id for this message, so a retry does not post it twice."
+                  },
+                  "replyToId": {
+                    "type": "integer",
+                    "description": "A message in this conversation that this one answers."
+                  }
+                },
+                "required": [
+                  "body"
+                ]
               }
             }
           }

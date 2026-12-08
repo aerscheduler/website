@@ -155,6 +155,13 @@ export default function McpDocsPage() {
             <code>getMySummary</code>, answers most of these in a single call. The tools tell an assistant to read the grades back
             before it signs, because a signed lesson is frozen.
           </p>
+          <p>
+            Technicians can ask &ldquo;What&rsquo;s due on the fleet in the next 50 hours?&rdquo; or &ldquo;Which ADs on N172SP
+            still need review?&rdquo;; dispatchers &ldquo;Which of yesterday&rsquo;s flights aren&rsquo;t closed out?&rdquo; or
+            &ldquo;Ground Sam, his medical expired.&rdquo; Everyone can ask &ldquo;Any new messages?&rdquo; or &ldquo;Tell my
+            instructor I&rsquo;ll be ten minutes late&rdquo;: messages go out as you, so the tools tell the assistant to read them back first.
+            Messages are for a person&rsquo;s own connection only, never an API key.
+          </p>
         </Section>
 
         <Section id="claude" title="Claude">
