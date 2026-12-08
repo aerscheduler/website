@@ -145,6 +145,13 @@ export default function McpDocsPage() {
             New organization? After you approve, ask the assistant to set things up: &ldquo;Add N172SP, a Cessna 172S at
             $165 an hour wet, based at KAPA, and invite my instructor Sam at sam@example.com.&rdquo;
           </p>
+          <p>
+            Students and renters can ask about themselves in their own words: &ldquo;When is my next flight?&rdquo;,
+            &ldquo;What do I owe, and send me the link to pay it&rdquo;, &ldquo;What lesson am I on and what&rsquo;s
+            next?&rdquo;, &ldquo;Am I current to rent the 172?&rdquo;, &ldquo;Move my Thursday flight an hour later.&rdquo;
+            Instructors can ask &ldquo;Which of my students haven&rsquo;t flown in two weeks?&rdquo; One tool,{" "}
+            <code>getMySummary</code>, answers most of these in a single call.
+          </p>
         </Section>
 
         <Section id="claude" title="Claude">

@@ -11,6 +11,16 @@
       "audience": "Everyone"
     },
     {
+      "name": "getMySummary",
+      "group": "My account",
+      "audience": "Everyone"
+    },
+    {
+      "name": "listMyReservations",
+      "group": "The schedule",
+      "audience": "Everyone"
+    },
+    {
       "name": "listReservations",
       "group": "The schedule",
       "audience": "Everyone"
@@ -24,6 +34,11 @@
       "name": "createReservation",
       "group": "The schedule",
       "audience": "Everyone"
+    },
+    {
+      "name": "createBookingRequest",
+      "group": "The schedule",
+      "audience": "Members whose bookings the desk approves first"
     },
     {
       "name": "updateReservation",
@@ -48,11 +63,6 @@
     {
       "name": "listAircraft",
       "group": "The schedule",
-      "audience": "Everyone"
-    },
-    {
-      "name": "getOrgUserLedger",
-      "group": "My account",
       "audience": "Everyone"
     },
     {
@@ -142,11 +152,6 @@
     },
     {
       "name": "listInvoices",
-      "group": "Running the organization",
-      "audience": "Admins"
-    },
-    {
-      "name": "listOrganizationLedgerAccounts",
       "group": "Running the organization",
       "audience": "Admins"
     },

@@ -2640,7 +2640,7 @@
           "Organizations"
         ],
         "summary": "List member account balances",
-        "description": "Organization-wide ledger roster for the Operations Billing desk. **Admin only.** Current members only (not archived, not API keys). `summary` is org-wide and ignores `q` / `status`. Default sort is most owing first (`balanceCents` ascending).",
+        "description": "Organization-wide ledger roster for the Operations Billing desk. **Admin only.** Current members only (not archived, not API keys). `summary` is org-wide and ignores `q` / `status`. Default sort is most owing first (`balanceCents` ascending).\n\n**Prepaid accounts only.** Most schools bill by invoice, and for them every balance here is 0 whatever is unpaid. To answer \"who owes us money\" either way, run the `ar-aging` report (`runReport`) with `groupBy: null`.",
         "responses": {
           "200": {
             "description": "Paged accounts plus org-wide totals.",
@@ -5054,7 +5054,7 @@
           "Members"
         ],
         "summary": "Get a member's ledger",
-        "description": "Account balance and append-only ledger entries for one member. **Self or admin.** When ledger mode is on, money-in and refunds are separate write routes under this path. `ledgerEnabled` tells you whether the org is in ledger billing mode; the balance is still returned when mode is off (usually 0).",
+        "description": "Account balance and append-only ledger entries for one member. **Self or admin.** When ledger mode is on, money-in and refunds are separate write routes under this path. `ledgerEnabled` tells you whether the org is in ledger billing mode; the balance is still returned when mode is off (usually 0).\n\n**This is not \"what do I owe\" on its own.** Most schools bill by invoice: what a member owes is their unpaid invoices (`listInvoicesForMember` with `paid=false` and `voided=false`), plus a negative balance here only when `ledgerEnabled` is true.",
         "responses": {
           "200": {
             "description": "Balance plus a page of entries.",
@@ -7476,7 +7476,7 @@
           "Reservations"
         ],
         "summary": "Update a reservation",
-        "description": "Reschedules or edits a booking. The same clash and role rules as create apply.",
+        "description": "Reschedules or edits a booking. The same clash and role rules as create apply.\n\n**Send only what changes.** Without `type`, every field you leave out keeps its stored value: `{ start, end }` moves a flight and keeps its aircraft, crew and title; `{ resource: { id } }` swaps the aircraft. `personnel`, when sent, is the WHOLE crew: send every person who should stay on, as organization-user (member) ids.\n\n**With `type`, the body is the whole booking**, as the AerScheduler apps send it: a side of `personnel` you leave out is emptied, a title you leave out becomes the type's default name, and changing the type without `personnel` empties the crew.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -7494,7 +7494,7 @@
             }
           },
           "400": {
-            "description": "Rejected , usually a clash.",
+            "description": "Rejected, usually a clash.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7552,19 +7552,98 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Fields to change.",
+                "description": "Fields to change. Leave out what stays the same.",
                 "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "solo",
+                      "shared",
+                      "dual",
+                      "ground",
+                      "guest",
+                      "sim",
+                      "rental",
+                      "maintenance"
+                    ],
+                    "description": "Only to change the kind of booking. Sending it makes this a whole-booking edit (see above)."
+                  },
                   "title": {
                     "type": "string",
                     "maxLength": 50
                   },
                   "start": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "description": "New start. Must carry an explicit offset or `Z`."
                   },
                   "end": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "description": "New end. Must carry an explicit offset or `Z`."
+                  },
+                  "resource": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      }
+                    },
+                    "description": "A different aircraft, simulator or room, as `{ id }`."
+                  },
+                  "location": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      }
+                    },
+                    "description": "A different place, as `{ id }`."
+                  },
+                  "personnel": {
+                    "type": "object",
+                    "description": "The whole crew after the edit, as member ids (`listOrgUsers` `id`, not `user.id`). Leave it out to keep everyone.",
+                    "properties": {
+                      "instructors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      },
+                      "students": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      },
+                      "renters": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      },
+                      "guests": {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    }
                   },
                   "notes": {
                     "type": "string"
@@ -7609,7 +7688,7 @@
           "Reservations"
         ],
         "summary": "Cancel a reservation",
-        "description": "Cancels rather than destroys: the booking stays readable with `cancelledAt` set, which is what keeps cancellation reporting honest. Both fields are required , `cancellationCategory` is what the report counts, `cancellationReason` is the detail that makes a count actionable. Get the current list of categories from `GET /reports/cancellations/categories`; sending a value that isn't on it is rejected.\n\n`409 RESERVATION_RAMPED_OUT` once the aircraft has left: a flight that has flown cannot be cancelled, because ramp-in has already advanced the aircraft's own Hobbs and tach and cancelling cannot put them back. Void any invoice, reopen the close-out, and correct the readings instead.",
+        "description": "Cancels rather than destroys: the booking stays readable with `cancelledAt` set, which is what keeps cancellation reporting honest. Both fields are required: `category` is what the report counts, `reason` is the detail that makes a count actionable (\"ceiling 600 overcast\", \"sick\"). The categories: `weather` (Weather), `maintenance` (Aircraft maintenance), `aircraft_unavailable` (Aircraft unavailable), `instructor_unavailable` (Instructor unavailable), `no_show` (No-show), `customer_cancelled` (Student or renter unavailable), `rescheduled` (Rescheduled to another time), `booked_in_error` (Booked in error). A person who is ill or busy is `customer_cancelled`.\n\n`409 RESERVATION_RAMPED_OUT` once the aircraft has left: a flight that has flown cannot be cancelled, because ramp-in has already advanced the aircraft's own Hobbs and tach and cancelling cannot put them back. Void any invoice, reopen the close-out, and correct the readings instead.",
         "responses": {
           "204": {
             "description": "Success. No body."
@@ -7688,10 +7767,22 @@
                   "reason": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 200
+                    "maxLength": 200,
+                    "description": "What happened, in a few words."
                   },
                   "category": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "weather",
+                      "maintenance",
+                      "aircraft_unavailable",
+                      "instructor_unavailable",
+                      "no_show",
+                      "customer_cancelled",
+                      "rescheduled",
+                      "booked_in_error"
+                    ],
+                    "description": "What kind of cancellation this is."
                   }
                 },
                 "required": [
@@ -8169,7 +8260,7 @@
           "Reservations"
         ],
         "summary": "Ramp out",
-        "description": "Records departure meter readings and marks the aircraft off the ramp. The first step of closing a flight out.",
+        "description": "Records departure meter readings and marks the aircraft off the ramp. The first step of closing a flight out.\n\nReadings are in **tenths of an hour** (1234.5 h is 12345), and should match the aircraft's current readings (`hobbsTime` / `tachTime` on the aircraft, also in tenths). One a fifth of the aircraft's or five times it is refused with `409 METER_ANOMALY`; resubmit with `confirmMeterAnomaly: true` only if the meter really changed.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -8187,7 +8278,7 @@
             }
           },
           "400": {
-            "description": "`RESOURCE_ALREADY_RAMPED_OUT`: the aircraft is still out on another booking (`details.holdingReservationId` names it). `RESERVATION_ALREADY_RAMPED_IN`: this flight has already come back; correct its readings instead. Or you are not on this booking.",
+            "description": "`RESOURCE_ALREADY_RAMPED_OUT`: the aircraft is still out on another booking (`details.holdingReservationId` names it). `RESERVATION_ALREADY_RAMPED_IN`: this flight has already come back; correct its readings instead. A reading with a fraction (send tenths). Or you are not on this booking.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8208,6 +8299,16 @@
           },
           "403": {
             "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`METER_ANOMALY`: the reading is nowhere near the aircraft's own. See `details.anomalies`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8248,10 +8349,18 @@
                 "description": "Departure readings.",
                 "properties": {
                   "hobbsTimeOut": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Hobbs at departure, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
                   },
                   "tachTimeOut": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Tach at departure, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
+                  },
+                  "confirmMeterAnomaly": {
+                    "type": "boolean",
+                    "description": "Set true to accept a reading the guard flagged."
                   }
                 },
                 "required": [
@@ -8359,10 +8468,14 @@
                 "description": "Return readings.",
                 "properties": {
                   "hobbsTimeIn": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Hobbs on return, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
                   },
                   "tachTimeIn": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Tach on return, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
                   },
                   "confirmMeterAnomaly": {
                     "type": "boolean",
@@ -8647,20 +8760,28 @@
                 "description": "The corrected figures. Send both halves of whichever meter you are correcting.",
                 "properties": {
                   "hobbsTimeOut": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Hobbs at departure, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
                   },
                   "hobbsTimeIn": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Hobbs on return, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
                   },
                   "tachTimeOut": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Tach at departure, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
                   },
                   "tachTimeIn": {
-                    "type": "number"
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Tach on return, in TENTHS of an hour as a whole number: 1234.5 hours is 12345. A value with a fraction is refused."
                   },
                   "briefing": {
                     "type": "number",
-                    "description": "Instruction time, on a booking measured by it."
+                    "description": "Instruction time, on a booking measured by it, in tenths of an hour (1.5 h is 15)."
                   },
                   "confirmMeterAnomaly": {
                     "type": "boolean"
@@ -15665,7 +15786,7 @@
           "Availability"
         ],
         "summary": "Your free windows",
-        "description": "When you are free in a window, after bookings are subtracted.",
+        "description": "When you are free in a window, after bookings are subtracted. With both `startDate` and `endDate`, only the free time inside that range comes back. Windows follow the organization's booking policy (operating hours, and how far ahead members may book), so an empty list for a date weeks away can mean it is not bookable yet rather than taken.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -15833,7 +15954,7 @@
           "Availability"
         ],
         "summary": "A person's free windows",
-        "description": "Used to find an instructor's open slots.",
+        "description": "Used to find an instructor's open slots. Takes the person's USER id (`user.id` on listOrgUsers), not their member id. With both `startDate` and `endDate`, only the free time inside that range comes back. Windows follow the organization's booking policy (operating hours, and how far ahead members may book), so an empty list for a date weeks away can mean it is not bookable yet rather than taken.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -16010,7 +16131,7 @@
           "Availability"
         ],
         "summary": "A resource's free windows",
-        "description": "Used to find an aircraft's open slots before booking.",
+        "description": "Used to find an aircraft's open slots before booking. With both `startDate` and `endDate`, only the free time inside that range comes back. Windows follow the organization's booking policy (operating hours, and how far ahead members may book), so an empty list for a date weeks away can mean it is not bookable yet rather than taken.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -16703,7 +16824,7 @@
           "Resources"
         ],
         "summary": "Ground an aircraft or return it to service",
-        "description": "Takes a tail off the line, or puts it back. Requires the **admin** or **technician** role.\n\nIts own endpoint rather than a field on `PATCH /resources/{id}`, which is admin-only: a technician signs maintenance off and has to be able to release the aircraft afterwards.\n\nGrounding requires a `reason`, which is shown wherever the aircraft appears. The reason you send is treated as a PERSON'S decision and is never cleared automatically. Holds the system applies itself (an inspection coming due, an open grounding squawk) are released on their own once nothing is outstanding; yours are not, and stay until someone sends `grounded: false` here.",
+        "description": "Takes a tail off the line, or puts it back. Requires the **admin** or **technician** role.\n\nIts own endpoint rather than a field on `PATCH /resources/{id}`, which is admin-only: a technician signs maintenance off and has to be able to release the aircraft afterwards.\n\nGrounding requires a `reason`, which is shown wherever the aircraft appears. The reason you send is treated as a PERSON'S decision and is never cleared automatically. Holds the system applies itself (an inspection coming due, an open grounding squawk) are released on their own once nothing is outstanding; yours are not, and stay until someone sends `grounded: false` here.\n\n**Returning an aircraft to service while something still holds it** (an open grounding squawk, or an inspection that came due and is not signed off) is refused with `409 OPEN_GROUNDING_HOLDS` naming them, for API keys and AI agents. Resolve them first (`updateSquawk`, `completeReminder`), or resend with `confirmOpenHolds: true` once a person has decided to fly it anyway. A grounding squawk filed with `createSquawk` grounds the aircraft by itself, so there is no need to call this as well.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -16742,6 +16863,16 @@
           },
           "403": {
             "description": "Not an admin or technician, or the resource belongs to another organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`OPEN_GROUNDING_HOLDS`: something still holds the aircraft down. `details.squawks` and `details.inspections` name it.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16789,6 +16920,10 @@
                     "type": "string",
                     "maxLength": 60,
                     "description": "Required when grounding. Ignored when returning to service."
+                  },
+                  "confirmOpenHolds": {
+                    "type": "boolean",
+                    "description": "Return it to service even though a grounding squawk or a due inspection is still open."
                   }
                 },
                 "required": [
@@ -22872,7 +23007,7 @@
                       "normal",
                       "low"
                     ],
-                    "description": "How urgent it is. Defaults to `normal`. `grounding` records that the aircraft should not fly, and is what the Squawks report's Grounding filter selects; it does not by itself set the aircraft's `grounded` flag."
+                    "description": "How urgent it is. Defaults to `normal`. `grounding` means the aircraft must not fly: it grounds the aircraft by itself, and resolving the last open grounding squawk (with no inspection due) returns it to service on its own. Do not also call `setResourceGrounding`, which would add a hold a person must clear by hand."
                   },
                   "fileNames": {
                     "type": "array",
@@ -22976,7 +23111,7 @@
           "Maintenance"
         ],
         "summary": "Act on a squawk",
-        "description": "Resolves or reopens a squawk. This is a POST rather than a PATCH for historical reasons; an `action` field in the body is required.",
+        "description": "Resolves or verifies a squawk. This is a POST rather than a PATCH for historical reasons; `action` is required. `resolve` records the fix (`completedAt` required, `notes` for what was done); resolving the last open grounding squawk returns the aircraft to service on its own when no inspection is due. `verify` is the second signature on a resolved squawk.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -22993,6 +23128,16 @@
               }
             }
           },
+          "400": {
+            "description": "`action` missing or not `resolve`/`verify`, or `completedAt` missing to resolve.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "401": {
             "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
             "content": {
@@ -23004,17 +23149,7 @@
             }
           },
           "403": {
-            "description": "Authenticated, but not allowed to do this.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "No such squawk, or no `action` was supplied.",
+            "description": "Not a technician or admin, or not your organization's squawk.",
             "content": {
               "application/json": {
                 "schema": {
@@ -23055,13 +23190,21 @@
                 "description": "What to do.",
                 "properties": {
                   "action": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "resolve",
+                      "verify"
+                    ]
                   },
-                  "title": {
-                    "type": "string"
+                  "completedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "`resolve`: when the work was done. Required to resolve."
                   },
-                  "description": {
-                    "type": "string"
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "description": "`resolve`: what was done."
                   }
                 },
                 "required": [
@@ -38340,7 +38483,7 @@
           "Reports"
         ],
         "summary": "Run a report",
-        "description": "Runs one report from the catalog and returns columns, rows, and totals.",
+        "description": "Runs one report from the catalog (`listReports`) and returns columns, rows, and totals.\n\n**Units.** A column's `type` says how to read it: `money` is integer **cents** in the organization's currency (`currency` on the result; 1061277 is 10,612.77), `hours` is integer **tenths of an hour** (1431 is 143.1 h), `percent` is 0..1.\n\n**Grouping.** A report has a default grouping; `groupBy: null` gives one row per record instead (for example `ar-aging` with `groupBy: null` lists each customer and what they owe). Group by any column key the catalog lists for the report.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -38358,7 +38501,7 @@
             }
           },
           "400": {
-            "description": "Unknown report id, or an unparseable window.",
+            "description": "Missing or unparseable window.",
             "content": {
               "application/json": {
                 "schema": {
@@ -38387,6 +38530,16 @@
               }
             }
           },
+          "404": {
+            "description": "Unknown report id.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "429": {
             "description": "Rate limited. `Retry-After` says how long to wait.",
             "content": {
@@ -38405,26 +38558,103 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Which report, over what window.",
+                "description": "Which report, over what window, and how to slice it.",
                 "properties": {
                   "reportId": {
                     "type": "string",
-                    "example": "revenue"
+                    "example": "revenue",
+                    "description": "An id from `listReports`."
                   },
                   "startDate": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "description": "Start of the window. Must carry an offset or `Z`."
                   },
                   "endDate": {
                     "type": "string",
-                    "format": "date-time"
+                    "format": "date-time",
+                    "description": "End of the window."
                   },
-                  "config": {
-                    "type": "object"
+                  "groupBy": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A column key to group by, or `null` for one row per record. Left out, the report's default grouping."
+                  },
+                  "filters": {
+                    "type": "array",
+                    "description": "Narrow the rows. Each is a column key, an operator and a value.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string"
+                        },
+                        "operator": {
+                          "type": "string",
+                          "enum": [
+                            "eq",
+                            "ne",
+                            "gt",
+                            "gte",
+                            "lt",
+                            "lte",
+                            "contains",
+                            "startsWith",
+                            "in",
+                            "notIn",
+                            "isNull",
+                            "isNotNull",
+                            "between"
+                          ]
+                        },
+                        "value": {
+                          "description": "A single value; a two-item array for `between`; an array for `in` / `notIn`."
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "operator"
+                      ]
+                    }
+                  },
+                  "columns": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Column keys to return. Left out, the report's defaults."
+                  },
+                  "sort": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string"
+                      },
+                      "dir": {
+                        "type": "string",
+                        "enum": [
+                          "asc",
+                          "desc"
+                        ]
+                      }
+                    }
+                  },
+                  "page": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000
                   }
                 },
                 "required": [
-                  "reportId"
+                  "reportId",
+                  "startDate",
+                  "endDate"
                 ]
               }
             }
@@ -38822,6 +39052,189 @@
             }
           }
         }
+      }
+    },
+    "/me/summary": {
+      "get": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Where I stand",
+        "description": "One read about the signed-in person: **start here for any question about yourself.** It answers \"when is my next flight\", \"what do I owe and how do I pay\", \"am I current\", \"what lesson am I on and what is next\", \"who is my instructor\", \"which aircraft can I book\" and, for an instructor, \"which of my students have not flown lately\".\n\n- `me`: name, `memberId` (the id bookings, invoices and training take), `userId` (the id availability takes), roles, whether grounded.\n- `nextBookings`: up to six bookings in the next 30 days that have not finished, soonest first. `status` is scheduled, out, overdue or back.\n- `money`: `owedCents` is everything outstanding (unpaid invoices, plus a negative prepaid balance where the school uses prepaid accounts). `unpaidInvoices.oldest` lists up to five with a `payLink` to pay each one.\n- `currencies`: anything that expires, worst first, with `state` good, warning (30 days or less) or expired.\n- `training`: the live course, `nextLesson` by name and stage, lessons complete of total, and hour standings against the course's requirements (`creditedDeci` / `requiredDeci` in tenths).\n- `myInstructors`: the instructors assigned to this student.\n- `booking`: `needsApproval` (book with `createBookingRequest` instead of `createReservation`), `onlyApprovedAircraft`, and `approvedAircraft`.\n- `instructing` (instructors only): upcoming flights, lessons waiting for a grade, flights not closed out, and each assigned student with `daysSinceFlown`, `nextBookingAt` and their next lesson, longest since flying first.\n- `maintenance` (admins, dispatchers, technicians): open and grounding squawks, overdue and due-soon inspections.\n- `fleet`: today's status of each aircraft.\n\nMoney is in cents (`money.currency`), hours in tenths.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "See the description for each part."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getMySummary"
+      }
+    },
+    "/me/reservations": {
+      "get": {
+        "tags": [
+          "Reservations"
+        ],
+        "summary": "My bookings",
+        "description": "The signed-in person's own bookings (as instructor, student or renter) as short rows, soonest first: what \"my schedule\", \"my next flight\" and \"what am I doing Saturday\" need. From now to 60 days ahead unless you give a window (at most 400 days); a flight already under way at the start counts. Each row: `id`, `title`, `type`, `start`, `end`, `timeZone`, `aircraft` (tail), `aircraftType`, `instructor`, `student`, `location`, and `status` (scheduled, out, overdue, back, or cancelled). Use `getReservation` for one booking in full.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "An unreadable or too-long window.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listMyReservations",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Start of the window, ISO 8601. Defaults to now."
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "End of the window, ISO 8601. Defaults to 60 days after the start."
+          },
+          {
+            "name": "includeCancelled",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "Include cancelled bookings."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "description": "Rows to return, 1 to 1000."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Rows to skip."
+          }
+        ]
       }
     },
     "/widgets/snapshot": {
