@@ -112,6 +112,22 @@ automatically. Switch it to Problems only to see just the failures.
 In AerScheduler you see the result on each invoice: a QuickBooks section in the invoice
 detail panel with the Sales Receipt id and Open in QBO.
 
+### Sales tax
+
+Sales tax you collect is owed to the state, not income, so it never posts to your income item.
+It goes on its own line, for example "Sales tax: Idaho 6%", to an item that books to a
+liability account. Your income in QuickBooks stays the amount before tax, and the receipt
+still records exactly what the customer paid.
+
+Choose that item once, under <Where app="web">Settings → Integrations → QuickBooks Online →
+Settings → Sales tax</Where>. Only items whose account is an Other Current Liability are
+listed. If you don't have one, **Create it in QuickBooks for me** adds a "Sales Tax Collected"
+liability account and a "Sales tax collected" item, or reuses them if they are already there.
+Schools that never charge tax can leave it empty.
+
+Until an item is chosen, invoices that carry sales tax wait under **Needs attention**. Choosing
+one sends them to QuickBooks on their own, with no Retry needed.
+
 <Screenshot id="invoice-detail-panel" />
 
 ## When something can't post
@@ -134,12 +150,14 @@ notification, so nothing sits there unnoticed. The common ones:
 | Partially refunded | A receipt for the full amount would count money you gave back. Record the payment and the refund in QuickBooks yourself, then choose Handled. |
 | Dispute won after books closed | A card dispute was won and the payment is back, but its date is now inside a period your QuickBooks books are closed through. Record it in QuickBooks by hand, then choose Handled. |
 | Refunded, then paid again | It was partly refunded and then marked paid again at the desk. Record the payments and the refund in QuickBooks by hand, then choose Handled. |
+| No sales tax item chosen | The invoice carries sales tax. Choose where sales tax goes under Settings → Sales tax, and it posts on its own. See [Sales tax](#sales-tax). |
 | Couldn't confirm how it was paid | Stripe no longer has the invoice (for example, the school moved to a different Stripe account), so AerScheduler can't tell a card payment from cash marked paid in Stripe. Record it in QuickBooks by hand if it belongs there. |
 
 Retry from an invoice's menu, or Retry all after fixing, puts it back in the queue. For the ones you
-record in QuickBooks yourself (a partial refund, sales tax, a payment Stripe can no longer show),
-choose **Handled** once you have. Retry isn't offered for a partial refund, sales tax or an
-invoice that collected nothing, because retrying can't change those.
+record in QuickBooks yourself (a partial refund, a payment Stripe can no longer show),
+choose **Handled** once you have. Retry isn't offered for a partial refund or an invoice that
+collected nothing, because retrying can't change those. It isn't offered for sales tax either:
+choosing a sales tax item sends those invoices on by itself.
 
 Once you choose Handled, AerScheduler leaves that invoice alone and it drops off the list. If an
 earlier attempt to post it never got an answer, Handled first checks QuickBooks for a receipt
@@ -213,7 +231,10 @@ in QuickBooks; disconnecting does not reach back into your books.
 <DocCard href="/docs/billing/mark-an-invoice-paid-void-or-refund-it" title="Mark paid, void or refund">
 Marking an invoice paid is what triggers a sync.
 </DocCard>
+<DocCard href="/docs/billing/charge-sales-tax" title="Charge sales tax on an invoice">
+Rates, what gets taxed, exemptions and the tax report.
+</DocCard>
 <DocCard href="/docs/billing/billing-troubleshooting" title="Billing troubleshooting">
-Including what happens to invoices that carry sales tax.
+When a payment or invoice doesn't do what you expect.
 </DocCard>
 </CardGrid>
