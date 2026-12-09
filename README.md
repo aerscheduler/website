@@ -31,16 +31,21 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy
 
-Vercel, on push to `main`. There is no GitHub Actions workflow: `.github/workflows/`
-is empty, and the Docker-image-to-ECR release flow this section used to describe went
-away with the v3.0.0 marketing-site rebuild.
+AWS since 2026-12-08 (Vercel was retired to cut cost). A push to `main` runs
+`.github/workflows/deploy.yml`: build the standalone image (`Dockerfile`), push it to
+ECR `aerscheduler-website`, swap the `website` container on the API box over SSM
+(`infra/box/deploy-website`), then invalidate CloudFront. ~6 minutes. The server's
+deploy also calls this workflow when its OpenAPI document changes, so `/docs/api`
+follows the API.
 
-Pages are prerendered and served from the edge with a 300s stale time
-(`x-nextjs-prerender: 1`, `x-nextjs-stale-time: 300`), so a change can take a few
-minutes to appear even after the deployment is Ready.
+Public build-time ids (Google Ads id and labels) are `--build-arg`s in the workflow.
+`SITE_REVALIDATE_SECRET` comes from SSM on the box. `proxy.ts` still runs on the
+server for the trailing-slash redirect; the `aer_country` cookie is now set by a
+CloudFront Function (`infra/prod/functions/website-viewer-response.js`), because
+`x-vercel-ip-country` no longer exists.
 
-Verifying a deploy actually landed: fetch the page and check `etag` and `age` across a
-couple of requests. A fixed etag with a climbing age past 300s means you are still on
-the old deployment, not a slow revalidation. A cache-busting query string proves
-nothing here, because query strings are not part of the cache key for a prerendered
-route.
+Caching: CloudFront caches pages for at most an hour (Next's `s-maxage` is capped;
+browsers get `max-age=0, must-revalidate`). A deploy clears the whole cache. On-demand
+ISR (`/api/revalidate`) refreshes the origin at once, but the edge can serve the old
+page for up to an hour after. Query strings ARE part of the cache key, so `?cb=1`
+fetches a fresh copy from the origin. `x-cache: Hit/Miss from cloudfront` says which.
