@@ -1,7 +1,8 @@
 <Summary>
 Create your account, verify your email, and follow the setup you are shown. It asks for
-your operation (including what you want working first), your first aircraft, and your
-billing connection. Everything can be changed later, so do not stall on a decision.
+your operation (including what you want working first), your first aircraft, your first
+booking, and optional billing setup. Everything can be changed later, so do not stall on a
+decision.
 </Summary>
 
 <Roles>Owners, Admins</Roles>
@@ -43,7 +44,7 @@ A maintenance shop signup (<Where app="web">I run a maintenance shop</Where>) ge
 
 ## What setup asks for
 
-Three wizard steps, plus a short question about where to start.
+Four short steps, plus a question about where to start.
 
 **Your operation.** Whether you are a flight school, a flying club or a rental operation,
 what it is called, and the airport you fly from. That airport becomes your first location,
@@ -75,9 +76,16 @@ what is working.
 You can skip it and add aircraft later from
 [Add an aircraft](/docs/getting-started/add-an-aircraft).
 
-**Billing.** Connecting Stripe is what turns a closed-out flight into a bill your members
-can settle: either a Stripe invoice per visit, or (if you choose Account ledger) a charge
-against a prepaid balance. You can do it later without blocking anything else. See
+**Your first flight.** Right after adding your first aircraft, AerScheduler opens the
+booking form with that aircraft and your account preselected so you can put a first flight
+on the schedule in the same session. You can skip it and book later from the calendar or
+from the **Next: book your first flight** card on the dashboard (or the **Book your first
+flight** card on mobile Home).
+
+**Billing (optional).** Offered after your first booking, or anytime later from the
+dashboard checklist. Connecting Stripe is what turns a closed-out flight into a bill your
+members can settle: either a Stripe invoice per visit, or (if you choose Account ledger) a
+charge against a prepaid balance. You can do it later without blocking anything else. See
 [Turn on invoicing and card payments](/docs/billing/turn-on-invoicing-and-card-payments)
 and [Choose invoice or account ledger](/docs/billing/choose-invoice-or-account-ledger).
 

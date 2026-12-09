@@ -27,17 +27,19 @@ The form can only offer what exists. Make sure the school has:
     Titles are capped at 50 characters.
   </Step>
   <Step n={3} title="Pick the type, then the resource">
-    The type decides which resource picker you get. See
+    The type decides which resource picker you get. When your school has exactly one
+    bookable aircraft, it is preselected for you. See
     [Which reservation type should I use?](/docs/scheduling/reservation-types)
   </Step>
   <Step n={4} title="Assign the people">
-    Instructor, students, renters, or the guest's name, email and phone.
+    Instructor, students, renters, or the guest's name, email and phone. In a one-person
+    operation, your own account is preselected on the required side.
   </Step>
   <Step n={5} title="Pick the date, start and end">
     Only times when the resource and everyone assigned are free are offered.
   </Step>
   <Step n={6} title="Press Book reservation">
-    The modal closes onto the board with the new block in its lane.
+    The modal closes onto the board and scrolls the new block into view in its lane.
   </Step>
 </Steps>
 
@@ -71,9 +73,9 @@ every type except Maintenance.
 Each type caps how many people fit on each side. A dual takes one instructor and up to
 four students; a rental takes up to four renters; a solo takes exactly one pilot.
 
-On a **Solo**, the form shows Instructor and Student as optional until you pick one, then
-hides the other seat. Solo means sole occupant: an instructor with a student is a Dual.
-A short note under the picker says so.
+On a **Solo**, the form asks you to pick either an Instructor or a Student (marked as
+required) and hides the other seat once you pick one. Solo means sole occupant: an
+instructor with a student is a Dual. A short note under the picker says so.
 
 If the student is enrolled on a course, a grey **Next up** strip appears under the people
 row with the lesson the syllabus suggests. When they are on more than one course, only the
