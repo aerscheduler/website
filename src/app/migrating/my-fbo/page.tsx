@@ -10,17 +10,18 @@ import { PRICE_PER_AIRCRAFT, SIGNUP_URL, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/s
 
 export const metadata: Metadata = {
   // Absorbs the old /resources/myfbo-alternative page, which redirects here.
-  // The title has to carry both intents: people searching for a replacement and
-  // people searching for how to move.
-  title: "MyFBO Alternative & Migration Guide for Flight Schools",
-  description:
-    "MyFBO is shutting down. AerScheduler is a self-serve alternative: scheduling, billing, maintenance and a native app. Back up your data and be running this week.",
+  // MyFBO closed at the end of August 2026 (myfbo.com now redirects to another
+  // company's site). The page speaks to schools that still have not replaced it,
+  // so it is written in the past tense: "shutting down" read as stale once the
+  // date passed, and the searches it ranks for are "myfbo replacement" ones.
+  title: "MyFBO Replacement for Flight Schools and Clubs",
+  description: `MyFBO closed in August 2026. AerScheduler replaces it: scheduling, billing, maintenance and native iOS and Android apps, $${PRICE_PER_AIRCRAFT} per aircraft, ${TRIAL_DAYS} days free. Send us your MyFBO export and we will help load it.`,
   alternates: { canonical: "/migrating/my-fbo" },
   openGraph: {
     ...OG_DEFAULTS,
-    title: "MyFBO Alternative & Migration Guide",
+    title: "MyFBO Replacement for Flight Schools and Clubs",
     description:
-      "MyFBO is closing. Self-serve replacement for flight schools. No sales call required.",
+      "MyFBO closed in August 2026. A self-serve replacement for flight schools and clubs, with help loading your export.",
     url: "/migrating/my-fbo",
   },
 };
@@ -28,23 +29,23 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     n: "1",
-    title: "Back up your MyFBO data",
-    body: "While your account is still live, download MyFBO’s database backup (.bak). Keep a copy you control. That file is your history no matter where you land.",
+    title: "Find your MyFBO export",
+    body: "If you downloaded MyFBO’s database backup (.bak) or any CSV exports before it closed, keep them somewhere you control. They are your records. If you have none, you start from your aircraft list and member emails.",
   },
   {
     n: "2",
     title: "Create your AerScheduler account",
-    body: `Self-serve signup takes minutes. Add your fleet, invite your team, and put something on the schedule. ${TRIAL_DAYS}-day trial, no credit card.`,
+    body: `Self-serve signup takes minutes. ${TRIAL_DAYS}-day trial, no credit card, no demo call.`,
   },
   {
     n: "3",
-    title: "Run both systems in parallel",
-    body: "Keep MyFBO online while your team practices on AerScheduler. Cut over when dispatch and billing feel right, on your timeline.",
+    title: "Load your fleet and members",
+    body: "Add each aircraft with its rates, then paste your member emails into one bulk invite. Send us your export instead and we will help map it.",
   },
   {
     n: "4",
-    title: "Cut over when you’re ready",
-    body: "Pick a quieter week, flip the team to AerScheduler, and keep your MyFBO backup archived for records.",
+    title: "Book the first flight",
+    body: "Put a real flight on the schedule, ramp it out and in, and let it bill. Once one flight runs end to end, the rest of the school follows.",
   },
 ];
 
@@ -66,20 +67,20 @@ export default function MigratingMyFboPage() {
           <Breadcrumbs
             items={[
               { name: "Resources", href: "/resources" },
-              { name: "Migrating from MyFBO", href: "/migrating/my-fbo" },
+              { name: "MyFBO replacement", href: "/migrating/my-fbo" },
             ]}
           />
           <p className="mt-6 text-sm font-semibold text-primary">
-            MyFBO is closing
+            MyFBO closed in August 2026
           </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-brand-surface sm:text-5xl">
-            The self-serve MyFBO alternative
+            A MyFBO replacement you can set up today
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            MyFBO shuts down in August 2026. Two things matter now: get your data
-            out while the account still works, and get your school running
-            somewhere else. AerScheduler does the second part without a demo
-            queue or a sales call, and you can be dispatching this week.
+            MyFBO is gone, and myfbo.com now points somewhere else. If your school
+            or club is back on paper, a spreadsheet or a shared calendar,
+            AerScheduler gets you scheduling and billing again without a demo
+            queue or a sales call. Bring your MyFBO export if you have one.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href={SIGNUP_URL} size="lg">
@@ -109,13 +110,18 @@ export default function MigratingMyFboPage() {
             </div>
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-brand-surface">
-                Do this first: back up your MyFBO data
+                Have a MyFBO export? We will help you load it
               </h2>
               <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                Whatever platform you move to, download MyFBO’s{" "}
+                If you saved MyFBO’s{" "}
                 <span className="font-medium text-foreground">.bak</span> database
-                backup while your account is still active. That file is your
-                operational history. Keep it somewhere you control.
+                backup or CSV exports before it closed,{" "}
+                <Link href={contactHref("migration")} className="font-medium text-primary hover:underline">
+                  send us the files
+                </Link>{" "}
+                and we will help map your aircraft and members into
+                AerScheduler. No export? Your aircraft list and a column of member
+                emails are enough to start.
               </p>
             </div>
           </div>

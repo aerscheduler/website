@@ -8,13 +8,13 @@ import { MODULES, CROSS_CUTTING } from "@/lib/modules";
 import { DEMO_URL, PRICE_PER_AIRCRAFT, SIGNUP_URL, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Flight School Software Features",
+  title: "Features: Scheduling, Billing, Training and Maintenance",
   description:
     "The five modules that run a flight school: scheduling and dispatch, billing and payments, training records, maintenance and airworthiness, and reporting. Plus native iOS and Android apps and integrations, on every plan.",
   alternates: { canonical: "/features" },
   openGraph: {
     ...OG_DEFAULTS,
-    title: "Flight School Software Features",
+    title: "Features: Scheduling, Billing, Training and Maintenance",
     description:
       "Scheduling, billing, training records, maintenance and reporting, with the mobile app and integrations included.",
     url: "/features",
@@ -40,8 +40,12 @@ export default function FeaturesIndexPage() {
             Five modules, one operation
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Scheduling, billing, training records, maintenance and reporting.
-            They are one system rather than five, which is why closing a flight
+            Scheduling, billing, training records, maintenance and reporting,
+            the five parts of AerScheduler&apos;s{" "}
+            <Link href="/" className="font-medium text-primary hover:underline">
+              flight school management software
+            </Link>
+            . They are one system rather than five, which is why closing a flight
             out writes the invoice, an overdue annual clears the board, and a
             graded lesson comes off the flight you already booked.
           </p>

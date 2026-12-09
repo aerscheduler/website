@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   CalendarDays,
@@ -22,13 +23,13 @@ import {
 import { StoreBadges } from "@/components/store-badges";
 
 export const metadata: Metadata = {
-  title: "Flight School Management Product",
+  title: "Product Tour: Dispatch, Billing, Maintenance and Apps",
   description:
     "Aircraft dispatch, fleet, billing, maintenance, and native iOS and Android apps. See how AerScheduler runs a flight school from desk to ramp.",
   alternates: { canonical: "/product" },
   openGraph: {
     ...OG_DEFAULTS,
-    title: "Flight School Management Product",
+    title: "Product Tour: Dispatch, Billing, Maintenance and Apps",
     description:
       "Dispatch, fleet, billing, and a native mobile app for flight schools, clubs, and FBOs.",
     url: "/product",
@@ -44,12 +45,15 @@ export default function ProductPage() {
           <Breadcrumbs items={[{ name: "Product", href: "/product" }]} />
           <p className="mt-6 text-sm font-semibold text-primary">Product</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-brand-surface sm:text-5xl">
-            Flight school management software for desk, ramp, and mobile
+            A tour of AerScheduler, from the desk to the ramp
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            AerScheduler connects scheduling, people, fleet, and money so your
-            school runs from a single source of truth on the web and in the
-            native mobile app.
+            AerScheduler is{" "}
+            <Link href="/" className="font-medium text-primary hover:underline">
+              flight school management software
+            </Link>{" "}
+            that connects scheduling, people, fleet and money, on the web and in
+            native iOS and Android apps. This tour walks through each part.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href={SIGNUP_URL} size="lg">

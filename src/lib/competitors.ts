@@ -235,8 +235,8 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     slug: "flight-schedule-pro",
     name: "Flight Schedule Pro",
     navLabel: "vs Flight Schedule Pro",
-    seoTitle: "AerScheduler vs Flight Schedule Pro",
-    seoDescription: `Compare AerScheduler and Flight Schedule Pro: $${PRICE_PER_AIRCRAFT} per aircraft a month with every module and user included, iOS and Android apps, work orders on customers' aircraft, and self-serve setup with no demo call.`,
+    seoTitle: "Flight Schedule Pro Alternative and Pricing",
+    seoDescription: `Flight Schedule Pro does not publish its price. AerScheduler is $${PRICE_PER_AIRCRAFT} per aircraft a month with every module and user included, native iOS and Android apps, and a ${TRIAL_DAYS}-day trial with no card and no demo call.`,
     ogDescription:
       "A published price instead of a quote, every module in one plan, iOS and Android apps, and work orders on customers' aircraft.",
     heroHeadline: "The Flight Schedule Pro alternative with every module included",
@@ -387,7 +387,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     slug: "flight-circle",
     name: "Flight Circle",
     navLabel: "vs Flight Circle",
-    seoTitle: "AerScheduler vs Flight Circle",
+    seoTitle: "Flight Circle Alternative with Native Apps",
     seoDescription: `Compare AerScheduler and Flight Circle: native iOS and Android apps instead of a home-screen web app, any number of people billed on one flight, work orders on customers' aircraft, and ADs picked from a library.`,
     ogDescription:
       "Native iOS and Android apps, split billing for any number of people, work orders and an AD library.",
@@ -523,7 +523,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     slug: "schedule-pointe",
     name: "Schedule Pointe",
     navLabel: "vs Schedule Pointe",
-    seoTitle: "AerScheduler vs Schedule Pointe",
+    seoTitle: "Schedule Pointe Alternative for Flight Schools",
     seoDescription: `Compare AerScheduler and Schedule Pointe for flight schools and clubs: software built only for aviation, $${PRICE_PER_AIRCRAFT}/mo per aircraft published, self-serve signup, work orders and AD tracking.`,
     ogDescription:
       "Built only for aviation, with a published price, work orders and AD tracking.",
@@ -647,7 +647,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     slug: "flightlogger",
     name: "FlightLogger",
     navLabel: "vs FlightLogger",
-    seoTitle: "AerScheduler vs FlightLogger",
+    seoTitle: "FlightLogger Alternative With No Per-Student Fees",
     seoDescription: `Compare AerScheduler and FlightLogger: a flat $${PRICE_PER_AIRCRAFT}/mo per aircraft with every module and user included, versus a platform fee plus charges for each active student and operational flight.`,
     ogDescription:
       "A flat price per aircraft versus a bill that grows with every student and flight.",
@@ -789,7 +789,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     slug: "talon-systems",
     name: "Talon Systems",
     navLabel: "vs Talon Systems",
-    seoTitle: "AerScheduler vs Talon Systems (Talon ETA)",
+    seoTitle: "Talon ETA Alternative for Independent Flight Schools",
     seoDescription: `Compare AerScheduler and Talon Systems ETA: one system at $${PRICE_PER_AIRCRAFT}/mo per aircraft that an independent school sets up itself, versus ETA, RMS and Talon Mobile sold by demo and configured per organization.`,
     ogDescription:
       "One system you set up yourself, versus separate products sold by demo.",
@@ -918,7 +918,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     slug: "airplane-manager",
     name: "Airplane Manager",
     navLabel: "vs Airplane Manager",
-    seoTitle: "AerScheduler vs Airplane Manager",
+    seoTitle: "Airplane Manager Alternative for Flight Schools",
     seoDescription: `Airplane Manager is built for corporate flight departments. AerScheduler is built for flight schools, clubs and rental operations, at $${PRICE_PER_AIRCRAFT}/mo per aircraft with students, instructors and renters included.`,
     ogDescription:
       "Corporate jet scheduling versus software for a flight school or club.",
@@ -1027,7 +1027,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     slug: "bookourplane",
     name: "BookOurPlane",
     navLabel: "vs BookOurPlane",
-    seoTitle: "AerScheduler vs BookOurPlane",
+    seoTitle: "BookOurPlane Alternative for Flying Clubs That Bill",
     seoDescription: `BookOurPlane is a free aircraft booking calendar for flying clubs. AerScheduler adds the money and the maintenance: invoicing, dues, inspection due dates, AD tracking and native iOS and Android apps, at $${PRICE_PER_AIRCRAFT}/mo per aircraft.`,
     ogDescription:
       "A free booking calendar versus running the club's money and maintenance too.",
@@ -1172,6 +1172,10 @@ export const COMPETITOR_FAQS: Record<
   { q: string; a: string }[]
 > = {
   "flight-schedule-pro": [
+    {
+      q: "How much does Flight Schedule Pro cost?",
+      a: `Flight Schedule Pro does not publish a price. It quotes per aircraft after a sales conversation. AerScheduler publishes one number: $${PRICE_PER_AIRCRAFT} per aircraft per month, with every user and module included and simulators and classrooms free.`,
+    },
     {
       q: "How much does AerScheduler cost compared to Flight Schedule Pro?",
       a: `AerScheduler is $${PRICE_PER_AIRCRAFT} per aircraft per month with every user included, and simulators and classrooms are free. Flight Schedule Pro prices per aircraft by custom quote and does not publish the figure, so there is no public number to compare against.`,

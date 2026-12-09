@@ -47,7 +47,27 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
       {
         href: "/resources/flight-school-scheduling-software",
         label: "Scheduling software",
-        description: "What modern flight school software should include.",
+        description: "A buyer's guide with prices across products.",
+      },
+      {
+        href: "/resources/aircraft-scheduling-software",
+        label: "Aircraft scheduling software",
+        description: "Book each aircraft only when it is free and airworthy, for rentals, FBOs and clubs.",
+      },
+      {
+        href: "/resources/flying-club-scheduling-software",
+        label: "Flying club scheduling software",
+        description: "Fair booking rules for members, with dues and flight bills that collect themselves.",
+      },
+      {
+        href: "/resources/aircraft-rental-software",
+        label: "Aircraft rental software",
+        description: "Renter checkouts per aircraft, Hobbs or tach billing, and payment by card or account.",
+      },
+      {
+        href: "/resources/free-aircraft-scheduling-software",
+        label: "Free aircraft scheduling software",
+        description: "The free options, what each leaves out, and when paying starts to save more than it costs.",
       },
       {
         href: "/resources/quickbooks-integration",
@@ -56,8 +76,8 @@ export const RESOURCE_GROUPS: ResourceGroup[] = [
       },
       {
         href: "/migrating/my-fbo",
-        label: "MyFBO alternative & migration",
-        description: "MyFBO has shut down. What the move involved, start to finish.",
+        label: "MyFBO replacement",
+        description: "MyFBO closed in August 2026. Start again, with or without your export.",
       },
     ],
   },

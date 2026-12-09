@@ -33,6 +33,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
     },
     {
+      path: "/resources/aircraft-scheduling-software",
+      priority: 0.85,
+      changeFrequency: "monthly",
+    },
+    {
+      path: "/resources/flying-club-scheduling-software",
+      priority: 0.85,
+      changeFrequency: "monthly",
+    },
+    {
+      path: "/resources/aircraft-rental-software",
+      priority: 0.85,
+      changeFrequency: "monthly",
+    },
+    {
+      path: "/resources/free-aircraft-scheduling-software",
+      priority: 0.85,
+      changeFrequency: "monthly",
+    },
+    {
       path: "/resources/quickbooks-integration",
       priority: 0.85,
       changeFrequency: "monthly",

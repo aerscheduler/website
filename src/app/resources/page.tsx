@@ -8,12 +8,12 @@ import { POPULAR_DOC_LINKS } from "@/lib/docs";
 import { SITE_NAME, TRIAL_DAYS, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Resources",
+  title: "Guides for Flight Schools and Flying Clubs",
   description: `Guides on flight school scheduling, billing and split costs, airworthiness and inspection due dates, training records, and reporting. Plus help documentation, platform comparisons, and the REST API. From ${SITE_NAME}.`,
   alternates: { canonical: "/resources" },
   openGraph: {
     ...OG_DEFAULTS,
-    title: `Resources | ${SITE_NAME}`,
+    title: `Guides for Flight Schools and Flying Clubs | ${SITE_NAME}`,
     description:
       "Guides on flight school software, airworthiness, billing, training records and reporting, plus documentation and platform comparisons.",
     url: "/resources",
@@ -49,12 +49,32 @@ const GUIDE_CLUSTERS: {
       {
         href: "/resources/flight-school-scheduling-software",
         title: "Flight school scheduling software",
-        body: "What modern flight school scheduling software should include: dispatch, self-booking, billing, and mobile.",
+        body: "A buyer's guide: what to look for, what the main products cost, and how long setup takes.",
+      },
+      {
+        href: "/resources/aircraft-scheduling-software",
+        title: "Aircraft scheduling software",
+        body: "Book each aircraft only when it is free and airworthy, for rentals, FBOs and clubs.",
+      },
+      {
+        href: "/resources/flying-club-scheduling-software",
+        title: "Flying club scheduling software",
+        body: "Fair booking rules for members, with dues and flight bills that collect themselves.",
+      },
+      {
+        href: "/resources/aircraft-rental-software",
+        title: "Aircraft rental software",
+        body: "Renter checkouts per aircraft, Hobbs or tach billing, and payment by card or account.",
+      },
+      {
+        href: "/resources/free-aircraft-scheduling-software",
+        title: "Free aircraft scheduling software",
+        body: "The free options, what each leaves out, and when paying starts to save more than it costs.",
       },
       {
         href: "/migrating/my-fbo",
-        title: "MyFBO alternative & migration",
-        body: "MyFBO shut down in August 2026. How schools got their data out, stood AerScheduler up, ran both in parallel, and cut over.",
+        title: "MyFBO replacement",
+        body: "MyFBO closed in August 2026. Getting a school or club scheduling and billing again, with or without your MyFBO export.",
       },
       {
         href: "/pricing",
@@ -206,7 +226,11 @@ export default function ResourcesPage() {
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           Guides on scheduling, billing, airworthiness, training records and
           reporting, the product documentation, and how AerScheduler compares
-          when you are choosing a platform.
+          when you are choosing a platform. Start with the buyer&apos;s guide to{" "}
+          <Link href="/resources/flight-school-scheduling-software" className="font-medium text-primary hover:underline">
+            flight school scheduling software
+          </Link>
+          .
         </p>
 
         {/* Product documentation answers a different question from every card

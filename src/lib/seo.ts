@@ -158,8 +158,12 @@ export const PRICING_FAQS = [
 
 export const MYFBO_MIGRATION_FAQS = [
   {
-    q: "Is MyFBO really shutting down?",
-    a: "Yes. August 2026. Download your .bak backup while your account is still active so your history isn't stranded on a server that goes dark.",
+    q: "Has MyFBO shut down?",
+    a: "Yes. MyFBO closed at the end of August 2026, and myfbo.com now redirects to another company's site. Logins and exports went with it, so whatever you downloaded before then is the copy you have.",
+  },
+  {
+    q: "I never downloaded my MyFBO data. Can I still switch?",
+    a: "Yes. Start from your aircraft list and your members' email addresses: add each aircraft with its rates, then paste the emails into one bulk invite. Most schools are booking the same day.",
   },
   {
     q: "Do I need a demo to start AerScheduler?",
@@ -167,7 +171,7 @@ export const MYFBO_MIGRATION_FAQS = [
   },
   {
     q: "Can you import my MyFBO .bak automatically?",
-    a: "Not yet as a one-click importer. Back up the file regardless, then recreate fleet and people in AerScheduler (or send exports to support).",
+    a: "There is no one-click importer. Send us the .bak or CSV exports and we will help map your aircraft and members into AerScheduler.",
   },
   {
     q: "How much does AerScheduler cost?",
