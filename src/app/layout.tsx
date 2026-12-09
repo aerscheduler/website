@@ -28,6 +28,14 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  // Stop Safari/iOS/Edge from auto-wrapping AD numbers (e.g. 2013-11-11, 97-21-02)
+  // and FAA phone numbers into <a> links before React hydrates (prevents React #418).
+  formatDetection: {
+    telephone: false,
+    date: false,
+    address: false,
+    email: false,
+  },
   // Domain ownership for the Zoom Marketplace listing (Oct 2026). Zoom re-checks it, so
   // leave it in place while the AerScheduler Zoom app exists.
   other: { "zoom-domain-verification": "ZOOM_verify_d2a0ac9ed67d49b7a114691eb65e1359" },
