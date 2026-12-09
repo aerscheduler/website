@@ -1,0 +1,110 @@
+name: Deploy website (AWS)
+
+# www.aerscheduler.com runs on AWS since 2026-12-08 (it left Vercel to cut cost).
+# This builds the Next.js standalone image, pushes it to ECR, has the API box
+# swap its `website` container (infra/box/deploy-website, over SSM), then clears
+# CloudFront so visitors get the new build at once instead of within the hour.
+#
+# Three ways in:
+#   push to main       every website change ships, as it did on Vercel.
+#   workflow_dispatch  re-run by hand.
+#   workflow_call      the SERVER's deploy calls this when its OpenAPI document
+#                      changes, because /docs/api is generated at build time.
+#                      That run happens in the server repo's context, so it
+#                      checks out THIS repo by name, and the deploy role trusts
+#                      the server repo's main branch too (infra/prod/frontends.tf).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+permissions:
+  id-token: write # OIDC into AWS
+  contents: read
+
+env:
+  AWS_REGION: us-west-2
+  AWS_ROLE_ARN: arn:aws:iam::461080673079:role/github-actions-aerscheduler-website-deploy
+  ECR_REPOSITORY: aerscheduler-website
+  INSTANCE_ID: i-022fbc2b91456c853
+  DISTRIBUTION_NAME: aerscheduler.com + www (website)
+
+jobs:
+  deploy:
+    name: Build, push, deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: aerscheduler/website
+          ref: main
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # The public ids the Vercel project used to hold as environment variables.
+      # Recovered from the live bundle on 2026-12-08; none of them is a secret.
+      - name: Build and push
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+          SHA=$(git rev-parse --short=12 HEAD)
+          IMAGE="$REGISTRY/$ECR_REPOSITORY"
+          docker build \
+            --build-arg NEXT_PUBLIC_GOOGLE_ADS_ID=AW-11393786032 \
+            --build-arg NEXT_PUBLIC_GADS_LABEL_SIGNUP_STARTED=X3q5CIK-u-IcELDB_bgq \
+            --build-arg NEXT_PUBLIC_GADS_LABEL_SIGNUP_COMPLETED=FpnpCP-9u-IcELDB_bgq \
+            --build-arg NEXT_PUBLIC_GADS_LABEL_ACTIVATED=io7QCI6-u-IcELDB_bgq \
+            --build-arg NEXT_PUBLIC_GADS_LABEL_SUBSCRIBED=cz-JCIW-u-IcELDB_bgq \
+            --build-arg NEXT_PUBLIC_GADS_LABEL_DEMO_OPENED=unvSCIu-u-IcELDB_bgq \
+            --build-arg NEXT_PUBLIC_GADS_LABEL_CONTACT=e1iDCIi-u-IcELDB_bgq \
+            -t "$IMAGE:$SHA" -t "$IMAGE:latest" .
+          docker push "$IMAGE:$SHA"
+          docker push "$IMAGE:latest"
+          echo "Pushed $IMAGE:$SHA as latest"
+
+      - name: Swap the container on the box
+        run: |
+          set -euo pipefail
+          CMD=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript \
+            --comment "GH Actions website deploy ${GITHUB_SHA::12}" \
+            --parameters '{"commands":["/home/ec2-user/scripts/deploy-website"]}' \
+            --query Command.CommandId --output text)
+          echo "SSM CommandId: $CMD"
+          for i in $(seq 1 60); do
+            STATUS=$(aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE_ID" --query Status --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in
+              Pending|InProgress|Delayed) sleep 10 ;;
+              Success) break ;;
+              *)
+                echo "::group::stdout"; aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE_ID" --query StandardOutputContent --output text; echo "::endgroup::"
+                echo "::group::stderr"; aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE_ID" --query StandardErrorContent --output text; echo "::endgroup::"
+                echo "Website deploy FAILED with status $STATUS"; exit 1 ;;
+            esac
+          done
+          aws ssm get-command-invocation --command-id "$CMD" --instance-id "$INSTANCE_ID" --query StandardOutputContent --output text
+          [ "$STATUS" = "Success" ] || { echo "Website deploy did not reach Success (last: $STATUS)"; exit 1; }
+
+      # One path, "/*", is one invalidation; the first 1,000 a month are free.
+      - name: Clear CloudFront
+        run: |
+          set -euo pipefail
+          ID=$(aws cloudfront list-distributions \
+            --query "DistributionList.Items[?Comment=='$DISTRIBUTION_NAME'].Id | [0]" --output text)
+          aws cloudfront create-invalidation --distribution-id "$ID" --paths '/*' \
+            --query 'Invalidation.[Id,Status]' --output text

@@ -8,6 +8,3 @@ npm-debug.log
 _legacy
 _refs
 .DS_Store
-README.md
-*.md
-!public/**
