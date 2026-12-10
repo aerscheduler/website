@@ -1084,7 +1084,7 @@ export const FEATURE_LANDING: Partial<Record<FeatureSlug, FeatureLanding>> = {
       },
     ],
     ctaTitle: "Put the ramp in everybody's pocket",
-    ctaBody: "Included on every plan, on the App Store and Google Play, the same operation as the desk.",
+    ctaBody: "Included on every plan, on the App Store and Google Play: built for members and CFIs on the ramp, paired with the web console at the desk.",
   },
 
   messages: {

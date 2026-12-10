@@ -328,7 +328,7 @@ export const FEATURES: Record<FeatureSlug, Feature> = {
     eyebrow: "iOS and Android",
     headline: "Built for the ramp, not a shrunk-down desktop.",
     summary:
-      "A native iOS and Android app with a real Home: next booking, open squawks, unpaid invoices and AVIATES inspections. The same operation as the web desk.",
+      "A native iOS and Android app for members and CFIs on the go: next booking, open squawks, unpaid invoices, and AVIATES inspections, paired with the web console for the front desk.",
     bullets: [
       "A real native app, not a mobile website",
       "Home shows what's next: flights, maintenance, squawks, and dues",
