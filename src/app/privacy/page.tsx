@@ -20,7 +20,7 @@ export default function PrivacyPage() {
   return (
     <LegalDocument
       title="Privacy Policy"
-      updated="October 4, 2026"
+      updated="December 9, 2026"
       html={html}
     />
   );
