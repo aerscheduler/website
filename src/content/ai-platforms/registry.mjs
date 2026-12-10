@@ -6,9 +6,9 @@
 // their menus, so steps name the screen loosely and always lead with the server URL, which
 // does not move. `logo` is a file in public/ai-platforms/ (from Simple Icons, CC0 path data;
 // the marks belong to their owners) or null, which shows a plain tile with the initial:
-//   - ChatGPT: Simple Icons removed the OpenAI mark after v13 at OpenAI's request, and
-//     openai.com/brand (checked 2026-12-06) makes any use of the logo permission-based
-//     (partnercomms@openai.com). It stays a lettered tile until OpenAI says yes.
+//   - ChatGPT: official OpenAI / ChatGPT blossom mark (Simple Icons v13 path data).
+//   - Grok Bot: Grok mark (Lobe Icons SVG path data).
+//   - Instaclaw: official app icon from instaclaw.io.
 //   - OpenClaw: the official mascot from openclaw.ai/brand (MIT project, no brand policy
 //     restricting it; checked 2026-12-06).
 //
@@ -26,7 +26,7 @@ export const AI_PLATFORMS = [
     name: "ChatGPT",
     maker: "OpenAI",
     kind: "chat",
-    logo: null,
+    logo: "/ai-platforms/chatgpt.svg",
     color: "#10A37F",
     summary: "Add AerScheduler to ChatGPT as a custom MCP connector and run your schedule, aircraft and billing from a chat.",
     steps: [
@@ -61,22 +61,22 @@ export const AI_PLATFORMS = [
   },
   {
     slug: "gemini",
-    name: "Gemini CLI",
+    name: "Gemini",
     maker: "Google",
-    kind: "coding",
+    kind: "chat",
     logo: "/ai-platforms/gemini.svg",
     color: "#8E75B2",
-    summary: "Connect Google's Gemini CLI to AerScheduler with one command, then manage your operation from the terminal.",
+    summary: "Connect Google's Gemini to AerScheduler with one command, then manage your operation from the terminal.",
     steps: [
       "Add the server with the command below, or add it to ~/.gemini/settings.json by hand.",
-      "Start Gemini CLI and run /mcp. The first time, it opens an AerScheduler page: sign in, pick your organization and choose Allow.",
+      "Start Gemini and run /mcp. The first time, it opens an AerScheduler page: sign in, pick your organization and choose Allow.",
     ],
     code: [
       { label: "Add the server", text: `gemini mcp add --transport http aerscheduler ${MCP_URL}` },
       { label: "~/.gemini/settings.json", text: `{\n  "mcpServers": {\n    "aerscheduler": { "httpUrl": "${MCP_URL}" }\n  }\n}` },
     ],
     faqs: [
-      { q: "Does this work in the Gemini app?", a: "This page covers Gemini CLI, which connects to MCP servers today. When Google lets the Gemini app add your own MCP server, the same URL is all it will need." },
+      { q: "Does this work in the Gemini app?", a: "Today MCP connections run through Google's Gemini command-line client. When the web and mobile Gemini apps support custom MCP servers, the same URL is all they will need." },
     ],
   },
   {
@@ -112,6 +112,40 @@ export const AI_PLATFORMS = [
     ],
     faqs: [
       { q: "Will it stay connected while my agent runs in the background?", a: "Yes. The connection renews itself every time it is used and lasts until you disconnect it, or until it goes unused for 90 days." },
+    ],
+  },
+  {
+    slug: "instaclaw",
+    name: "Instaclaw",
+    maker: "Instaclaw",
+    kind: "agent",
+    logo: "/ai-platforms/instaclaw.png",
+    color: "#111111",
+    summary: "Connect your Instaclaw agent to AerScheduler so you can text it to check availability, book flights, or check maintenance.",
+    steps: [
+      `Text or message your Instaclaw agent to add the AerScheduler MCP server at ${MCP_URL}, or add it in your agent's MCP settings.`,
+      "Open the AerScheduler sign-in link it sends back: sign in, or create an account, pick your organization and choose Allow.",
+      "For unattended tasks without a browser sign-in, give it an AerScheduler API key as a bearer token (an admin creates one in Settings, API keys).",
+    ],
+    faqs: [
+      { q: "Will it stay connected while my agent runs in the background?", a: "Yes. The connection renews itself every time it is used and lasts until you disconnect it, or until it goes unused for 90 days." },
+    ],
+  },
+  {
+    slug: "grok-bot",
+    name: "Grok Bot",
+    maker: "xAI",
+    kind: "agent",
+    logo: "/ai-platforms/grok-bot.svg",
+    color: "#000000",
+    summary: "Connect xAI's Grok Bot to AerScheduler so your persistent cloud agent can manage bookings, aircraft status and billing.",
+    steps: [
+      `In Grok Bot, ask your bot to add a custom MCP server named AerScheduler at ${MCP_URL} (or add it under your workspace connectors).`,
+      "Choose Authorize on the connection prompt. An AerScheduler page opens: sign in, or create an account, pick your organization and choose Allow.",
+      "Ask Grok Bot something like \"Which aircraft are free tomorrow afternoon?\" to confirm the tools are connected.",
+    ],
+    faqs: [
+      { q: "Will it stay connected across background runs?", a: "Yes. Once authorized, Grok Bot reuses the OAuth session and refreshes it automatically until you disconnect it in Profile & account, Security." },
     ],
   },
   {

@@ -33,7 +33,7 @@ for (const g of MCP_GENERIC_TOOLS) {
 
 export const metadata: Metadata = {
   title: "MCP Server Setup: Connect an AI Agent",
-  description: `Connect ChatGPT, Claude, Gemini CLI, Cursor, VS Code or Claude Code to the ${SITE_NAME} MCP server at ${MCP_URL}. Sign in with OAuth or use an API key.`,
+  description: `Connect ChatGPT, Claude, Gemini, Grok Bot, Instaclaw, OpenClaw, Cursor, VS Code or Claude Code to the ${SITE_NAME} MCP server at ${MCP_URL}. Sign in with OAuth or use an API key.`,
   alternates: { canonical: "/docs/api/mcp" },
   openGraph: {
     ...OG_DEFAULTS,
@@ -51,7 +51,7 @@ const FAQS = [
   },
   {
     q: "Do I need an API key?",
-    a: "No. AI apps that support OAuth (ChatGPT, Claude, Gemini CLI, Cursor, VS Code, Claude Code) open an AerScheduler page where you sign in and approve. An API key is for an agent you run yourself, with no person to sign in.",
+    a: "No. AI apps that support OAuth (ChatGPT, Claude, Gemini, Grok Bot, Instaclaw, OpenClaw, Cursor, VS Code, Claude Code) open an AerScheduler page where you sign in and approve. An API key is for an agent you run yourself, with no person to sign in.",
   },
   {
     q: "Which operations can the agent use?",
@@ -83,9 +83,11 @@ function Section({ id, title, children }: { id: string; title: string; children:
 const CLIENTS = [
   ["claude", "Claude"],
   ["chatgpt", "ChatGPT"],
-  ["gemini", "Gemini CLI"],
+  ["gemini", "Gemini"],
   ["muse", "Muse"],
   ["openclaw", "OpenClaw"],
+  ["instaclaw", "Instaclaw"],
+  ["grok-bot", "Grok Bot"],
   ["claude-code", "Claude Code"],
   ["cursor", "Cursor"],
   ["github-copilot", "VS Code"],
@@ -182,10 +184,10 @@ export default function McpDocsPage() {
           </p>
         </Section>
 
-        <Section id="gemini" title="Gemini CLI">
+        <Section id="gemini" title="Gemini">
           <CodeBlock label="Add the server" code={`gemini mcp add --transport http aerscheduler ${MCP_URL}`} />
           <p>
-            Or add it to <code>~/.gemini/settings.json</code> by hand. Start Gemini CLI and run <code>/mcp</code>; it opens
+            Or add it to <code>~/.gemini/settings.json</code> by hand. Start Gemini and run <code>/mcp</code>; it opens
             the sign-in page the first time.
           </p>
           <CodeBlock
@@ -209,6 +211,21 @@ export default function McpDocsPage() {
           <p>
             Ask your OpenClaw agent to add the AerScheduler MCP server at the server URL, then open the sign-in link it
             gives you. For an agent with nobody at a browser, use an API key (below).
+          </p>
+        </Section>
+
+        <Section id="instaclaw" title="Instaclaw">
+          <p>
+            Text or message your Instaclaw agent to add the AerScheduler MCP server at the server URL (or add it in your
+            agent&rsquo;s MCP settings), then open the sign-in link it sends back. For unattended tasks without a browser,
+            use an API key (below).
+          </p>
+        </Section>
+
+        <Section id="grok-bot" title="Grok Bot">
+          <p>
+            Ask Grok Bot to add a custom MCP server named AerScheduler at the server URL (or add it in your workspace
+            connectors), then approve the sign-in prompt to connect your organization.
           </p>
         </Section>
 
