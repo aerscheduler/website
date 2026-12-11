@@ -39,7 +39,11 @@ export function organizationJsonLd() {
     logo: absoluteUrl("/brand/logo-white.png"),
     email: SUPPORT_EMAIL,
     description: SITE_DESCRIPTION,
-    sameAs: [APP_STORE_URL, PLAY_STORE_URL],
+    sameAs: [
+      APP_STORE_URL,
+      PLAY_STORE_URL,
+      "https://github.com/aerscheduler",
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       email: SUPPORT_EMAIL,
@@ -65,15 +69,31 @@ export function softwareApplicationJsonLd() {
     "@type": "SoftwareApplication",
     name: SITE_NAME,
     applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Flight School Management Software",
     operatingSystem: "Web, iOS, Android",
+    isAccessibleForFree: false,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
+    softwareHelp: {
+      "@type": "CreativeWork",
+      url: absoluteUrl("/docs"),
+    },
     downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
+    featureList: [
+      "Aircraft, instructor, simulator, and classroom scheduling",
+      "Student and renter self-booking with currency and checkout enforcement",
+      "Ramp-out and ramp-in close-out with automatic Hobbs and tach invoicing",
+      "Split billing, account ledgers, autopay, Stripe payments, and QuickBooks Online sync",
+      "Part 61 and Part 141 training syllabi, offline lesson grading, and endorsements",
+      "Squawk tracking, inspection intervals, AD compliance, and maintenance work orders",
+      "Native iOS and Android apps included",
+      "REST API and MCP server for ChatGPT, Claude, Gemini, and AI agents",
+    ],
     offers: {
       "@type": "Offer",
       price: String(PRICE_PER_AIRCRAFT),
       priceCurrency: "USD",
-      description: "Per aircraft, per month",
+      description: `Per aircraft, per month. Simulators and classrooms free, unlimited users, ${TRIAL_DAYS}-day free trial with no credit card required.`,
     },
     slogan: SITE_TAGLINE,
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
@@ -122,6 +142,10 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
 }
 
 export const PRICING_FAQS = [
+  {
+    q: "How much does flight school management software cost?",
+    a: `Most flight school platforms price either per aircraft ($10 to $30 per aircraft a month), by custom modular quote per hub (like Flight Schedule Pro), or per active student and flight. AerScheduler is $${PRICE_PER_AIRCRAFT} per aircraft per month with every module, unlimited instructors and students, simulators and classrooms free, native iOS and Android apps, and no setup fees. A 5-aircraft school is $${PRICE_PER_AIRCRAFT * 5}/month flat after a ${TRIAL_DAYS}-day free trial.`,
+  },
   {
     q: "When does billing start?",
     a: `After your ${TRIAL_DAYS}-day trial. We'll remind you before it ends. No card is required to start.`,

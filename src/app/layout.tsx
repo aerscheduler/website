@@ -47,8 +47,9 @@ export const metadata: Metadata = {
     "pilot training management",
     "aircraft dispatch",
     "flight school billing",
-    "MyFBO alternative",
     "Flight Schedule Pro alternative",
+    "Flight Circle alternative",
+    "MyFBO alternative",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
@@ -103,6 +104,12 @@ export default function RootLayout({
     // suppressHydrationWarning: the home page marks <html data-for> from ?for= before hydration.
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href="/llms.txt"
+          title="AerScheduler LLM summary"
+        />
         {/* Reveals start hidden in the stylesheet, so the server HTML and the
             first client paint already agree: no class to add, nothing for
             React to flag as a hydration mismatch, and no flash of content that
