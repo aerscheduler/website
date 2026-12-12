@@ -1,0 +1,44 @@
+<Summary>
+Sign off completed flights faster on the ramp using **Face ID or Touch ID** on mobile, reset a forgotten 4-character PIN without leaving the close-out screen on web or mobile, and avoid duplicate submission errors from accidental double-taps.
+</Summary>
+
+<Roles>Students, Instructors, Renters</Roles>
+
+## Sign off with Face ID or Touch ID on mobile
+
+When your school requires a confirmation PIN to close out a flight, you can store your verified PIN in your device's Keychain behind Face ID or Touch ID.
+
+<Steps>
+  <Step n={1} title="Opt in on your next flight close-out">
+    Open the completed flight in the mobile app and tap **Complete Reservation**. Enter your 4-character PIN, then switch on **Use Face ID next time** (or **Use Touch ID next time**).
+  </Step>
+  <Step n={2} title="Confirm the review">
+    Tap **Done**. Your PIN is saved to secure Keychain storage only after the server accepts your sign-off.
+  </Step>
+  <Step n={3} title="Sign off in one tap on future flights">
+    On your next flight close-out, tap **Sign off with Face ID** (or **Sign off with Touch ID**) right above the PIN field. Once biometrics succeed, your sign-off is submitted automatically.
+  </Step>
+</Steps>
+
+<Callout type="note">
+  <div>
+    Your saved PIN is scoped to your account on that device and is only unlocked after biometric verification succeeds. If you change your PIN later, the old saved PIN is cleared automatically so you can sign in with the new one.
+  </div>
+</Callout>
+
+## Reset a forgotten PIN without leaving close-out
+
+If you forget your 4-character confirmation PIN while closing out a flight, you do not need to leave the booking or lose your place.
+
+- **Web console:** Inside the **Confirm review** modal, select **Forgot your PIN? Reset it here**, enter a new 4-character PIN, and select **Save new PIN**. Your new PIN saves immediately and fills into the confirmation box so you can click **Confirm review** right away.
+- **Mobile app:** Inside **Complete Reservation**, tap **Forgot PIN? Reset it** directly under the PIN field to open the **Personal Pin** sheet and save a new 4-character PIN. Any outdated biometric PIN on the phone is cleared automatically when you close the sheet.
+
+You can also view or change your PIN any time under <Where app="web">You &rarr; Profile &rarr; Security</Where> on the web console or <Where app="mobile">Settings &rarr; Security &rarr; Personal PIN</Where> on mobile.
+
+## Double-tap protection and already-recorded sign-offs
+
+Both the web console and mobile app lock the confirmation button as soon as you submit so an accidental double-tap on a slow ramp connection cannot send a second sign-off request.
+
+If your sign-off was already recorded (for example, on another device or just before a brief network drop), AerScheduler refreshes the flight status and shows a calm confirmation that your sign-off is already recorded instead of an error message.
+
+For full details on multi-pilot sign-offs, billing triggers, and reopening a review before invoicing, see [Sign off a flight with your PIN](/docs/scheduling/sign-off-with-your-pin).

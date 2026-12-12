@@ -1,0 +1,51 @@
+<Summary>
+Find your next open flight without hunting through every aircraft and instructor column. AerScheduler checks your schedule, your assigned instructor's weekly hours and bookings, and your checked-out fleet to list bookable times with an estimated cost.
+</Summary>
+
+<Roles>Students, Renters, Instructors</Roles>
+
+## Where to find it
+
+- **Web console:** The next three open slots appear on <Where app="web">You → Home</Where> under **Next open flights**. Click **See more open slots**, or go directly to <Where app="web">You → Book</Where>, to filter by type, length, instructor, and aircraft.
+- **iOS and Android app:** Your next open flight appears on **Home** under **Next open flight**. Tap **Find open slot** (or the slot finder action on **Calendar**) to browse all open times and book in one tap.
+
+## How to book an open slot
+
+<Steps>
+  <Step n={1} title="Pick the flight type and duration">
+    Choose **Dual**, **Solo** (shown as **Rental** if you hold only the renter role), **Sim**, or **Ground**, then select **1 hr**, **1.5 hr**, **2 hr**, or **3 hr**.
+  </Step>
+  <Step n={2} title="Filter by instructor, aircraft, or window">
+    On the web console, narrow the list to one instructor, one checked-out aircraft, or switch between the next 3, 7, or 14 days. Your assigned instructor is prioritized first and marked **Your CFI**.
+  </Step>
+  <Step n={3} title="Book in one tap">
+    Review the time, tail number, instructor, and estimated cost, then click **Book** (or **Book this slot**). In the mobile app, confirm the prompt to place the flight on your schedule.
+  </Step>
+</Steps>
+
+## What the slot finder checks
+
+Every listed time is already checked against your school's scheduling rules:
+
+- **Your own schedule:** Times when you already have a reservation are excluded.
+- **Your instructor's availability:** For dual, simulator, and ground sessions, slots respect your instructor's recurring weekly hours, existing bookings, and buffers. Assigned instructors always appear before unassigned instructors. If your school restricts students to assigned instructors only, no other instructors are shown.
+- **Your checked-out aircraft:** Grounded aircraft, deleted resources, and maintenance shop aircraft are excluded. If your organization requires aircraft checkouts, only tails you are approved on appear.
+- **School booking policy:** Flying-day hours, minimum notice, booking horizon, start-time increments, and turnaround buffers all apply.
+- **Estimated cost:** When billing is enabled and hourly rates are configured, each slot shows an estimated total based on the aircraft rate (plus the instructor rate for dual, sim, or ground sessions) multiplied by the slot duration. Final billing still comes from close-out meters or briefing time.
+
+<Callout type="note">
+Nothing in the slot finder is held while you browse. If someone books a slot just before you click Book, AerScheduler tells you and refreshes the list so you can pick the next time. If your school requires desk approval for your bookings, booking a slot submits a booking request instead of an instant reservation.
+</Callout>
+
+## Why you might see no open slots
+
+- **Account grounded:** A grounded account cannot book until your school clears the hold.
+- **No approved aircraft:** When checkouts are enforced, ask your school to approve you on at least one airworthy tail.
+- **No assigned instructor:** When your school restricts students to assigned instructors, ask the desk to assign you a CFI before searching for dual or ground times.
+- **Short gaps only:** If every open gap is shorter than your chosen duration (for example 2 hr), try switching to **1 hr** or **1.5 hr**, or widen the search window to **14 days**.
+
+## Related
+
+- [Book a reservation](/docs/scheduling/book-a-reservation)
+- [Standby and open slot offers](/docs/scheduling/standby-and-slot-offers)
+- [Set your weekly availability](/docs/scheduling/set-your-weekly-availability)

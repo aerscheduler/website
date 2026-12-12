@@ -817,6 +817,58 @@ export const DOC_SECTIONS: DocSection[] = [
         seoQuery: "does not meet currency requirements booking error flight school",
       },
       {
+        slug: "personal-flight-log-and-foreflight-export",
+        title: "Personal flight log and ForeFlight export",
+        description:
+          "View your completed AerScheduler flights, hour totals by type and aircraft, and export a ForeFlight or MyFlightbook CSV.",
+        kind: "task",
+        audience: ["Students", "Renters", "Instructors"],
+        seoQuery: "export flight school hours to foreflight csv logbook",
+        faqs: [
+          {
+            q: "Does my school need to enable Training for my flight log to work?",
+            a: "No. Your personal flight log builds automatically from completed flights where Hobbs, tach, or briefing time was recorded.",
+          },
+          {
+            q: "Can I import the CSV directly into ForeFlight or MyFlightbook?",
+            a: "Yes. Choose ForeFlight CSV or MyFlightbook CSV from Flight Log on the web console or share straight into ForeFlight on iOS.",
+          },
+        ],
+      },
+      {
+        slug: "find-open-flight-slots",
+        title: "Find open flight slots with your instructor",
+        description:
+          "Find ready-to-book windows where your instructor and an approved aircraft are both free, see an estimated cost, and book in one tap.",
+        kind: "task",
+        audience: ["Students", "Renters", "Instructors"],
+        seoQuery: "find open flight training slot with instructor and aircraft",
+        faqs: [
+          {
+            q: "Which instructors and aircraft appear in Find open slots?",
+            a: "Dual, sim, and ground searches prioritize your assigned instructor and respect weekly recurring availability. Aircraft are filtered to active, airworthy tails you are approved to fly.",
+          },
+        ],
+      },
+      {
+        slug: "preflight-and-postflight-briefing",
+        title: "Pre-flight and post-flight briefing card",
+        description:
+          "Review aircraft squawks, POH and Weight & Balance files, next syllabus lesson tasks, and estimated cost before flying, plus a debrief receipt after landing.",
+        kind: "reference",
+        audience: ["Students", "Renters", "Instructors", "Dispatchers"],
+        seoQuery: "flight school preflight squawks poh briefing card",
+      },
+      {
+        slug: "flight-sign-off-and-pin",
+        title: "Sign off a flight with Face ID, Touch ID, or PIN",
+        description:
+          "Confirm your flight close-out without PIN errors, enable Face ID or Touch ID on mobile, and reset a forgotten PIN directly from the sign-off screen.",
+        kind: "task",
+        audience: ["Students", "Renters", "Instructors"],
+        seoQuery: "flight close out sign off pin face id reset",
+      },
+      {
         slug: "why-cant-i-edit-move-or-cancel",
         title: "Why can't I edit, move or cancel this booking?",
         description:
@@ -1910,6 +1962,21 @@ export const DOC_SECTIONS: DocSection[] = [
         kind: "task",
         audience: ["Owners", "Admins", "Dispatchers"],
         seoQuery: "faa 141 training records report export",
+      },
+      {
+        slug: "part-61-goal-tracker",
+        title: "Track Part 61 FAA hour minimums without a syllabus",
+        description:
+          "Pick a Private Pilot, Instrument Rating, or Commercial Pilot goal to track completed AerScheduler hours and prior flight time against FAA Part 61 minimums.",
+        kind: "task",
+        audience: ["Students", "Instructors"],
+        seoQuery: "part 61 private pilot hour tracker 61.109 flight school",
+        faqs: [
+          {
+            q: "Can I add hours I flew at another school before joining AerScheduler?",
+            a: "Yes. Use Add prior hours on the goal tracker to include prior total, dual, and solo hours in your progress bars.",
+          },
+        ],
       },
       {
         slug: "training-troubleshooting",

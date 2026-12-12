@@ -1,0 +1,54 @@
+<Summary>
+Review your completed flights, rolling 30-day and 90-day hours, and hours by aircraft in your personal Flight Log, then export a CSV ready for ForeFlight Logbook or MyFlightbook with one click or tap.
+</Summary>
+
+<Roles>Students, Renters, Instructors, Owners, Admins, Dispatchers, Technicians</Roles>
+
+## Where to find your flight log
+
+On the web console, open <Where app="web">My Day → Flight log</Where> (or click <strong>View flight log</strong> on the <strong>My hours</strong> card on Home).
+In the iOS or Android app, tap <strong>Flight log</strong> on the <strong>My hours</strong> card on Home.
+
+Your flight log shows only your own completed flights at your active flight school. Cancelled reservations, maintenance blocks, and future bookings that have not been flown are excluded automatically.
+
+## How hours are calculated
+
+AerScheduler reads the meter readings recorded at close-out:
+
+- **Flight time (dual, solo, rental):** Calculated from Hobbs in minus Hobbs out. For tach-only aircraft, AerScheduler uses tach in minus tach out instead.
+- **Dual vs. Solo / PIC:** Dual flights count toward Dual Received when you flew as a student and toward Dual Given (and PIC) when you flew as the instructor. Solo and rental flights count toward Solo / PIC.
+- **Simulator time:** Logged separately from aircraft flight hours using the simulator's meter readings.
+- **Ground instruction:** Taken from the briefing time recorded on ground bookings and dual flight close-outs.
+
+<Callout type="note">
+  All hours are stored and displayed in tenths of an hour (for example, 1.4 hr), matching standard Hobbs meters and FAA logbook conventions.
+</Callout>
+
+## Export to ForeFlight or MyFlightbook
+
+<Steps>
+  <Step n="1" title="Open your Flight Log">
+    Go to <Where app="web">My Day → Flight log</Where> on the web console, or open <strong>Flight Log</strong> in the iOS or Android app.
+  </Step>
+  <Step n="2" title="Filter if needed">
+    Use the aircraft, flight type, or date range filters to narrow the flights you want to export, or leave them clear to export your entire history at the school.
+  </Step>
+  <Step n="3" title="Export your CSV">
+    On the web console, click <strong>Export ForeFlight CSV</strong> or <strong>Export MyFlightbook CSV</strong>. On iOS or Android, tap the share button in the top-right corner, pick your format, and choose <strong>ForeFlight</strong> or <strong>Files</strong> in the share sheet.
+  </Step>
+  <Step n="4" title="Import into your logbook app">
+    In ForeFlight, open <strong>Logbook</strong> on the web at plan.foreflight.com (or share directly on iOS) and import the CSV file. In MyFlightbook, open <strong>Logbook → Import</strong> and upload the file.
+  </Step>
+</Steps>
+
+<Callout type="warning">
+  Your AerScheduler flight log is a convenience record derived from school close-outs. Always review cross-country, night, instrument, and landing counts inside ForeFlight or MyFlightbook before signing your official pilot logbook.
+</Callout>
+
+## Why a flight might not appear yet
+
+A flight appears in your Flight Log once it has been closed out with return Hobbs or tach readings (or briefing time for a ground lesson). If a recent flight is missing:
+
+- Check that both crew members finished ramp-in and close-out on the booking.
+- Confirm you were listed as a student, renter, or instructor on the reservation.
+- Make sure the reservation was not cancelled.

@@ -1,0 +1,69 @@
+<Summary>
+Open any flight on the schedule to see its companion card. Before departure, it shows aircraft
+readiness, open squawks, last Hobbs and tach, aircraft papers such as the POH and Weight &amp;
+Balance, your next syllabus lesson, and an estimated flight cost. After the flight ramps in, the
+card switches to a debrief with actual flight time, receipt status, instructor notes, ForeFlight
+CSV export, and a shortcut to book your next flight.
+</Summary>
+
+<Roles>Owners, Admins, Dispatchers, Instructors, Technicians, Students, Renters</Roles>
+
+You see the companion card on any booking you are assigned to. Staff (owners, admins, dispatchers,
+instructors, and technicians) can also view it on other members' bookings in the same organization.
+
+## Where to find it
+
+Open a reservation from <Where app="web">Schedule</Where> or <Where app="web">You &rarr; Schedule</Where>
+in the web console, or tap any booking on <Where app="mobile">Schedule</Where> or <Where app="mobile">Home</Where>
+in the mobile app. The companion card appears inside the reservation detail view and updates
+automatically as the flight moves from pre-flight to in-flight to post-flight.
+
+## Before you fly (pre-flight and in-flight)
+
+While a flight is upcoming or ramped out, the companion card groups three checks into one place:
+
+<Steps>
+  <Step n={1} title="Check aircraft readiness and papers">
+    Review the status badge (<strong>Ready to fly</strong>, open squawk count, or
+    <strong>Grounded</strong>), the aircraft's last recorded Hobbs and tach readings, and any
+    unresolved squawks. Tap a document chip to open booker-visible papers such as the POH, Weight
+    &amp; Balance sheet, or operating limitations.
+  </Step>
+  <Step n={2} title="Review today's syllabus lesson">
+    If a student on the booking has an active course enrollment, the card lists the course, stage,
+    next uncompleted lesson, objectives, and syllabus tasks (with ACS codes where set).
+  </Step>
+  <Step n={3} title="Check the estimated flight cost">
+    When school billing is turned on and rates are configured, the card shows an estimated total
+    from the scheduled duration, aircraft hourly rate, and instructor rate for dual or ground
+    instruction.
+  </Step>
+</Steps>
+
+<Callout type="note">
+The pre-flight cost figure is an estimate based on scheduled duration. Your final invoice or
+account charge is calculated from actual Hobbs or tach time and recorded briefing time after the
+flight is closed out.
+</Callout>
+
+## After you land (post-flight debrief)
+
+Once ending meters are recorded at ramp-in (or briefing time is recorded after a ground lesson
+ends), the companion card switches to **Flight debrief &amp; receipt**:
+
+- **Flight and briefing time:** Hobbs out and in, total flight hours flown in tenths, and recorded
+  ground or briefing time.
+- **Receipt and invoice status:** Total charged and whether your invoice is Paid or Open, with a
+  link to <Where app="web">You &rarr; Invoices</Where>. On split flights, students and renters only
+  see their own invoice.
+- **Lesson grade and instructor notes:** The linked syllabus lesson, grade badge, signature status,
+  and instructor debrief notes.
+- **Next steps:** Export your personal flight log as a ForeFlight-ready CSV, or jump straight to
+  <Where app="web">You &rarr; Book</Where> to schedule your next flight.
+
+## When the card stays hidden
+
+Cancelled bookings and maintenance slots with no relevant briefing data hide the companion card so
+the reservation detail stays uncluttered. Staff-only aircraft papers (such as insurance policies or
+maintenance logbook scans) are hidden from students and renters unless an admin sets their
+visibility to bookers on the aircraft record.
