@@ -18,6 +18,7 @@ import {
   IntegrationsLiveDemo,
   MessagesLiveDemo,
   TrainingLiveDemo,
+  LogbookLiveDemo,
   MobileLiveDemo,
   WorkOrdersLiveDemo,
 } from "@/components/mocks/living";
@@ -64,6 +65,7 @@ const FEATURE_SOURCE: Partial<Record<FeatureSlug, CampaignSource>> = {
   integrations: "quickbooks",
   training: "training",
   instruction: "training",
+  logbook: "training",
 };
 
 /**
@@ -457,6 +459,8 @@ function FeatureVisual({ slug }: { slug: FeatureSlug }) {
       return <InstructionLiveDemo />;
     case "training":
       return <TrainingLiveDemo />;
+    case "logbook":
+      return <LogbookLiveDemo />;
     case "billing":
       return <BillingLiveDemo />;
     case "memberships":

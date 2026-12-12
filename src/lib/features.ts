@@ -7,6 +7,7 @@ export type FeatureSlug =
   | "compliance"
   | "instruction"
   | "training"
+  | "logbook"
   | "billing"
   | "memberships"
   | "maintenance"
@@ -429,6 +430,27 @@ export const FEATURES: Record<FeatureSlug, Feature> = {
     ],
     personas: ["Owners", "Admins"],
     related: ["billing", "scheduling", "reports"],
+  },
+  logbook: {
+    slug: "logbook",
+    title: "Digital Pilot Logbook",
+    navLabel: "Pilot Logbook",
+    eyebrow: "Logbook",
+    headline: "Your career flight logbook, synced from the ramp.",
+    summary:
+      "Every closed-out AerScheduler flight flows straight into your personal logbook. Log outside flights manually, import ForeFlight or MyFlightbook CSVs with zero duplicates, track live 14 CFR §61.57 currency, and print an IACRA Form 8710-1 checkride binder. Works with or without a flight school.",
+    bullets: [
+      "Automatic sync from AerScheduler school close-outs across every school you fly with",
+      "Full 14 CFR §61.51 fields: route, category/class, PIC, dual, solo, night, XC, instrument, landings, holds, and structured approaches",
+      "One-click ForeFlight and MyFlightbook CSV import with SHA-256 duplicate protection",
+      "Full 56-column ForeFlight and 21-column MyFlightbook CSV export",
+      "Live FAA 14 CFR §61.57 Day VFR, Night VFR, IFR (with 6-month grace period), and §61.56 Flight Review currency",
+      "IACRA Form 8710-1 Aeronautical Experience matrix and printable DPE checkride binder with signed AC 61-65K endorsements",
+      "14 CFR §61.51(h) digital CFI signatures that lock logged hours and training entries",
+      "Free standalone Personal Pilot accounts: use the logbook even without joining a school",
+    ],
+    personas: ["Students", "Renters", "Instructors", "Personal Pilots"],
+    related: ["training", "compliance", "mobile", "self-booking"],
   },
 };
 

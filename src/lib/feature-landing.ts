@@ -1183,4 +1183,54 @@ export const FEATURE_LANDING: Partial<Record<FeatureSlug, FeatureLanding>> = {
     ctaTitle: "Connect Stripe, your calendar and QuickBooks",
     ctaBody: "All of it on the standard plan, a few minutes each.",
   },
+
+  logbook: {
+    h1: "Digital pilot logbook software",
+    statement:
+      "School flights sync automatically at ramp-in, personal flights log in seconds, and FAA currency and IACRA 8710-1 totals stay ready for checkride day.",
+    proof: [
+      { value: "14 CFR §61.51", label: "Full FAA logbook columns and CFI signatures" },
+      { value: "56-col CSV", label: "Two-way ForeFlight and MyFlightbook import and export" },
+      { value: "Org-optional", label: "Follows the pilot across schools or standalone" },
+    ],
+    outcomesTitle: "What changes",
+    outcomes: [
+      {
+        title: "Zero double-entry after school flights",
+        body: "When a flight closes out on the dispatch board, its Hobbs, tach, aircraft, instructor, and route are already in your logbook. Add night, cross-country, approaches, or remarks in seconds.",
+      },
+      {
+        title: "Know if you are legal before you preflight",
+        body: "Live 14 CFR §61.57 Day VFR, Night VFR, IFR (including the 6-month grace period), and §61.56 Flight Review status calculate automatically from your logged flights.",
+      },
+      {
+        title: "Walk into your checkride ready",
+        body: "Your IACRA Form 8710-1 matrix groups every hour by FAA category and class, and prints into a clean checkride binder alongside your signed AC 61-65K endorsements and CFI-signed rows.",
+      },
+    ],
+    docs: [
+      "/docs/scheduling/personal-flight-log-and-foreflight-export",
+      "/docs/training/what-a-course-is",
+    ],
+    faqs: [
+      {
+        q: "Do I have to belong to a flight school to use the logbook?",
+        a: "No. Pick 'I'm tracking my personal flight log' during sign-up to log flights, import ForeFlight or MyFlightbook CSVs, track FAA currency, view IACRA 8710-1 totals, and even log flights by voice through ChatGPT, Claude, or Gemini over MCP without joining an organization. If you join an AerScheduler school later, your logbook merges automatically.",
+      },
+      {
+        q: "Can I import my existing ForeFlight or MyFlightbook history?",
+        a: "Yes. Upload or paste your CSV export and AerScheduler auto-detects ForeFlight (including its Aircraft Table), MyFlightbook, or generic CSVs, previews every row, and skips duplicates automatically using a SHA-256 fingerprint.",
+      },
+      {
+        q: "How do digital CFI signatures work?",
+        a: "Students request a signature on any dual flight. Their instructor reviews the entry, enters their CFI certificate number, expiration date, optional remarks, and 4-character sign-off PIN. Once signed, logged hours and training fields lock per 14 CFR §61.51(h).",
+      },
+      {
+        q: "Can I still export back to ForeFlight or MyFlightbook?",
+        a: "Yes. Download a complete 56-column ForeFlight Logbook Import CSV or 21-column MyFlightbook CSV any time from the web console or the iOS and Android apps.",
+      },
+    ],
+    ctaTitle: "Start your digital pilot logbook",
+    ctaBody: "Synced with your school flights, or standalone on web, iOS, and Android.",
+  },
 };

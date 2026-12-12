@@ -1,54 +1,81 @@
 <Summary>
-Review your completed flights, rolling 30-day and 90-day hours, and hours by aircraft in your personal Flight Log, then export a CSV ready for ForeFlight Logbook or MyFlightbook with one click or tap.
+Maintain your complete career pilot logbook in AerScheduler: school flights sync automatically from close-out, personal and external flights can be logged manually or imported from ForeFlight and MyFlightbook, and live 14 CFR §61.57 currency, IACRA Form 8710-1 totals, printable checkride binders, and 14 CFR §61.51(h) digital CFI signatures all stay up to date. Works with or without a flight school membership.
 </Summary>
 
-<Roles>Students, Renters, Instructors, Owners, Admins, Dispatchers, Technicians</Roles>
+<Roles>Personal Pilots, Students, Renters, Instructors, Owners, Admins, Dispatchers, Technicians</Roles>
 
 ## Where to find your flight log
 
-On the web console, open <Where app="web">My Day → Flight log</Where> (or click <strong>View flight log</strong> on the <strong>My hours</strong> card on Home).
-In the iOS or Android app, tap <strong>Flight log</strong> on the <strong>My hours</strong> card on Home.
+- **Web console:** Open <Where app="web">You → Flight log</Where> (or click **View flight log** on the **My hours** card on Home).
+- **iOS and Android app:** Tap **Flight Log** on Home, or choose **I'm tracking my personal flight log** during sign-up if you are not affiliated with a flight school.
 
-Your flight log shows only your own completed flights at your active flight school. Cancelled reservations, maintenance blocks, and future bookings that have not been flown are excluded automatically.
+Your flight log belongs to your personal pilot account, not to one school. If you fly at multiple AerScheduler schools, change schools, or fly your own aircraft, every flight stays together in one career logbook. When you belong to an organization, you can switch between **All career** and **This school** at the top of the page.
 
-## How hours are calculated
+## Automatic school sync and manual flights
 
-AerScheduler reads the meter readings recorded at close-out:
+AerScheduler automatically includes every completed flight where you were listed as a student, renter, or instructor:
 
-- **Flight time (dual, solo, rental):** Calculated from Hobbs in minus Hobbs out. For tach-only aircraft, AerScheduler uses tach in minus tach out instead.
-- **Dual vs. Solo / PIC:** Dual flights count toward Dual Received when you flew as a student and toward Dual Given (and PIC) when you flew as the instructor. Solo and rental flights count toward Solo / PIC.
-- **Simulator time:** Logged separately from aircraft flight hours using the simulator's meter readings.
-- **Ground instruction:** Taken from the briefing time recorded on ground bookings and dual flight close-outs.
+- **Flight time (dual, solo, rental):** Derived from Hobbs in minus Hobbs out (or tach in minus tach out on tach-only aircraft).
+- **Dual vs. Solo / PIC:** Dual flights count toward Dual Received when you flew as a student and toward Dual Given and PIC when you flew as the instructor.
+- **Simulator and ground:** Simulator hours and briefing ground time are tracked in their own columns.
+
+Click any synced flight (or tap **Log flight** to add a personal or external flight) to record complete 14 CFR §61.51 details:
+
+- Route, departure ICAO, destination ICAO, and FAA category/class (`ASEL`, `AMEL`, `ASES`, `AMES`, `RH`, `RG`, `GLIDER`, `ATD`, `FTD`, `FFS`).
+- PIC, SIC, Dual Received, Dual Given, Solo, Night, Cross-Country, Actual Instrument, Simulated Instrument (hood), Simulator/ATD, and Ground time (in integer tenths of an hour).
+- Day and night takeoffs and full-stop landings, IFR holds, and structured instrument approaches (type, runway, airport, and count).
+- Proficiency flags for Flight Review (BFR), IPC, and practical tests / checkrides, plus personal remarks.
 
 <Callout type="note">
-  All hours are stored and displayed in tenths of an hour (for example, 1.4 hr), matching standard Hobbs meters and FAA logbook conventions.
+  All flight times are stored and displayed in tenths of an hour (for example, 1.4 hr), matching Hobbs meters and FAA logbook conventions.
 </Callout>
 
-## Export to ForeFlight or MyFlightbook
+## Import from ForeFlight, MyFlightbook, or CSV
 
 <Steps>
-  <Step n="1" title="Open your Flight Log">
-    Go to <Where app="web">My Day → Flight log</Where> on the web console, or open <strong>Flight Log</strong> in the iOS or Android app.
+  <Step n="1" title="Open Import CSV">
+    On the web console, click **Import CSV** on your Flight Log. On iOS or Android, tap the share button in the top-right corner and choose **Import CSV**.
   </Step>
-  <Step n="2" title="Filter if needed">
-    Use the aircraft, flight type, or date range filters to narrow the flights you want to export, or leave them clear to export your entire history at the school.
+  <Step n="2" title="Select or paste your file">
+    Choose a ForeFlight Logbook export, a MyFlightbook CSV, or a generic spreadsheet CSV (up to 5 MB). AerScheduler auto-detects the format, resolves ForeFlight's Aircraft Table, and converts both decimal (`1.4`) and `HH:MM` (`1:24`) durations.
   </Step>
-  <Step n="3" title="Export your CSV">
-    On the web console, click <strong>Export ForeFlight CSV</strong> or <strong>Export MyFlightbook CSV</strong>. On iOS or Android, tap the share button in the top-right corner, pick your format, and choose <strong>ForeFlight</strong> or <strong>Files</strong> in the share sheet.
-  </Step>
-  <Step n="4" title="Import into your logbook app">
-    In ForeFlight, open <strong>Logbook</strong> on the web at plan.foreflight.com (or share directly on iOS) and import the CSV file. In MyFlightbook, open <strong>Logbook → Import</strong> and upload the file.
+  <Step n="3" title="Review the dry-run preview and import">
+    AerScheduler checks every row against a SHA-256 fingerprint before writing anything, showing how many new flights will be added and how many duplicates will be skipped. Re-importing an updated export later never creates duplicates.
   </Step>
 </Steps>
 
-<Callout type="warning">
-  Your AerScheduler flight log is a convenience record derived from school close-outs. Always review cross-country, night, instrument, and landing counts inside ForeFlight or MyFlightbook before signing your official pilot logbook.
-</Callout>
+## Live FAA currency (14 CFR §61.57 and §61.56)
 
-## Why a flight might not appear yet
+Switch to the **FAA Currency** tab (or **Currency** segment on mobile) to see live status calculated directly from your logged flights:
 
-A flight appears in your Flight Log once it has been closed out with return Hobbs or tach readings (or briefing time for a ground lesson). If a recent flight is missing:
+- **Day VFR Passenger (14 CFR §61.57(a)):** 3 takeoffs and landings in the preceding 90 days, with exact expiration date.
+- **Night VFR Passenger (14 CFR §61.57(b)):** 3 full-stop night takeoffs and landings in the preceding 90 days.
+- **IFR Currency (14 CFR §61.57(c) & (d)):** 6 instrument approaches plus holding within 6 calendar months (or an IPC), including automatic tracking of the 6-month grace period.
+- **Flight Review (14 CFR §61.56):** 24 calendar months from your latest Flight Review or practical test.
 
-- Check that both crew members finished ramp-in and close-out on the booking.
-- Confirm you were listed as a student, renter, or instructor on the reservation.
-- Make sure the reservation was not cancelled.
+## IACRA Form 8710-1 and printable checkride binder
+
+Open the **IACRA 8710-1** tab (or **8710** segment on mobile) to view your aeronautical experience grouped by FAA category and class in the exact columns required by FAA Form 8710-1, alongside all active signed AC 61-65K endorsements from your schools.
+
+On the web console, click **Print checkride binder** to generate a print-ready PDF containing your 8710-1 totals table, chronological flight log with CFI signatures, and signed endorsements for your DPE.
+
+## Digital CFI signatures (14 CFR §61.51(h))
+
+1. On any dual flight at your school, open the flight details and click **Request CFI signature**.
+2. Your instructor opens the **CFI Signatures** tab on the web console (or the **Sign** segment on the iOS and Android app), reviews your logged hours, enters their CFI certificate number, expiration date, optional remarks, and 4-character sign-off PIN, and signs the entry.
+3. Once signed, the entry displays a green **CFI signed** badge and locks its logged hours, date, aircraft, landings, approaches, and training flags against edits or deletion. You can still update your personal remarks at any time.
+
+## Export to ForeFlight or MyFlightbook
+
+Open **Export** on the web console (or tap the share button on iOS/Android) to download:
+
+- **ForeFlight Logbook CSV (56 columns):** Includes routes, Hobbs/tach meters, landings, structured `Approach1` through `Approach6` cells, Flight Review / IPC / Checkride flags, and CFI signature remarks.
+- **MyFlightbook CSV (21 columns):** Standard MyFlightbook columns including IMC, simulated instrument, full-stop day/night landings, approaches, and holds.
+
+## Using AerScheduler without a flight school
+
+If you are not enrolled at a flight school using AerScheduler, sign up and pick **I'm tracking my personal flight log** on the onboarding screen. You can log flights, import CSVs, track FAA currency and IACRA 8710-1 totals, and track Part 61 certificate hour goals right away. If you join an AerScheduler school later, your existing personal logbook merges seamlessly with your school flights.
+
+## Log flights with ChatGPT, Claude, or Gemini (MCP)
+
+You can connect AerScheduler's MCP server (`https://api.aerscheduler.com/mcp`) directly from ChatGPT, Claude, Gemini, Cursor, or any MCP-compatible assistant. On the sign-in approval screen, pilots without a school can approve **Personal flight log** access directly (and school members can choose either their school or personal logbook only). Once connected, you can log a flight after engine shutdown by voice or chat, ask whether you are IFR or night current, or check your Part 61 hours remaining. Disconnect any app at any time from **Profile & account → Security**.

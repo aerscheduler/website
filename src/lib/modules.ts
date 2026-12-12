@@ -100,7 +100,7 @@ export const MODULES: ProductModule[] = [
     title: "Training",
     tagline: "The syllabus, the hours and the endorsements on one record.",
     hub: "training",
-    supporting: ["instruction"],
+    supporting: ["instruction", "logbook"],
     docsSection: "training",
     photo: {
       src: "/photos/training-preflight.jpg",

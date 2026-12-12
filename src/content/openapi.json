@@ -40130,7 +40130,7 @@
           "Members"
         ],
         "summary": "My personal flight log",
-        "description": "Returns the signed-in member's completed flights and hours summary (total, dual, solo, simulator, ground, last 30 and 90 days, and breakdown by aircraft). Hours are in tenths and money is in cents.",
+        "description": "Returns the signed-in pilot's personal flight log across all AerScheduler schools plus manual and imported entries, along with live 14 CFR §61.57 / §61.56 currency, IACRA Form 8710-1 totals, aircraft breakdown, and signed AC 61-65K endorsements. Works with or without an organization membership. Hours are in tenths and money is in cents.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -40141,7 +40141,7 @@
                   "properties": {
                     "data": {
                       "type": "object",
-                      "description": "Summary totals, aircraft breakdown, and flight log entries."
+                      "description": "Summary totals, aircraft breakdown, entries, FAA currency, IACRA 8710-1 matrix, and endorsements."
                     }
                   }
                 }
@@ -40149,7 +40149,7 @@
             }
           },
           "400": {
-            "description": "Invalid date or resource filter.",
+            "description": "Invalid date, scope, or resource filter.",
             "content": {
               "application/json": {
                 "schema": {
@@ -40192,6 +40192,19 @@
         "operationId": "getMyFlightLog",
         "parameters": [
           {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "org"
+              ]
+            },
+            "description": "Scope of flights: all (default, career rollup across schools and personal entries) or org (active school only)."
+          },
+          {
             "name": "from",
             "in": "query",
             "required": false,
@@ -40229,7 +40242,7 @@
           "Members"
         ],
         "summary": "Export my flight log as CSV",
-        "description": "Downloads the signed-in member's personal flight log as a ForeFlight Logbook Import CSV or MyFlightbook CSV.",
+        "description": "Downloads the signed-in pilot's personal flight log as a full 56-column ForeFlight Logbook Import CSV or 21-column MyFlightbook CSV.",
         "responses": {
           "200": {
             "description": "CSV file attachment.",
@@ -40298,6 +40311,19 @@
             "description": "Export format: foreflight (default) or myflightbook."
           },
           {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "org"
+              ]
+            },
+            "description": "Scope of flights: all (default) or org."
+          },
+          {
             "name": "from",
             "in": "query",
             "required": false,
@@ -40327,6 +40353,809 @@
             "description": "Filter to one aircraft resource id."
           }
         ]
+      }
+    },
+    "/me/flight-log/pending-signatures": {
+      "get": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Pending student flight log signatures",
+        "description": "Lists dual flight log entries where students have requested a digital 14 CFR §61.51(h) signature from the authenticated instructor.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      },
+                      "description": "Pending flight log entries awaiting CFI sign-off."
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listPendingFlightLogSignatures",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "description": "Maximum items to return."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Number of items to skip."
+          }
+        ]
+      }
+    },
+    "/me/flight-log/entries": {
+      "post": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Create a personal flight log entry",
+        "description": "Logs a new manual personal flight or enriches an existing AerScheduler reservation with full 14 CFR §61.51 fields (route, PIC, night, cross-country, instrument, landings, approaches, holds, BFR/IPC/checkride, remarks). Hours are in tenths.",
+        "responses": {
+          "201": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Created or updated flight log entry."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid flight date or entry field.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not authorized to edit the referenced reservation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Entry is locked by an instructor signature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "createMyFlightLogEntry",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Flight log entry fields in tenths of an hour."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/flight-log/entries/{id}": {
+      "patch": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Update a personal flight log entry",
+        "description": "Updates a persisted manual, imported, or reservation-enrichment flight log entry. If signed by a CFI, only personal remarks may be updated.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Updated flight log entry."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid entry id or payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Flight log entry not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Entry is signed by an instructor; only personal remarks may be edited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "updateMyFlightLogEntry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Flight log entry id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Updated flight log entry fields."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Delete a personal flight log entry",
+        "description": "Deletes an unsigned manual or imported flight log entry, or removes a reservation enrichment row. Refuses deletion if signed by an instructor.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Deletion confirmation."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Flight log entry not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Signed flight log entries cannot be deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "deleteMyFlightLogEntry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Flight log entry id."
+          }
+        ]
+      }
+    },
+    "/me/flight-log/reservations/{reservationId}": {
+      "patch": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Enrich an AerScheduler reservation in my logbook",
+        "description": "Upserts the caller's personal FAA 14 CFR §61.51 logbook enrichment (route, night, cross-country, instrument, landings, approaches, holds, remarks) for a reservation they participated in.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Saved flight log entry."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid reservation id or payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller is not listed on this reservation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Reservation not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Entry is signed by an instructor; only personal remarks may be edited.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "upsertReservationFlightLogEntry",
+        "parameters": [
+          {
+            "name": "reservationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Reservation id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Flight log enrichment fields."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/flight-log/import": {
+      "post": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Import flights from ForeFlight, MyFlightbook, or CSV",
+        "description": "Auto-detects ForeFlight, MyFlightbook, or generic logbook CSV files, parses decimal and HH:MM durations, deduplicates via SHA-256 fingerprint, and either previews (dryRun: true) or imports rows transactionally.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Detected format, counts (parsed, imported, skipped duplicates, warnings), and preview rows."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or unreadable CSV content.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "CSV exceeds the 5 MB limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "importMyFlightLogCsv",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "csv"
+                ],
+                "properties": {
+                  "csv": {
+                    "type": "string",
+                    "description": "Raw CSV file text (up to 5 MB)."
+                  },
+                  "dryRun": {
+                    "type": "boolean",
+                    "description": "When true, parses and checks duplicates without writing rows."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/flight-log/entries/{id}/request-signature": {
+      "post": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Request CFI digital signature on a flight log entry",
+        "description": "Marks the caller's flight log entry as requesting a 14 CFR §61.51(h) instructor signature so their CFI can review and sign it.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Updated flight log entry with signatureRequestedAt set."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Flight log entry not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Entry is already signed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "requestFlightLogSignature",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Flight log entry id."
+          }
+        ]
+      }
+    },
+    "/me/flight-log/entries/{id}/sign": {
+      "post": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Sign a student's flight log entry as CFI",
+        "description": "Records a 14 CFR §61.51(h) digital instructor signature (CFI certificate number, expiration date, instructor remarks, and sign-off PIN verification) and locks the entry's logged hours and training fields.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Signed flight log entry."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing certificate number, invalid expiry date, or incorrect PIN.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Signer is not authorized to sign this entry or attempted to self-sign.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Flight log entry not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "signFlightLogEntry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Flight log entry id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "certificateNumber"
+                ],
+                "properties": {
+                  "certificateNumber": {
+                    "type": "string",
+                    "description": "CFI certificate number."
+                  },
+                  "certificateExpiry": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date",
+                    "description": "Optional CFI certificate expiration date (YYYY-MM-DD)."
+                  },
+                  "instructorRemarks": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Optional instructor logbook remarks."
+                  },
+                  "pin": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "4-character sign-off PIN when configured on the instructor account."
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/me/open-slots": {
