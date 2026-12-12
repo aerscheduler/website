@@ -1,5 +1,5 @@
 <Summary>
-Maintain your complete career pilot logbook in AerScheduler: school flights sync automatically from close-out, personal and external flights can be logged manually or imported from ForeFlight and MyFlightbook, and live 14 CFR §61.57 currency, IACRA Form 8710-1 totals, printable checkride binders, and 14 CFR §61.51(h) digital CFI signatures all stay up to date. Works with or without a flight school membership.
+Maintain your complete career pilot logbook in AerScheduler: school flights sync automatically from close-out, personal flights calculate great-circle NM distance and 50 NM cross-country eligibility as you type, imports work from ForeFlight, LogTen Pro, Garmin Pilot, and MyFlightbook, and live 14 CFR §61.57 currency, IACRA Form 8710-1 totals, an automated DPE pre-checkride audit, a career route map, and both in-school and single-use external CFI signatures all stay up to date. Works with or without a flight school membership.
 </Summary>
 
 <Roles>Personal Pilots, Students, Renters, Instructors, Owners, Admins, Dispatchers, Technicians</Roles>
@@ -30,19 +30,43 @@ Click any synced flight (or tap **Log flight** to add a personal or external fli
   All flight times are stored and displayed in tenths of an hour (for example, 1.4 hr), matching Hobbs meters and FAA logbook conventions.
 </Callout>
 
-## Import from ForeFlight, MyFlightbook, or CSV
+## Automatic great-circle distance and 50 NM cross-country helper
+
+When you enter a departure airport (**From**) and destination airport (**To**) on any flight, AerScheduler looks up both identifiers in the OurAirports database and calculates the exact straight-line great-circle distance in nautical miles.
+
+- If the leg is greater than 50 NM straight-line distance (the 14 CFR §61.1 threshold for Private, Instrument, and Commercial rating cross-country credit), a **Qualifies for 50 NM XC** badge appears with a one-click **Set XC** button that copies your total flight time into the Cross-Country column.
+- Quick-pick chips below the form also suggest your most recent aircraft, school fleet tails, recent airports, and school or recent instructors so logging takes seconds.
+
+## Import from ForeFlight, LogTen Pro, Garmin Pilot, or MyFlightbook
 
 <Steps>
   <Step n="1" title="Open Import CSV">
-    On the web console, click **Import CSV** on your Flight Log. On iOS or Android, tap the share button in the top-right corner and choose **Import CSV**.
+    On the web console, click **Import CSV** on your Flight Log. On iOS or Android, tap the share button in the top-right corner and choose **Import CSV / TSV**.
   </Step>
   <Step n="2" title="Select or paste your file">
-    Choose a ForeFlight Logbook export, a MyFlightbook CSV, or a generic spreadsheet CSV (up to 5 MB). AerScheduler auto-detects the format, resolves ForeFlight's Aircraft Table, and converts both decimal (`1.4`) and `HH:MM` (`1:24`) durations.
+    Choose a ForeFlight Logbook export, a Coradine LogTen Pro export (CSV or tab-delimited TSV), a Garmin Pilot CSV, a MyFlightbook CSV, or a generic spreadsheet export (up to 5 MB). AerScheduler auto-detects the format, resolves ForeFlight's Aircraft Table, and converts both decimal (`1.4`) and `HH:MM` (`1:24`) durations.
   </Step>
   <Step n="3" title="Review the dry-run preview and import">
     AerScheduler checks every row against a SHA-256 fingerprint before writing anything, showing how many new flights will be added and how many duplicates will be skipped. Re-importing an updated export later never creates duplicates.
   </Step>
 </Steps>
+
+## Career route map
+
+Open the **Route Map** tab on web (or view the **Career route map** card on mobile) to see an interactive geodesic map of every airport and leg you have flown, along with total unique airports visited, states and regions reached, cumulative nautical miles, and your longest single leg. Clicking any airport node or chip filters your flight log straight to that airport.
+
+## Automated DPE Pre-Checkride Audit
+
+Open the **DPE Audit** tab on web (or the **DPE Pre-Checkride Audit** section inside the **8710** tab on mobile) to run an automated checkride audit across your logbook before practical test day. The audit flags:
+
+- **Hour math conflicts:** PIC, Dual, Solo, Night, Cross-Country, or Instrument hours exceeding Total time on a single flight.
+- **Solo + Dual conflict:** Both Solo and Dual Received logged on the same flight.
+- **Unsigned dual or proficiency flights:** Dual received, Flight Review (BFR), or IPC entries missing a 14 CFR §61.51(h) instructor signature.
+- **Blank dual remarks:** Dual training entries with no training description or maneuvers logged.
+- **Cross-country legs under 50 NM:** Flights claiming cross-country time where the straight-line distance between From and To airports is under 50 NM (helpful to verify before a Private, Instrument, or Commercial checkride).
+- **Landings without takeoffs:** Full-stop landings recorded with zero takeoffs.
+
+Click **Review entry** on any finding (or tap the row on mobile) to jump directly into that flight and fix it.
 
 ## Live FAA currency (14 CFR §61.57 and §61.56)
 
@@ -61,9 +85,17 @@ On the web console, click **Print checkride binder** to generate a print-ready P
 
 ## Digital CFI signatures (14 CFR §61.51(h))
 
+### At an AerScheduler school
+
 1. On any dual flight at your school, open the flight details and click **Request CFI signature**.
-2. Your instructor opens the **CFI Signatures** tab on the web console (or the **Sign** segment on the iOS and Android app), reviews your logged hours, enters their CFI certificate number, expiration date, optional remarks, and 4-character sign-off PIN, and signs the entry.
+2. Your instructor opens the **CFI Signatures** tab on the web console (or the **Sign** segment on the iOS and Android app), reviews your logged hours, enters their CFI certificate number, expiration date, optional remarks, and 4-character sign-off PIN (when PIN sign-off is enabled by the school), and signs the entry.
 3. Once signed, the entry displays a green **CFI signed** badge and locks its logged hours, date, aircraft, landings, approaches, and training flags against edits or deletion. You can still update your personal remarks at any time.
+
+### With an independent CFI (no AerScheduler account required)
+
+1. Open any unsigned flight and click **Share external CFI link** (on mobile, tap **Share external CFI link** to text or AirDrop the link directly).
+2. AerScheduler generates a single-use public link valid for 7 days. Your instructor opens the link in any browser, reviews your logged hours and route, enters their full name, CFI certificate number, optional expiration date, and training remarks, and signs per 14 CFR §61.51(h).
+3. As soon as your instructor submits the signature, the link is permanently consumed and the entry locks just like an in-school signature. If you edit flight hours or training fields before your instructor signs, the link is automatically invalidated so an instructor never signs altered numbers.
 
 ## Export to ForeFlight or MyFlightbook
 

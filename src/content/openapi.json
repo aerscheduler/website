@@ -40130,7 +40130,7 @@
           "Members"
         ],
         "summary": "My personal flight log",
-        "description": "Returns the signed-in pilot's personal flight log across all AerScheduler schools plus manual and imported entries, along with live 14 CFR §61.57 / §61.56 currency, IACRA Form 8710-1 totals, aircraft breakdown, and signed AC 61-65K endorsements. Works with or without an organization membership. Hours are in tenths and money is in cents.",
+        "description": "Returns the signed-in pilot's personal flight log across all AerScheduler schools plus manual and imported entries, along with live 14 CFR §61.57 / §61.56 currency, IACRA Form 8710-1 totals, automated DPE pre-checkride audit findings, geodesic career route map stats, aircraft breakdown, and signed AC 61-65K endorsements. Works with or without an organization membership. Hours are in tenths and money is in cents.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -40141,7 +40141,7 @@
                   "properties": {
                     "data": {
                       "type": "object",
-                      "description": "Summary totals, aircraft breakdown, entries, FAA currency, IACRA 8710-1 matrix, and endorsements."
+                      "description": "Summary totals, aircraft breakdown, entries, FAA currency, IACRA 8710-1 matrix, DPE pre-checkride audit, career route map, and endorsements."
                     }
                   }
                 }
@@ -40843,8 +40843,8 @@
         "tags": [
           "Members"
         ],
-        "summary": "Import flights from ForeFlight, MyFlightbook, or CSV",
-        "description": "Auto-detects ForeFlight, MyFlightbook, or generic logbook CSV files, parses decimal and HH:MM durations, deduplicates via SHA-256 fingerprint, and either previews (dryRun: true) or imports rows transactionally.",
+        "summary": "Import flights from ForeFlight, LogTen Pro, Garmin Pilot, MyFlightbook, or CSV/TSV",
+        "description": "Auto-detects ForeFlight, LogTen Pro (CSV/TSV), Garmin Pilot, MyFlightbook, or generic logbook files, parses decimal and HH:MM durations, deduplicates via SHA-256 fingerprint, and either previews (dryRun: true) or imports rows transactionally.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -41156,6 +41156,183 @@
             }
           }
         }
+      }
+    },
+    "/me/flight-log/distance": {
+      "get": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Great-circle distance between two airports",
+        "description": "Calculates exact great-circle nautical mile distance between two ICAO or FAA airport identifiers using the OurAirports database, and reports whether the straight-line leg exceeds 50 NM for 14 CFR §61.1 rating cross-country credit.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Resolved departure and destination airports, distanceNm, and qualifiesFor50NmXc flag."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid airport code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getFlightLogAirportDistance",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Departure airport ICAO or FAA identifier (for example, KAPA)."
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Destination airport ICAO or FAA identifier (for example, KPUB)."
+          }
+        ]
+      }
+    },
+    "/me/flight-log/entries/{id}/external-sign-link": {
+      "post": {
+        "tags": [
+          "Members"
+        ],
+        "summary": "Create a single-use external CFI sign-off link",
+        "description": "Generates a 7-day single-use public URL that allows an independent CFI without an AerScheduler account to review and sign the flight entry per 14 CFR §61.51(h). Editing flight hours or training fields invalidates the link.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "description": "Single-use public sign-off URL and expiration timestamp."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Flight log entry not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Entry is already signed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "External sign link rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "createExternalFlightLogSignLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Flight log entry id."
+          }
+        ]
       }
     },
     "/me/open-slots": {

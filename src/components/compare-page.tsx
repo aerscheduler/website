@@ -171,7 +171,27 @@ const theirPrice = (competitor: Competitor) =>
 /** Fills `{name}` in the shared switching copy. */
 const withName = (text: string, name: string) => text.replace(/\{name\}/g, name);
 
+const LOGBOOK_SWITCH_ITEMS = [
+  {
+    title: "Export your {name} file",
+    body: "Download your CSV or tab-delimited TSV export from {name} on your computer or phone.",
+  },
+  {
+    title: "Preview with zero duplicates",
+    body: "Upload or paste it into AerScheduler. Every row is checked with a SHA-256 fingerprint before anything writes.",
+  },
+  {
+    title: "Run the DPE checkride audit",
+    body: "Instantly spot hour math conflicts, unsigned dual flights, blank training remarks, or sub-50 NM cross-country legs.",
+  },
+  {
+    title: "Export back anytime",
+    body: "Your logbook belongs to you. Download a 56-column ForeFlight CSV or 21-column MyFlightbook CSV whenever you want.",
+  },
+];
+
 export function ComparePage({ competitor }: { competitor: Competitor }) {
+  const isLogbook = competitor.kind === "logbook";
   const others = otherCompetitors(competitor.slug);
   const faqs = COMPETITOR_FAQS[competitor.slug];
   const quote = TESTIMONIALS[0];
@@ -215,16 +235,18 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
               </p>
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3">
                 <Button href={SIGNUP_URL} size="lg">
-                  Start free trial
+                  {isLogbook ? "Start free logbook" : "Start free trial"}
                   <ChevronRight className="size-4 opacity-80" />
                 </Button>
-                <Button href={DEMO_URL} size="lg" variant="secondary">
+                <Button href={isLogbook ? "/features/flight-log" : DEMO_URL} size="lg" variant="secondary">
                   <PlayCircle className="size-4 opacity-80" />
-                  Try the live demo
+                  {isLogbook ? "Explore Flight Log" : "Try the live demo"}
                 </Button>
               </div>
               <p className="animate-fade-up-delay-3 mt-4 text-sm text-black/45">
-                {TRIAL_DAYS}-day free trial · No credit card · No sales call
+                {isLogbook
+                  ? "Free for individual pilots · No credit card · Import CSV/TSV in 60 seconds"
+                  : `${TRIAL_DAYS}-day free trial · No credit card · No sales call`}
               </p>
             </div>
             <div className="animate-fade-up-delay-3 md:min-h-[540px]">
@@ -255,7 +277,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
             id="compare-reasons-heading"
             className="text-[11px] font-semibold uppercase tracking-[0.16em] text-black/40"
           >
-            Why schools move from {competitor.name}
+            Why {isLogbook ? "pilots" : "schools"} move from {competitor.name}
           </h2>
           <RevealGroup className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
             {competitor.reasons.map((reason, i) => (
@@ -271,7 +293,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
               </p>
             ))}
           </RevealGroup>
-          {quote && <ShortQuote t={quote} />}
+          {!isLogbook && quote && <ShortQuote t={quote} />}
         </div>
       </section>
 
@@ -351,14 +373,20 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
       </section>
 
       {/* What the platform does, in the home page's section layouts, angled at
-          this comparison. */}
-      <div className="flex flex-col">
-        {sectionsFor(competitor).map((section) => (
-          <FeatureSection key={section.id} section={section} />
-        ))}
-      </div>
+          this comparison (school software comparisons only). */}
+      {!isLogbook ? (
+        <>
+          <div className="flex flex-col">
+            {sectionsFor(competitor).map((section) => (
+              <FeatureSection key={section.id} section={section} />
+            ))}
+          </div>
 
-      <PriceStatement id="compare-price-statement" />
+          <PriceStatement id="compare-price-statement" />
+        </>
+      ) : (
+        <div className="h-16" />
+      )}
 
       {/* The page's own argument, as three to five plain points rather than
           cards. */}
@@ -402,14 +430,16 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
               id="compare-switch-heading"
               className="text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-[#0b0b0d] sm:text-5xl lg:text-[3.5rem]"
             >
-              {withName(SWITCH_OFFER.title, competitor.name)}
+              {isLogbook
+                ? `Moving from ${competitor.name} takes 60 seconds`
+                : withName(SWITCH_OFFER.title, competitor.name)}
             </h2>
             <p className="text-lg leading-relaxed text-black/60 sm:text-xl md:pt-2">
               {competitor.intro}
             </p>
           </Reveal>
           <RevealGroup className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {SWITCH_OFFER.items.map((item, i) => (
+            {(isLogbook ? LOGBOOK_SWITCH_ITEMS : SWITCH_OFFER.items).map((item, i) => (
               <div key={item.title} className="border-t border-black/[0.08] pt-6">
                 <p className="text-sm font-semibold tabular-nums text-primary">0{i + 1}</p>
                 <h3 className="mt-3 text-lg font-semibold leading-snug tracking-tight text-[#0b0b0d]">
@@ -476,12 +506,21 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
                 {other.navLabel}
               </Link>
             ))}
-            <Link
-              href="/migrating/my-fbo"
-              className="rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/70 transition hover:border-white/40 hover:text-white"
-            >
-              Migrating from MyFBO
-            </Link>
+            {!isLogbook ? (
+              <Link
+                href="/migrating/my-fbo"
+                className="rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/70 transition hover:border-white/40 hover:text-white"
+              >
+                Migrating from MyFBO
+              </Link>
+            ) : (
+              <Link
+                href="/integrations"
+                className="rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/70 transition hover:border-white/40 hover:text-white"
+              >
+                All logbook integrations
+              </Link>
+            )}
           </div>
         </div>
       </PricingBand>

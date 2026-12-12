@@ -11,23 +11,30 @@ import { contactHref } from "@/lib/contact";
 import { DEMO_URL, signupUrl, OG_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Flight School Software Integrations",
+  title: "Flight School & Pilot Logbook Software Integrations",
   description:
-    "AerScheduler integrates with Stripe, Google Calendar, Google Meet, Zoom, Apple Calendar, Outlook, QuickBooks Online, the FAA aircraft registry, and aviation weather. Connect the tools your flight school already uses, on every plan.",
+    "AerScheduler connects with Stripe, QuickBooks Online, Google Calendar, Google Meet, Zoom, Apple Calendar, Outlook, the FAA aircraft registry, aviation weather, ForeFlight, LogTen Pro, Garmin Pilot, MyFlightbook, FAA IACRA 8710-1, and AI assistants over MCP.",
   alternates: { canonical: "/integrations" },
   openGraph: {
     ...OG_DEFAULTS,
-    title: "Flight School Software Integrations",
+    title: "Flight School & Pilot Logbook Software Integrations",
     description:
-      "Stripe, Google Calendar, Google Meet, Zoom, Apple Calendar, Outlook, QuickBooks Online, the FAA aircraft registry, and aviation weather, available now on every plan.",
+      "Payments, accounting, calendars, video calls, aviation data, two-way pilot logbook imports and exports (ForeFlight, LogTen Pro, Garmin Pilot, MyFlightbook), and AI assistants over MCP.",
     url: "/integrations",
   },
 };
 
-type Status = "available" | "coming_soon";
+type Status = "available" | "coming_soon" | "two_way_csv" | "import_csv" | "built_in" | "live_mcp";
 
 /** Rows are grouped by what the integration is for, in this order. */
-const GROUPS = ["Payments and accounting", "Calendars", "Video calls on ground lessons", "Aviation data"] as const;
+const GROUPS = [
+  "Payments and accounting",
+  "Calendars",
+  "Video calls on ground lessons",
+  "Aviation data",
+  "Pilot logbooks and checkride tools",
+  "AI assistants (MCP)",
+] as const;
 
 const INTEGRATIONS: {
   name: string;
@@ -136,6 +143,78 @@ const INTEGRATIONS: {
     logo: "/integrations/aviation-weather.svg",
     logoAlt: "Aviation weather icon",
   },
+  {
+    name: "ForeFlight Logbook",
+    group: "Pilot logbooks and checkride tools",
+    status: "two_way_csv",
+    blurb: "Two-way 56-column ForeFlight Logbook CSV import and export.",
+    detail:
+      "Import your existing ForeFlight Logbook CSV (including its Aircraft Table, decimal and HH:MM durations, approaches, and remarks) with SHA-256 duplicate protection. Export any time in ForeFlight's full 56-column Logbook Import format, including structured Approach1 through Approach6 cells and CFI signatures.",
+    logo: "/integrations/foreflight-logbook.svg",
+    logoAlt: "ForeFlight Logbook integration icon",
+    learnMoreHref: "/compare/foreflight-logbook",
+    learnMoreLabel: "AerScheduler vs ForeFlight Logbook",
+  },
+  {
+    name: "LogTen Pro",
+    group: "Pilot logbooks and checkride tools",
+    status: "import_csv",
+    blurb: "Direct CSV and tab-delimited TSV import from Coradine LogTen Pro.",
+    detail:
+      "Export your logbook from LogTen Pro as CSV or tab-delimited text and drop it straight into AerScheduler. Column headers like flight_flightDate, aircraft_aircraftID, aircraftType_model, and flight_totalTime map automatically, and re-importing skips rows already in your logbook.",
+    logo: "/integrations/logten-pro.svg",
+    logoAlt: "LogTen Pro import icon",
+    learnMoreHref: "/compare/logten-pro",
+    learnMoreLabel: "AerScheduler vs LogTen Pro",
+  },
+  {
+    name: "Garmin Pilot",
+    group: "Pilot logbooks and checkride tools",
+    status: "import_csv",
+    blurb: "Bring your Garmin Pilot CSV logbook history over in seconds.",
+    detail:
+      "Upload your Garmin Pilot logbook CSV to import tail numbers, aircraft types, routes, PIC, dual, night, cross-country, instrument time, landings, and approaches with a dry-run preview before anything is written.",
+    logo: "/integrations/garmin-pilot.svg",
+    logoAlt: "Garmin Pilot import icon",
+    learnMoreHref: "/docs/scheduling/personal-flight-log-and-foreflight-export",
+    learnMoreLabel: "How logbook imports work",
+  },
+  {
+    name: "MyFlightbook",
+    group: "Pilot logbooks and checkride tools",
+    status: "two_way_csv",
+    blurb: "Two-way 21-column MyFlightbook CSV import and export.",
+    detail:
+      "Import your full MyFlightbook history without losing IMC, simulated instrument, full-stop day/night landings, approaches, or holds, and export back to MyFlightbook's standard 21-column CSV whenever you want a backup.",
+    logo: "/integrations/myflightbook.svg",
+    logoAlt: "MyFlightbook integration icon",
+    learnMoreHref: "/compare/myflightbook",
+    learnMoreLabel: "AerScheduler vs MyFlightbook",
+  },
+  {
+    name: "FAA IACRA Form 8710-1",
+    group: "Pilot logbooks and checkride tools",
+    status: "built_in",
+    blurb: "Live 8710-1 hour matrix, automated DPE audit, and printable checkride binder.",
+    detail:
+      "Every logged flight rolls into FAA Form 8710-1 totals grouped by aircraft category and class. Before checkride day, the automated DPE audit checks for hour math conflicts, unsigned dual entries, blank training remarks, and cross-country legs under 50 NM, then prints a DPE-ready checkride binder.",
+    logo: "/integrations/iacra-8710.svg",
+    logoAlt: "FAA IACRA 8710-1 icon",
+    learnMoreHref: "/features/flight-log",
+    learnMoreLabel: "Explore Flight Log",
+  },
+  {
+    name: "ChatGPT, Claude, Gemini & Cursor",
+    group: "AI assistants (MCP)",
+    status: "live_mcp",
+    blurb: "Connect your AI assistant over OAuth 2.1 MCP for school ops or personal flight logging.",
+    detail:
+      "Connect AerScheduler's hosted MCP server directly to ChatGPT, Claude, Gemini, or Cursor. Schools can book lessons, inspect maintenance, and check schedules; individual pilots can log flights by voice, snap a photo of a paper logbook page to import entries, and ask whether they are IFR or night current.",
+    logo: "/integrations/mcp-ai.svg",
+    logoAlt: "AI assistants MCP icon",
+    learnMoreHref: "/mcp",
+    learnMoreLabel: "Connect an AI assistant",
+  },
 ];
 
 
@@ -144,9 +223,9 @@ const PANEL: [name: string, note: string][] = [
   ["Stripe", "Card and ACH payments"],
   ["QuickBooks", "Paid invoices synced"],
   ["Google Calendar", "Bookings on personal calendars"],
-  ["Google Meet", "Links on ground lessons"],
-  ["Zoom", "Links on ground lessons"],
-  ["Aviation Weather", "METAR on upcoming flights"],
+  ["ForeFlight Logbook", "Two-way 56-column CSV"],
+  ["FAA IACRA Form 8710-1", "Live checkride matrix & DPE audit"],
+  ["ChatGPT, Claude, Gemini & Cursor", "Live OAuth 2.1 MCP server"],
 ];
 
 /*
@@ -313,11 +392,42 @@ export default function IntegrationsPage() {
 }
 
 function StatusPill({ status }: { status: Status }) {
-  return status === "available" ? (
-    <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${STATUS.green}1f`, color: STATUS.green }}>
-      Available
-    </span>
-  ) : (
+  if (status === "available") {
+    return (
+      <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${STATUS.green}1f`, color: STATUS.green }}>
+        Live sync
+      </span>
+    );
+  }
+  if (status === "live_mcp") {
+    return (
+      <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${STATUS.green}1f`, color: STATUS.green }}>
+        Live MCP
+      </span>
+    );
+  }
+  if (status === "two_way_csv") {
+    return (
+      <span className="mt-1 inline-block rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+        Two-way CSV
+      </span>
+    );
+  }
+  if (status === "import_csv") {
+    return (
+      <span className="mt-1 inline-block rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+        CSV / TSV import
+      </span>
+    );
+  }
+  if (status === "built_in") {
+    return (
+      <span className="mt-1 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: `${STATUS.green}1f`, color: STATUS.green }}>
+        Built-in
+      </span>
+    );
+  }
+  return (
     <span className="mt-1 inline-block rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-semibold text-black/55">
       Coming soon
     </span>

@@ -30,7 +30,10 @@ export type CompetitorSlug =
   | "flightlogger"
   | "talon-systems"
   | "airplane-manager"
-  | "bookourplane";
+  | "bookourplane"
+  | "foreflight-logbook"
+  | "logten-pro"
+  | "myflightbook";
 
 /**
  * One row of the side-by-side. The optional fourth value is a group heading; the
@@ -62,6 +65,8 @@ export type CompareProof = {
 
 export type Competitor = {
   slug: CompetitorSlug;
+  /** "school" (default) for flight school operations software, "logbook" for standalone pilot logbook comparisons. */
+  kind?: "school" | "logbook";
   /** How the other product refers to itself. Used in headings and table columns. */
   name: string;
   /** Short label for nav, breadcrumbs and search results. */
@@ -1134,6 +1139,354 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       "Your maintenance is tracked on paper by one member who knows every aircraft, and that works",
     ],
   },
+
+  "foreflight-logbook": {
+    slug: "foreflight-logbook",
+    kind: "logbook",
+    name: "ForeFlight Logbook",
+    navLabel: "ForeFlight Logbook",
+    seoTitle: "AerScheduler vs ForeFlight Logbook: Free Digital Pilot Logbook Alternative",
+    seoDescription:
+      "Compare AerScheduler Flight Log and ForeFlight Logbook: automatic flight school ramp-in sync, DPE pre-checkride audit, career route map, external CFI sign-off links, iOS/Android/web, and two-way 56-column ForeFlight CSV import and export.",
+    ogDescription:
+      "Compare AerScheduler vs ForeFlight Logbook across iOS, Android, and web. Two-way 56-column ForeFlight CSV import and export included.",
+    heroHeadline: "A modern pilot logbook built for web, iOS, and Android",
+    heroSubhead:
+      "Keep ForeFlight as your EFB in the cockpit, or replace its logbook tab altogether. AerScheduler syncs school flights from Hobbs at ramp-in, runs an automated DPE pre-checkride audit, maps your routes, lets any independent CFI sign via link, and exports back to 56-column ForeFlight CSV anytime.",
+    heroVisual: "app",
+    phoneTitle: "ForeFlight Logbook platform",
+    phoneTag: "Apple-only EFB",
+    phoneLines: [
+      ["Platforms", "iOS, iPadOS, and web (no Android app)"],
+      ["Subscription", "Requires an active ForeFlight EFB plan"],
+      ["School sync", "Manual entry or CSV import"],
+      ["External CFI sign", "Remote signing requires ForeFlight"],
+    ],
+    intro:
+      "Export your ForeFlight Logbook CSV, drop it into AerScheduler, and preview every flight before importing. Your Aircraft Table, decimal and HH:MM hours, approaches, and remarks map automatically, and you can export back to 56-column ForeFlight CSV whenever you want.",
+    reasons: [
+      "Free personal logbook on web, iOS, and Android, with no EFB subscription required to access your hours",
+      "School flights sync straight from Hobbs and tach at ramp-in with zero double entry",
+      "Automated DPE Pre-Checkride Audit catches hour math conflicts, unsigned dual, and sub-50 NM XC legs",
+      "Any independent CFI can sign per 14 CFR §61.51(h) via a 15-second link with no account required",
+    ],
+    rows: [
+      [
+        "Pricing",
+        "Free for individual pilots on web, iOS, and Android. Included for students, renters, and CFIs at AerScheduler schools.",
+        "Bundled inside ForeFlight EFB subscriptions (Basic Plus, Pro Plus, Performance Plus).",
+        "Price and access",
+      ],
+      [
+        "Platforms",
+        "Web browser, native iOS app, and native Android app.",
+        "iOS, iPadOS, and ForeFlight Web. No native Android app.",
+        "Price and access",
+      ],
+      [
+        "Flight school sync",
+        "Completed flights at AerScheduler schools automatically populate date, tail, Hobbs/tach, and instructor at ramp-in.",
+        "Not connected to flight school dispatch boards; flights are entered manually or from GPS track logs.",
+        "Logging flights",
+      ],
+      [
+        "50 NM cross-country math",
+        "Automatic great-circle nautical mile calculation as you type From and To airports, with one-click 50 NM XC credit.",
+        "Calculates route distance inside the EFB.",
+        "Logging flights",
+      ],
+      [
+        "DPE Pre-Checkride Audit",
+        "Automated scan flags hour math conflicts, Solo+Dual conflicts, unsigned dual, blank dual remarks, landings without takeoffs, and <50 NM XC legs.",
+        "Experience reports and currency summaries; no automated DPE error-audit checklist published.",
+        "Checkride readiness",
+      ],
+      [
+        "IACRA Form 8710-1 & binder",
+        "Live 8710-1 category/class matrix plus one-click printable checkride binder with signed AC 61-65K endorsements.",
+        "Experience Report structured for FAA 8710-1.",
+        "Checkride readiness",
+      ],
+      [
+        "Digital CFI signatures",
+        "In-school 14 CFR §61.51(h) PIN sign-off plus single-use 7-day web links so any CFI without an account can sign in 15 seconds.",
+        "In-person signing on device or remote sign-off between ForeFlight accounts.",
+        "CFI signatures",
+      ],
+      [
+        "Career route map",
+        "Interactive geodesic map of airports visited, regions, total NM, and longest leg on web and mobile.",
+        "Track logs and flight map inside ForeFlight EFB.",
+        "Insights & AI",
+      ],
+      [
+        "AI assistant integration (MCP)",
+        "Built-in OAuth 2.1 MCP server for ChatGPT, Claude, Gemini, and Cursor to log flights by voice or paper-logbook photo and check currency.",
+        "Not published.",
+        "Insights & AI",
+      ],
+      [
+        "Data portability",
+        "Two-way 56-column ForeFlight CSV import and export, plus LogTen Pro, Garmin Pilot, and MyFlightbook.",
+        "ForeFlight CSV import and export, plus PDF export.",
+        "Data portability",
+      ],
+    ],
+    disclaimer: disclaimerFor("ForeFlight"),
+    proofsTitle: "Built to work alongside your EFB, or replace its logbook",
+    proofs: [
+      {
+        title: "Two-way 56-column ForeFlight compatibility",
+        body: "Bring your entire ForeFlight history over with one CSV upload (Aircraft Table included), and export a full 56-column ForeFlight Logbook Import CSV anytime if you ever want a backup in both places.",
+        href: "/docs/scheduling/personal-flight-log-and-foreflight-export",
+        label: "Import and export guide",
+      },
+      {
+        title: "Catch checkride errors before the DPE opens your book",
+        body: "Run the automated DPE Pre-Checkride Audit to catch PIC exceeding Total, Solo+Dual conflicts, unsigned dual training, and cross-country flights under 50 NM straight-line distance.",
+        href: "/features/flight-log",
+        label: "Explore Flight Log",
+      },
+      {
+        title: "Log flights by voice or photo with ChatGPT and Claude",
+        body: "Connect AerScheduler's hosted MCP server to log a flight right after engine shutdown or snap a photo of a paper logbook page and let your assistant fill in the columns.",
+        href: "/mcp",
+        label: "Connect MCP",
+      },
+    ],
+    notFitTitle: "When you should stay on ForeFlight Logbook",
+    notFit: [
+      "You already pay for ForeFlight EFB on iPad and rely on automatic draft entries created straight from in-flight GPS track logs",
+      "You want your charts, weather briefing, flight plan filing, and logbook inside one Apple-only app",
+      "You never fly on Android and do not need flight school dispatch sync or external web sign-off links",
+    ],
+  },
+
+  "logten-pro": {
+    slug: "logten-pro",
+    kind: "logbook",
+    name: "LogTen Pro",
+    navLabel: "LogTen Pro",
+    seoTitle: "AerScheduler vs LogTen Pro: Modern Pilot Logbook Alternative",
+    seoDescription:
+      "Compare AerScheduler Flight Log and Coradine LogTen Pro: free personal logbook on web, iOS, and Android, direct LogTen Pro CSV/TSV import, DPE pre-checkride audit, career route map, and external CFI sign-off links.",
+    ogDescription:
+      "Compare AerScheduler vs LogTen Pro. Direct CSV and TSV import from LogTen Pro, live FAA currency, IACRA 8710-1, and web/iOS/Android access.",
+    heroHeadline: "A clean, cross-platform alternative to LogTen Pro",
+    heroSubhead:
+      "LogTen Pro is powerful for airline crew duty rules, but heavy and expensive for GA pilots, students, and instructors. AerScheduler gives you web, iOS, and Android access, direct LogTen Pro CSV/TSV import, automated DPE audits, and 15-second external CFI sign-off links at no cost for individual pilots.",
+    heroVisual: "app",
+    phoneTitle: "LogTen Pro platform",
+    phoneTag: "Apple ecosystem",
+    phoneLines: [
+      ["Platforms", "iOS, iPadOS, and macOS (no web or Android)"],
+      ["Pricing", "Annual subscription (Basic and Pro tiers)"],
+      ["School dispatch", "Standalone logbook, no school sync"],
+      ["Migration", "Exports CSV/TSV directly into AerScheduler"],
+    ],
+    intro:
+      "Export your LogTen Pro flights as CSV or tab-delimited text and upload the file straight into AerScheduler. LogTen Pro headers map automatically with a dry-run preview and SHA-256 duplicate protection.",
+    reasons: [
+      "Runs natively on web, iOS, and Android instead of locking your logbook to Apple devices",
+      "Free for individual pilots, instead of an annual logbook subscription",
+      "Direct LogTen Pro CSV and tab-delimited TSV importer maps flight and aircraft columns automatically",
+      "Built-in DPE Pre-Checkride Audit, 50 NM XC distance calculator, and single-use external CFI links",
+    ],
+    rows: [
+      [
+        "Pricing",
+        "Free for individual pilots on web, iOS, and Android. Included at AerScheduler schools.",
+        "Annual paid subscription (Basic and Pro tiers published by Coradine).",
+        "Price and access",
+      ],
+      [
+        "Platforms",
+        "Web console (any Mac, Windows, or Linux browser), iOS, and Android.",
+        "iPhone, iPad, and Mac apps. No web app or Android app.",
+        "Price and access",
+      ],
+      [
+        "Importing existing history",
+        "Direct CSV and tab-delimited TSV import from LogTen Pro, ForeFlight, Garmin Pilot, and MyFlightbook with duplicate detection.",
+        "CSV and tab-delimited import on Mac and iOS.",
+        "Migration & sync",
+      ],
+      [
+        "Flight school dispatch sync",
+        "Automatically logs Hobbs, tach, tail, and instructor when flights close out at AerScheduler schools.",
+        "Airline schedule import tools; no flight school dispatch board sync.",
+        "Migration & sync",
+      ],
+      [
+        "DPE Pre-Checkride Audit",
+        "Automated check for hour math conflicts, Solo+Dual conflicts, unsigned dual, blank remarks, landings without takeoffs, and <50 NM XC legs.",
+        "Custom Smart Groups and reports configured by the user.",
+        "Checkride readiness",
+      ],
+      [
+        "IACRA Form 8710-1",
+        "Live 8710-1 matrix plus one-click printable checkride binder with signed endorsements.",
+        "8710-1 report export available on Pro tier.",
+        "Checkride readiness",
+      ],
+      [
+        "Digital CFI signatures",
+        "In-school 14 CFR §61.51(h) PIN sign-off plus single-use 7-day web links for any independent CFI (no account needed).",
+        "In-person signature capture on iOS/iPadOS.",
+        "CFI signatures",
+      ],
+      [
+        "AI assistant integration (MCP)",
+        "Native OAuth 2.1 MCP server for ChatGPT, Claude, Gemini, and Cursor.",
+        "Not published.",
+        "Insights & AI",
+      ],
+    ],
+    disclaimer: disclaimerFor("LogTen Pro"),
+    proofsTitle: "Built for GA pilots, students, and instructors without the bloat",
+    proofs: [
+      {
+        title: "Drop in your LogTen Pro export in seconds",
+        body: "AerScheduler reads both CSV and tab-delimited TSV exports straight from LogTen Pro, mapping flight_flightDate, aircraft_aircraftID, model, and total time automatically with a dry-run preview.",
+        href: "/docs/scheduling/personal-flight-log-and-foreflight-export",
+        label: "See supported formats",
+      },
+      {
+        title: "Open your logbook from any device",
+        body: "Log a flight on your iPhone on the ramp, check your route map on an Android tablet, and print your IACRA 8710-1 checkride binder from any Windows or Mac browser.",
+        href: "/features/flight-log",
+        label: "Explore Flight Log",
+      },
+      {
+        title: "Get independent CFIs to sign without installing anything",
+        body: "Text a single-use 7-day sign-off link to any instructor. They review your hours, enter their CFI certificate number, and lock the row per 14 CFR §61.51(h) in 15 seconds.",
+        href: "/features/flight-log",
+        label: "How external CFI links work",
+      },
+    ],
+    notFitTitle: "When you should stay on LogTen Pro",
+    notFit: [
+      "You fly professionally for a Part 121 or EASA airline and need automated FAR Part 117 / FTL duty-time limits and airline roster imports",
+      "You rely on LogTen Pro's deeply customizable airline-specific report templates and custom SQL-like Smart Groups",
+      "You are all-in on Apple hardware and already have years of custom LogTen Pro workflows tuned for airline applications",
+    ],
+  },
+
+  myflightbook: {
+    slug: "myflightbook",
+    kind: "logbook",
+    name: "MyFlightbook",
+    navLabel: "MyFlightbook",
+    seoTitle: "AerScheduler vs MyFlightbook: Modern Digital Pilot Logbook",
+    seoDescription:
+      "Compare AerScheduler Flight Log and MyFlightbook: modern web, iOS, and Android UX, automatic school flight sync, DPE pre-checkride audit, interactive career route map, external CFI sign-off links, and two-way MyFlightbook CSV support.",
+    ogDescription:
+      "Compare AerScheduler vs MyFlightbook. Modern UI, automated DPE audit, career route map, AI MCP logging, and full two-way MyFlightbook CSV compatibility.",
+    heroHeadline: "A modern pilot logbook with two-way MyFlightbook compatibility",
+    heroSubhead:
+      "MyFlightbook proved a pilot logbook does not have to cost $150 a year. AerScheduler keeps personal logging free while bringing a fast modern interface on web, iOS, and Android, automatic flight school sync, an automated DPE pre-checkride audit, a career route map, and ChatGPT/Claude MCP logging.",
+    heroVisual: "app",
+    phoneTitle: "MyFlightbook experience",
+    phoneTag: "Legacy web UI",
+    phoneLines: [
+      ["Interface", "Classic ASP.NET web forms and older mobile UI"],
+      ["School sync", "Manual entry or CSV import only"],
+      ["External CFI sign", "Requires instructor MyFlightbook account"],
+      ["Portability", "Full two-way 21-column CSV with AerScheduler"],
+    ],
+    intro:
+      "Export your 21-column MyFlightbook CSV and import it into AerScheduler with a dry-run preview and automatic duplicate detection. Export back to MyFlightbook CSV anytime so you never feel locked in.",
+    reasons: [
+      "Clean, modern interface across web, native iOS, and native Android built for speed after engine shutdown",
+      "Automatic ramp-in sync when you fly at an AerScheduler school, plus smart aircraft and airport prefill on manual flights",
+      "Automated DPE Pre-Checkride Audit plus one-click 50 NM great-circle XC calculation",
+      "Single-use 7-day external CFI links so instructors can sign without creating an account",
+    ],
+    rows: [
+      [
+        "Pricing",
+        "Free for individual pilots on web, iOS, and Android. Included at AerScheduler schools.",
+        "Free (donation-supported).",
+        "Price and access",
+      ],
+      [
+        "User experience",
+        "Modern web app plus native iOS and Android apps with smart prefill chips for recent tails, airports, and CFIs.",
+        "Feature-rich classic web interface and mobile apps.",
+        "Price and access",
+      ],
+      [
+        "Flight school sync",
+        "School flights populate automatically from Hobbs and tach at close-out, alongside personal and imported flights.",
+        "Standalone logbook; no flight school scheduling or ramp close-out sync.",
+        "Logging flights",
+      ],
+      [
+        "50 NM cross-country helper",
+        "Live great-circle NM distance lookup as you type From and To airports with one-click 50 NM XC credit.",
+        "Airport distance lookup and route mapping available.",
+        "Logging flights",
+      ],
+      [
+        "DPE Pre-Checkride Audit",
+        "Automated pre-checkride audit checks hour math, Solo+Dual conflicts, unsigned dual, blank remarks, landings without takeoffs, and <50 NM XC legs.",
+        "Check flights and totals reports.",
+        "Checkride readiness",
+      ],
+      [
+        "IACRA Form 8710-1 & binder",
+        "Live 8710-1 matrix plus one-click printable checkride binder with signed AC 61-65K endorsements.",
+        "8710-1 rollup report and printable PDF layouts.",
+        "Checkride readiness",
+      ],
+      [
+        "Digital CFI signatures",
+        "In-school 14 CFR §61.51(h) PIN sign-off plus single-use 7-day web links requiring no CFI account.",
+        "Digital signatures supported when the instructor has a MyFlightbook account (or in-person scribble).",
+        "CFI signatures",
+      ],
+      [
+        "AI assistant integration (MCP)",
+        "OAuth 2.1 MCP server for ChatGPT, Claude, Gemini, and Cursor to log flights by voice or photo and check currency.",
+        "Not published.",
+        "Insights & AI",
+      ],
+      [
+        "Data portability",
+        "Two-way 21-column MyFlightbook CSV and 56-column ForeFlight CSV import/export, plus LogTen Pro and Garmin Pilot import.",
+        "CSV import and export, plus cloud backup options.",
+        "Data portability",
+      ],
+    ],
+    disclaimer: disclaimerFor("MyFlightbook"),
+    proofsTitle: "Modern speed with zero lock-in",
+    proofs: [
+      {
+        title: "Full two-way MyFlightbook CSV support",
+        body: "Import your MyFlightbook CSV with IMC, simulated instrument, full-stop day/night landings, approaches, and holds intact. Export back to standard 21-column MyFlightbook CSV whenever you want.",
+        href: "/docs/scheduling/personal-flight-log-and-foreflight-export",
+        label: "Import and export guide",
+      },
+      {
+        title: "Fast post-flight logging on iOS, Android, and web",
+        body: "Recent aircraft, home airports, and CFIs prefill automatically, great-circle NM calculates as you type, and one tap applies 50 NM cross-country credit.",
+        href: "/features/flight-log",
+        label: "Explore Flight Log",
+      },
+      {
+        title: "AI logging over MCP when your hands are full",
+        body: "Tell ChatGPT, Claude, or Gemini what you flew after shutdown, or upload a photo of your paper logbook page and let it add the rows directly to your account.",
+        href: "/mcp",
+        label: "Connect MCP",
+      },
+    ],
+    notFitTitle: "When you should stay on MyFlightbook",
+    notFit: [
+      "You rely on MyFlightbook's 100+ specialty custom flight properties (glider launches, military mission codes, or niche rating progress calculators)",
+      "You prefer an open-source, donation-run project and are already happy with its classic interface",
+      "You want direct GPX/KML telemetry upload attached to individual flights",
+    ],
+  },
 };
 
 export const COMPETITOR_LIST: Competitor[] = Object.values(COMPETITORS);
@@ -1149,8 +1502,13 @@ export const getCompetitor = (slug: string): Competitor | undefined =>
  * Someone comparing one product is usually comparing three, so the page that
  * failed to convert should hand them the next one rather than the home page.
  */
-export const otherCompetitors = (slug: CompetitorSlug, limit = 3): Competitor[] =>
-  COMPETITOR_LIST.filter((c) => c.slug !== slug).slice(0, limit);
+export const otherCompetitors = (slug: CompetitorSlug, limit = 3): Competitor[] => {
+  const current = COMPETITORS[slug];
+  const isLogbook = current?.kind === "logbook";
+  return COMPETITOR_LIST.filter(
+    (c) => c.slug !== slug && (isLogbook ? c.kind === "logbook" : c.kind !== "logbook")
+  ).slice(0, limit);
+};
 
 /**
  * Per-page FAQs, which do two jobs.
@@ -1299,6 +1657,60 @@ export const COMPETITOR_FAQS: Record<
     {
       q: "What does AerScheduler cost for a flying club?",
       a: `$${PRICE_PER_AIRCRAFT} per aircraft per month with unlimited members. A club with three aircraft pays $${PRICE_PER_AIRCRAFT * 3} a month however many people are on the roster.`,
+    },
+  ],
+  "foreflight-logbook": [
+    {
+      q: "Can I import my existing ForeFlight Logbook into AerScheduler?",
+      a: "Yes. Export your ForeFlight Logbook CSV and upload or paste it into AerScheduler. The importer auto-detects ForeFlight's format, resolves its Aircraft Table, handles decimal and HH:MM durations, previews every row, and skips duplicates automatically.",
+    },
+    {
+      q: "Can I still export back to ForeFlight later?",
+      a: "Yes. AerScheduler exports the complete 56-column ForeFlight Logbook Import CSV (including routes, Hobbs/tach meters, full-stop landings, Approach1 through Approach6, BFR/IPC/Checkride flags, and CFI signature remarks) at any time.",
+    },
+    {
+      q: "Do I need a flight school account to use AerScheduler Flight Log?",
+      a: "No. Choose 'I'm tracking my personal flight log' at sign-up to use the full logbook, FAA currency tracker, IACRA 8710-1 matrix, DPE audit, career route map, and external CFI sign-off links for free without belonging to a school.",
+    },
+    {
+      q: "Does AerScheduler Flight Log work on Android?",
+      a: "Yes. AerScheduler has native iOS and Android apps as well as a full web console, so your logbook is never locked to Apple hardware.",
+    },
+  ],
+  "logten-pro": [
+    {
+      q: "Can I import my LogTen Pro logbook without retyping flights?",
+      a: "Yes. Export your flights from LogTen Pro as CSV or tab-delimited text (TSV) and drop the file into AerScheduler. Standard LogTen Pro column names map automatically, and a dry-run preview confirms every row before saving.",
+    },
+    {
+      q: "Does AerScheduler charge an annual fee for personal pilots?",
+      a: "No. Personal pilot logbooks are free on web, iOS, and Android, including FAA 14 CFR §61.57 currency, IACRA Form 8710-1 totals, the automated DPE audit, career route map, and external CFI sign-off links.",
+    },
+    {
+      q: "Does AerScheduler work on Windows and Android?",
+      a: "Yes. Unlike Apple-only logbooks, AerScheduler runs in any desktop browser (Mac, Windows, Linux) plus native iOS and Android apps.",
+    },
+    {
+      q: "How does an instructor sign my logbook if they do not use AerScheduler?",
+      a: "Tap Share external CFI link on any unsigned flight to generate a single-use 7-day URL. Your CFI opens the link on their phone, reviews your hours, enters their certificate number and remarks, and signs per 14 CFR §61.51(h) with no account required.",
+    },
+  ],
+  myflightbook: [
+    {
+      q: "Can I move my flights back and forth between MyFlightbook and AerScheduler?",
+      a: "Yes. AerScheduler imports standard MyFlightbook CSV exports with SHA-256 duplicate protection and exports standard 21-column MyFlightbook CSVs (plus 56-column ForeFlight CSVs) anytime.",
+    },
+    {
+      q: "Is AerScheduler free for individual pilots like MyFlightbook?",
+      a: "Yes. Individual pilots can track their complete personal logbook, FAA currency, IACRA 8710-1 totals, DPE audit, career route map, and external CFI signatures for free with no credit card required.",
+    },
+    {
+      q: "What does AerScheduler add that MyFlightbook does not have?",
+      a: "Automatic ramp-in sync if you fly at an AerScheduler flight school, an automated DPE Pre-Checkride Audit, single-use external CFI sign-off links that require no instructor account, smart post-flight prefill chips, and a hosted OAuth 2.1 MCP server for logging flights through ChatGPT, Claude, or Gemini.",
+    },
+    {
+      q: "Can my CFI sign my dual flights without creating an account?",
+      a: "Yes. Generate a single-use 7-day sign-off link and text it to your instructor. They verify the flight and sign per 14 CFR §61.51(h) in any browser in about 15 seconds.",
     },
   ],
 };
