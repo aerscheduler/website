@@ -45,8 +45,8 @@ In the Payouts card. The badge next to it reads **Not connected** until this is 
 This happens on Stripe's own pages. Finish every step, including the bank details.
 </Step>
 <Step n={4} title="Wait for the confirmation page">
-You come back to a "Confirming your payout setup" page, which then drops you on Settings
-with a message saying payouts are connected.
+You come back to a "Confirming your payout setup" page, which then drops you directly on
+<Where app="web">Settings → Billing</Where> with a message confirming payouts are connected.
 <Callout type="note">
 That page waits and checks a few times on purpose. Stripe's confirmation usually lands a
 beat after your browser gets back, so an instant answer would be wrong.
@@ -80,8 +80,8 @@ this button. Billing enabled and How members pay do not: those save on their own
 
 <Callout type="warning">
 Invoicing needs **both** things: Billing enabled on, and a Stripe account Stripe reports
-as enabled. With Stripe connected and Billing enabled left off, flights close out
-normally and no invoice is ever raised, with nothing on screen to explain it.
+as enabled. When payouts are connected while Billing enabled is still off, the Payouts card
+shows a **Turn billing on** prompt until you switch it on.
 </Callout>
 
 ## Add a service fee
@@ -112,11 +112,14 @@ does not show the fee breakdown.
 
 ## If Stripe onboarding does not finish
 
-If you close Stripe's pages half way, the confirmation page tells you the payout setup is
-not finished, and the badge stays **Not connected**. Nothing bills in that state.
+If you close Stripe's pages half way, the confirmation page sends you back to
+<Where app="web">Settings → Billing</Where>. The Payouts badge reads **Setup incomplete**
+and the card lists the exact remaining details Stripe still needs (such as a business URL
+or accepting Stripe's Terms of Service), or lets you know when Stripe is reviewing details
+you already submitted. Nothing bills in that state.
 
-To pick it back up, open <Where app="web">Settings → Billing</Where> and click
-**Connect payouts** again. You resume where you left off.
+To pick it back up, click **Finish Stripe setup** on the Payouts card. You resume where
+you left off.
 
 If Stripe has rejected your account, **Connect payouts** says so instead of opening Stripe.
 Only Stripe can change that decision. Sign in at dashboard.stripe.com with the login you
