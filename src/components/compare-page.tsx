@@ -238,7 +238,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
                   {isLogbook ? "Start free logbook" : "Start free trial"}
                   <ChevronRight className="size-4 opacity-80" />
                 </Button>
-                <Button href={isLogbook ? "/features/flight-log" : DEMO_URL} size="lg" variant="secondary">
+                <Button href={isLogbook ? "/features/logbook" : DEMO_URL} size="lg" variant="secondary">
                   <PlayCircle className="size-4 opacity-80" />
                   {isLogbook ? "Explore Flight Log" : "Try the live demo"}
                 </Button>

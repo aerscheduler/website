@@ -200,7 +200,7 @@ const INTEGRATIONS: {
       "Every logged flight rolls into FAA Form 8710-1 totals grouped by aircraft category and class. Before checkride day, the automated DPE audit checks for hour math conflicts, unsigned dual entries, blank training remarks, and cross-country legs under 50 NM, then prints a DPE-ready checkride binder.",
     logo: "/integrations/iacra-8710.svg",
     logoAlt: "FAA IACRA 8710-1 icon",
-    learnMoreHref: "/features/flight-log",
+    learnMoreHref: "/features/logbook",
     learnMoreLabel: "Explore Flight Log",
   },
   {

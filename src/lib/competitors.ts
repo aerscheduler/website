@@ -1244,7 +1244,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       {
         title: "Catch checkride errors before the DPE opens your book",
         body: "Run the automated DPE Pre-Checkride Audit to catch PIC exceeding Total, Solo+Dual conflicts, unsigned dual training, and cross-country flights under 50 NM straight-line distance.",
-        href: "/features/flight-log",
+        href: "/features/logbook",
         label: "Explore Flight Log",
       },
       {
@@ -1354,13 +1354,13 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       {
         title: "Open your logbook from any device",
         body: "Log a flight on your iPhone on the ramp, check your route map on an Android tablet, and print your IACRA 8710-1 checkride binder from any Windows or Mac browser.",
-        href: "/features/flight-log",
+        href: "/features/logbook",
         label: "Explore Flight Log",
       },
       {
         title: "Get independent CFIs to sign without installing anything",
         body: "Text a single-use 7-day sign-off link to any instructor. They review your hours, enter their CFI certificate number, and lock the row per 14 CFR §61.51(h) in 15 seconds.",
-        href: "/features/flight-log",
+        href: "/features/logbook",
         label: "How external CFI links work",
       },
     ],
@@ -1470,7 +1470,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       {
         title: "Fast post-flight logging on iOS, Android, and web",
         body: "Recent aircraft, home airports, and CFIs prefill automatically, great-circle NM calculates as you type, and one tap applies 50 NM cross-country credit.",
-        href: "/features/flight-log",
+        href: "/features/logbook",
         label: "Explore Flight Log",
       },
       {
