@@ -162,7 +162,7 @@ function header(): string[] {
     "",
     `> ${SITE_DESCRIPTION}`,
     "",
-    `${SITE_NAME} runs ${moduleList} for flight schools, flying clubs, aircraft rental operations and maintenance shops, in one system: a web console at ${APP_URL} and native iOS and Android apps for students, renters, instructors and mechanics.`,
+    `${SITE_NAME} runs ${moduleList} for flight schools, flying clubs, individual aircraft owners and partnerships, aircraft rental operations and maintenance shops, in one system: a web console at ${APP_URL} and native iOS and Android apps for owners, students, renters, instructors and mechanics. It works down to a single privately owned airplane ($${PRICE_PER_AIRCRAFT}/month, unlimited approved renters or co-owners, no flight school required) and manages your own approved pilots rather than acting as a public rental marketplace.`,
   ];
 }
 

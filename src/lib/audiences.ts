@@ -3,7 +3,7 @@
  *
  * One list for every place that says it: the home page's audience strip and the
  * "Who it is for" line in `/llms.txt` (`lib/llms.ts`), so an AI assistant and a
- * visitor read the same five audiences in the same words.
+ * visitor read the same six audiences in the same words.
  */
 export const AUDIENCES: { title: string; body: string; href: string }[] = [
   {
@@ -25,6 +25,11 @@ export const AUDIENCES: { title: string; body: string; href: string }[] = [
     title: "Aircraft rental",
     body: "Checkouts and currency checked before every booking, billed off the meters.",
     href: "/features/compliance",
+  },
+  {
+    title: "Private aircraft owners",
+    body: "Own one airplane? Approve renters, bill wet or dry off Hobbs, and track maintenance for $20/mo.",
+    href: "/resources/aircraft-rental-software",
   },
   {
     title: "Maintenance shops",

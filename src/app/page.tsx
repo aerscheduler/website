@@ -214,16 +214,15 @@ export default function HomePage() {
           >
             Built for flying operations and the shops that maintain them
           </h2>
-          <RevealGroup className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0">
+          <RevealGroup className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-0 lg:gap-y-10">
             {AUDIENCES.map((a, i) => (
               <AudiencePoint
                 key={a.href}
                 href={a.href}
                 title={a.title}
                 body={a.body}
-                rule={i > 0}
-                // The fifth sits alone on its row at sm, so it spans both columns there.
-                className={i === AUDIENCES.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}
+                rule={i % 3 !== 0}
+                className={i % 3 === 0 ? "lg:pl-0" : ""}
               />
             ))}
           </RevealGroup>

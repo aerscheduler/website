@@ -29,6 +29,14 @@ const FAQS: GuideFaq[] = [
     a: "It lets approved pilots book your aircraft, keeps unapproved pilots and unairworthy aircraft apart, records the Hobbs or tach time each rental used, and turns that time into a bill the renter pays.",
   },
   {
+    q: "Can I use AerScheduler if I only own one airplane?",
+    a: `Yes. Pick "I own an airplane" at signup so AerScheduler skips school features like courses and instructors. You get online booking for your approved renters or co-owners, wet or dry Hobbs billing, Stripe card and ACH collection, currency checks, and maintenance grounding for $${PRICE_PER_AIRCRAFT}/month flat, with unlimited renters included.`,
+  },
+  {
+    q: "Does AerScheduler find renters for me, or manage renters I approve?",
+    a: "AerScheduler manages the renters you invite and approve, rather than listing your plane in a public peer-to-peer marketplace. You decide who is checked out on your aircraft, what their currency requirements are, and when they can book.",
+  },
+  {
     q: "Can I bill wet or dry?",
     a: "Yes. Each aircraft carries a wet or dry rate and bills by Hobbs or tach. Fuel is recorded at ramp-in.",
   },
@@ -53,14 +61,46 @@ export default function AircraftRentalSoftwarePage() {
           Aircraft rental software runs the rental from booking to payment: only
           pilots you have checked out can book a given aircraft, the Hobbs or
           tach at ramp-in becomes the bill, and the money is collected without
-          anyone at the desk chasing it. {SITE_NAME} does this for rental
-          lines, FBOs and flight schools that rent, at ${PRICE_PER_AIRCRAFT}{" "}
-          per aircraft a month.
+          anyone at the desk chasing it. {SITE_NAME} does this whether you own
+          one personal airplane you rent to approved pilots or run a rental
+          line, FBO or flight school, at ${PRICE_PER_AIRCRAFT} per aircraft a
+          month.
         </p>
       }
       cta={{ href: signupUrl("billing"), label: "Start free trial" }}
       secondary={{ href: "/features/billing", label: "Billing and payments" }}
       sections={[
+        {
+          id: "single-aircraft-owners",
+          title: "Renting out one personal airplane",
+          body: (
+            <>
+              <p>
+                You do not need a flight school, a dispatcher or a fleet to run
+                a clean rental operation. Choose <strong>I own an airplane</strong>{" "}
+                during signup and {SITE_NAME} sets up a private-owner account
+                without school clutter like training courses or instructor
+                rosters. Add your Cessna, Piper or Cirrus, set wet or dry hourly
+                rates (or $0 if you share the tail with co-owners), invite your
+                approved pilots, and let them book from the iOS, Android or web
+                apps while maintenance intervals and FAA ADs stay tracked in the
+                same place.
+              </p>
+              <p>
+                Step-by-step setup is in{" "}
+                <GuideLink href="/docs/getting-started/set-up-a-privately-owned-airplane">
+                  Set up a privately owned airplane
+                </GuideLink>
+                , and if you are still setting your hourly rate, run your
+                numbers through the{" "}
+                <GuideLink href="/aircraft/rental-rate-calculator">
+                  aircraft rental rate calculator
+                </GuideLink>
+                .
+              </p>
+            </>
+          ),
+        },
         {
           id: "who-can-rent",
           title: "Who can rent which aircraft",
@@ -131,13 +171,26 @@ export default function AircraftRentalSoftwarePage() {
           body: (
             <p>
               ${PRICE_PER_AIRCRAFT} per aircraft a month, with every renter,
-              instructor and staff member included. A three-aircraft rental line
-              pays ${PRICE_PER_AIRCRAFT * 3} a month. The first {TRIAL_DAYS} days
-              are free and need no card. Comparing products? The{" "}
+              instructor and staff member included. One personal airplane is $
+              {PRICE_PER_AIRCRAFT} a month; a three-aircraft rental line pays $
+              {PRICE_PER_AIRCRAFT * 3} a month. The first {TRIAL_DAYS} days are
+              free and need no card. Comparing products? See{" "}
+              <GuideLink href="/compare/flight-circle">
+                AerScheduler vs Flight Circle
+              </GuideLink>
+              ,{" "}
+              <GuideLink href="/compare/coflyt">
+                AerScheduler vs Coflyt
+              </GuideLink>{" "}
+              and{" "}
+              <GuideLink href="/compare/aviatize">
+                AerScheduler vs Aviatize
+              </GuideLink>
+              , or read the{" "}
               <GuideLink href="/resources/flight-school-scheduling-software">
                 flight school scheduling software
               </GuideLink>{" "}
-              buyer&apos;s guide lists published prices side by side.
+              buyer&apos;s guide.
             </p>
           ),
         },

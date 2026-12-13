@@ -80,6 +80,7 @@ export function softwareApplicationJsonLd() {
     },
     downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
     featureList: [
+      "Private aircraft owner and single-aircraft rental management ($20/month for one airplane, unlimited approved renters)",
       "Aircraft, instructor, simulator, and classroom scheduling",
       "Student and renter self-booking with currency and checkout enforcement",
       "Ramp-out and ramp-in close-out with automatic Hobbs and tach invoicing",
@@ -145,6 +146,10 @@ export const PRICING_FAQS = [
   {
     q: "How much does flight school management software cost?",
     a: `Most flight school platforms price either per aircraft ($10 to $30 per aircraft a month), by custom modular quote per hub (like Flight Schedule Pro), or per active student and flight. AerScheduler is $${PRICE_PER_AIRCRAFT} per aircraft per month with every module, unlimited instructors and students, simulators and classrooms free, native iOS and Android apps, and no setup fees. A 5-aircraft school is $${PRICE_PER_AIRCRAFT * 5}/month flat after a ${TRIAL_DAYS}-day free trial.`,
+  },
+  {
+    q: "Can I use AerScheduler if I only own one airplane?",
+    a: `Yes. Choose "I own an airplane" during signup and AerScheduler sets up a private-owner schedule instead of a flight school. You can approve renters or co-owners, set wet or dry hourly rates (or $0 for shared owners), track inspections and FAA ADs, and collect payments automatically for $${PRICE_PER_AIRCRAFT}/month with unlimited users after a ${TRIAL_DAYS}-day free trial.`,
   },
   {
     q: "When does billing start?",

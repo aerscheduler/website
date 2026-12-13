@@ -26,6 +26,8 @@ import { PRICE_PER_AIRCRAFT, TRIAL_DAYS } from "@/lib/site";
 export type CompetitorSlug =
   | "flight-schedule-pro"
   | "flight-circle"
+  | "coflyt"
+  | "aviatize"
   | "schedule-pointe"
   | "flightlogger"
   | "talon-systems"
@@ -1140,6 +1142,237 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     ],
   },
 
+  /* ---------------------------------------------------------------- */
+  /* Coflyt                                                            */
+  /* Facts from coflyt.com, checked 2026-12-13:                        */
+  /* - Coflyt Standard: $24/mo ($170/yr), 1 aircraft + 1 user;         */
+  /*   digital logbooks, AD tracking, inspections, squawks, ForeFlight */
+  /*   import; does not include scheduling or billing.                 */
+  /* - Coflyt Plus: $43/mo ($430/yr), 1 aircraft + unlimited users;    */
+  /*   adds scheduling/reservations and flight billing/payments.       */
+  /* - Coflyt Business: $120/mo ($1,200/yr) for complex/turbine        */
+  /*   aircraft over 6,000 lbs. Add-on aircraft $10/mo ($100/yr).      */
+  /* - 30-day free trial.                                              */
+  /* ---------------------------------------------------------------- */
+  coflyt: {
+    slug: "coflyt",
+    name: "Coflyt",
+    navLabel: "vs Coflyt",
+    seoTitle: "Coflyt Alternative for Aircraft Owners, Partnerships & Clubs",
+    seoDescription: `Compare AerScheduler and Coflyt for managing and renting out your aircraft. Scheduling, wet or dry Hobbs billing, Stripe payments, inspections, AD tracking and native iOS and Android apps for $${PRICE_PER_AIRCRAFT}/mo per aircraft, with unlimited users and a ${TRIAL_DAYS}-day free trial.`,
+    ogDescription:
+      `Scheduling, Hobbs billing, maintenance and AD tracking for one airplane or a club, at $${PRICE_PER_AIRCRAFT}/mo per aircraft.`,
+    heroHeadline: "Full scheduling and billing for one airplane at $20 a month",
+    heroSubhead: `Coflyt Standard starts at $24/mo for one user without scheduling or billing, and Coflyt Plus is $43/mo to add reservations and payments for your first aircraft. AerScheduler is $${PRICE_PER_AIRCRAFT}/mo per aircraft with unlimited users, scheduling, wet or dry Hobbs billing, maintenance grounding, AD tracking, QuickBooks Online sync, and a ${TRIAL_DAYS}-day free trial.`,
+    heroVisual: "app",
+    phoneTitle: "What Coflyt publishes",
+    phoneTag: "$43/mo Plus",
+    phoneLines: [
+      ["Coflyt Standard", "$24/mo (1 user, no scheduling or billing)"],
+      ["Coflyt Plus", "$43/mo (1 aircraft, unlimited users, scheduling + billing)"],
+      ["Additional aircraft", "+$10/mo per extra tail on Plus"],
+      ["Free trial", "30 days"],
+    ],
+    intro: `Coflyt is popular with private aircraft owners and partnerships who want clean maintenance tracking and a ForeFlight import. Where owners and small clubs look for an alternative is when they start renting out their aircraft or billing co-owners: scheduling and payments require Coflyt Plus at $43/mo for the first airplane, and growing into a rental line or flight school calls for renter checkout rules, overnight minimums, split billing and QuickBooks Online sync. AerScheduler starts at $${PRICE_PER_AIRCRAFT}/mo for one aircraft with every module included and ${TRIAL_DAYS} days free.`,
+    angles: {
+      scheduling: {
+        title: "Self-booking with\ncheckout rules",
+        body: "Approve each renter or co-owner per tail, require current medicals and flight reviews before a booking saves, and block grounded aircraft automatically.",
+        note: "Coflyt includes reservations starting on Coflyt Plus ($43/mo). AerScheduler includes full scheduling, checkout enforcement and multi-day rules from $20/mo.",
+      },
+      billing: {
+        title: "Wet or dry billing,\nstraight off Hobbs",
+        body: "Ramp out and ramp in with Hobbs, tach and fuel. Invoices draft from your wet or dry rate, collect via Stripe card, ACH or prepaid account balance, and sync to QuickBooks Online.",
+        note: "Coflyt Plus bills flights into a partnership account. AerScheduler adds prepaid blocks with bonuses, split billing across pilots, overnight minimums and QuickBooks Online sync.",
+      },
+      maintenance: {
+        title: "Inspections, squawks\nand FAA ADs",
+        body: "Every inspection counts down by tach, Hobbs or calendar month, overdue items ground the aircraft on the board, and FAA ADs update daily for your airframe, engine and propeller.",
+        note: "Both platforms let your A&P review squawks and track FAA ADs; AerScheduler also connects directly to maintenance shop work orders.",
+      },
+    },
+    reasons: [
+      "You own one airplane and want online renter booking plus Hobbs billing for $20/mo instead of $43/mo",
+      "You want per-aircraft renter checkouts and currency checks enforced before a booking saves",
+      "You need overnight rental minimums, split billing for shared flights, or QuickBooks Online sync",
+      "You want a 90-day free trial and native iOS, Android and web apps with an MCP server for AI assistants",
+    ],
+    rows: [
+      [
+        "1 aircraft with scheduling & billing",
+        `$${PRICE_PER_AIRCRAFT}/mo flat, unlimited users, ${TRIAL_DAYS}-day free trial`,
+        "$43/mo ($430/yr) on Coflyt Plus, unlimited users, 30-day free trial",
+        "Buying it",
+      ],
+      [
+        "3 aircraft with scheduling & billing",
+        `$${PRICE_PER_AIRCRAFT * 3}/mo flat`,
+        "$63/mo ($43 + $10 + $10 on Coflyt Plus)",
+        "Buying it",
+      ],
+      [
+        "Private owner onboarding",
+        "Dedicated 'I own an airplane' setup path (hides flight-school clutter); works for 1 tail or a fleet",
+        "Built for individual owners, partnerships, clubs and small schools",
+        "Buying it",
+      ],
+      [
+        "Renter checkouts & currency gates",
+        "Approve pilots per aircraft and enforce medicals, flight reviews and custom currency before booking",
+        "Document storage for pilot medicals; booking approval rules not published",
+        "Running the day",
+      ],
+      [
+        "Hobbs / tach billing & payments",
+        "Wet or dry rates, Stripe cards & ACH, prepaid accounts, split billing, overnight minimums, auto-refill",
+        "Flight charges from Hobbs/tach, fuel and oil, card payments on Coflyt Plus",
+        "Money",
+      ],
+      [
+        "QuickBooks Online sync",
+        "Included on every plan (paid invoices sync as Sales Receipts)",
+        "Not published",
+        "Money",
+      ],
+      [
+        "Maintenance, squawks & FAA ADs",
+        "Tach/Hobbs/calendar countdowns, auto-grounding, daily FAA AD library, mechanic access & shop work orders",
+        "VFR/IFR inspections, custom intervals, sub-system squawks, FAA AD import and A&P access",
+        "Maintenance",
+      ],
+      [
+        "ForeFlight flight import",
+        "56-column ForeFlight Logbook CSV import and export in the built-in Flight Log",
+        "Automatic ForeFlight flight import on Standard and above",
+        "Connecting",
+      ],
+      [
+        "REST API & AI agent MCP",
+        "Public REST API and hosted OAuth 2.1 MCP server for ChatGPT, Claude and Gemini included on every plan",
+        "Not published",
+        "Connecting",
+      ],
+    ],
+    disclaimer: disclaimerFor("Coflyt"),
+    proofsTitle: "Built to work for one airplane or twenty",
+    proofs: [PROOF_CLOSE_OUT, PROOF_SPLIT, PROOF_MULTI_DAY],
+    notFitTitle: "When you should stay on Coflyt",
+    notFit: [
+      "You fly solo in one personal airplane with no renters or co-owners and want automatic ForeFlight flight sync into digital maintenance logs",
+      "You operate a turbine or complex aircraft over 6,000 lbs and need cycle/landing life-limit tracking and passenger manifests from Coflyt Business",
+      "You have a larger partnership fleet (6+ tails) where Coflyt Plus's $10/mo add-on tail pricing works out cheaper and you do not need QuickBooks sync or school workflows",
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Aviatize                                                          */
+  /* Facts from aviatize.com, checked 2026-12-13:                      */
+  /* - Core plan: starts at $29/aircraft/mo (billed annually),         */
+  /*   unlimited users.                                                */
+  /* - Plus plan: ~$59/aircraft/mo; Premium: ~$89/aircraft/mo;         */
+  /*   Enterprise custom.                                              */
+  /* - Features: scheduling board, line-item invoicing, Stripe/Clover, */
+  /*   QuickBooks/Exact/Sage sync, training syllabi, maintenance,      */
+  /*   compliance documents, analytics.                                */
+  /* ---------------------------------------------------------------- */
+  aviatize: {
+    slug: "aviatize",
+    name: "Aviatize",
+    navLabel: "vs Aviatize",
+    seoTitle: "Aviatize Alternative at $20/Aircraft With No Feature Tiers",
+    seoDescription: `Compare AerScheduler and Aviatize: flat $${PRICE_PER_AIRCRAFT}/aircraft/mo with every module included, no annual lock-in, unlimited users, native iOS and Android apps, QuickBooks Online sync, and a ${TRIAL_DAYS}-day free trial.`,
+    ogDescription:
+      `Flat $${PRICE_PER_AIRCRAFT}/aircraft/mo with every module included versus Aviatize's tiered $29 to $89/aircraft plans.`,
+    heroHeadline: "Every module at $20 per aircraft, without tier jumps",
+    heroSubhead: `Aviatize prices per aircraft with unlimited users starting at $29/aircraft/mo billed annually on Core and rising through Plus and Premium tiers. AerScheduler is $${PRICE_PER_AIRCRAFT}/aircraft/mo month to month with every module included, simulators and classrooms free, native iOS and Android apps, and a ${TRIAL_DAYS}-day free trial.`,
+    heroVisual: "price",
+    phoneTitle: "What Aviatize publishes",
+    phoneTag: "From $29/mo",
+    phoneLines: [
+      ["Core plan", "From $29/aircraft/mo (billed annually), unlimited users"],
+      ["Higher tiers", "Plus (~$59/aircraft/mo) and Premium (~$89/aircraft/mo)"],
+      ["Accounting sync", "QuickBooks Online, Exact Online, Sage Intacct"],
+      ["Payments", "Stripe, Stripe Terminal and Clover"],
+    ],
+    intro: `Aviatize and AerScheduler agree on the most important pricing idea in aviation software: charge per aircraft, never per student or renter. The difference is what happens as you turn on more of the platform. Aviatize steps up across Core, Plus and Premium tiers, whereas AerScheduler puts scheduling, wet and dry Hobbs billing, maintenance tracking, FAA ADs, work orders, training records, QuickBooks Online sync, native mobile apps and the MCP server in one flat $${PRICE_PER_AIRCRAFT}/aircraft/mo plan with ${TRIAL_DAYS} days free and no annual contract required.`,
+    angles: {
+      scheduling: {
+        note: "Both check aircraft airworthiness and pilot currency before a booking saves; AerScheduler syncs changes live to web, iOS and Android apps.",
+      },
+      billing: {
+        note: "AerScheduler includes Hobbs/tach close-out, split billing, prepaid accounts, Stripe cards/ACH and QuickBooks Online sync at $20/aircraft/mo without stepping up a tier.",
+      },
+      maintenance: {
+        note: "AerScheduler pairs tach, Hobbs and calendar inspection countdowns with a daily-updated FAA AD library and full customer work orders in the same flat price.",
+      },
+    },
+    reasons: [
+      "You want $20/aircraft/mo month to month instead of paying $29 to $89/aircraft/mo across feature tiers",
+      "You want to try the full product on your own for 90 days with no credit card and no annual commitment",
+      "You run one personal rental aircraft, a flying club, or a growing Part 61/141 school and want one simple plan",
+      "You want a public REST API and hosted MCP server so ChatGPT, Claude or Gemini can read and act on your schedule",
+    ],
+    rows: [
+      [
+        "Price",
+        PRICE_ROW_OURS,
+        "Core from $29/aircraft/mo (billed annually), Plus ~$59/mo, Premium ~$89/mo. Unlimited users.",
+        "Buying it",
+      ],
+      [
+        "Free trial & contract",
+        `${TRIAL_DAYS}-day self-serve free trial, no credit card, month to month`,
+        "Annual billing for published starting price; trial terms not published",
+        "Buying it",
+      ],
+      [
+        "Simulators & classrooms",
+        "Free on every plan, bookable like any aircraft",
+        "Supported on scheduling board; pricing per sim not published",
+        "Buying it",
+      ],
+      [
+        "Scheduling & dispatch",
+        "Real-time visual board, self-booking, checkout & currency checks, automatic maintenance grounding",
+        "Drag-and-drop board, conflict rules, self-booking and maintenance-aware validation",
+        "Running the day",
+      ],
+      [
+        "Native mobile apps",
+        "Native iOS and Android apps included on every plan",
+        "Mobile-friendly interface",
+        "Running the day",
+      ],
+      [
+        "Billing & accounting sync",
+        "Hobbs/tach invoicing, split billing, prepaid blocks, Stripe cards/ACH, QuickBooks Online sync",
+        "Line-item invoicing, Stripe/Clover/Terminal, QuickBooks Online, Exact Online and Sage Intacct",
+        "Money",
+      ],
+      [
+        "Maintenance & AD tracking",
+        "Inspection countdowns, auto-grounding, daily FAA AD library, squawks and shop work orders",
+        "Hours, component life limits, ADs, recurring inspections and squawks",
+        "Maintenance",
+      ],
+      [
+        "REST API & AI agent MCP",
+        "Public REST API and OAuth 2.1 MCP server for ChatGPT, Claude and Gemini included on every plan",
+        "Not published",
+        "Connecting",
+      ],
+    ],
+    disclaimer: disclaimerFor("Aviatize"),
+    proofsTitle: "Included in the flat $20 rate",
+    proofs: [PROOF_CLOSE_OUT, PROOF_SIMS_FREE, PROOF_REALTIME],
+    notFitTitle: "When you should stay on Aviatize",
+    notFit: [
+      "You need native Exact Online or Sage Intacct accounting sync (AerScheduler integrates with QuickBooks Online today)",
+      "You run European EASA ATO ab-initio contracts or VA benefit deferred-revenue accounting that you have already configured in Aviatize",
+      "You rely on Clover in-person POS hardware at your front desk",
+    ],
+  },
+
   "foreflight-logbook": {
     slug: "foreflight-logbook",
     kind: "logbook",
@@ -1657,6 +1890,34 @@ export const COMPETITOR_FAQS: Record<
     {
       q: "What does AerScheduler cost for a flying club?",
       a: `$${PRICE_PER_AIRCRAFT} per aircraft per month with unlimited members. A club with three aircraft pays $${PRICE_PER_AIRCRAFT * 3} a month however many people are on the roster.`,
+    },
+  ],
+  coflyt: [
+    {
+      q: "How much does AerScheduler cost compared to Coflyt for one airplane?",
+      a: `AerScheduler is $${PRICE_PER_AIRCRAFT}/month for one aircraft with unlimited users, scheduling, wet or dry Hobbs billing, Stripe payments, maintenance tracking and FAA ADs. Coflyt Standard is $24/month for 1 user without scheduling or billing, and Coflyt Plus is $43/month ($430/year) for 1 aircraft with scheduling and payments.`,
+    },
+    {
+      q: "Can I use AerScheduler if I own just one personal airplane?",
+      a: `Yes. Pick "I own an airplane" at signup and AerScheduler configures a private-owner account without flight-school clutter. You can schedule flights with co-owners or approved renters, bill wet or dry off Hobbs, track inspections and FAA ADs, and collect payments automatically for $${PRICE_PER_AIRCRAFT}/month after a ${TRIAL_DAYS}-day free trial.`,
+    },
+    {
+      q: "Does AerScheduler track FAA Airworthiness Directives and inspections like Coflyt?",
+      a: "Yes. AerScheduler tracks tach, Hobbs and calendar-month inspections, grounds overdue aircraft automatically on the booking board, and checks a daily-updated FAA AD library against your airframe, engine and propeller.",
+    },
+  ],
+  aviatize: [
+    {
+      q: "How much does AerScheduler cost compared to Aviatize?",
+      a: `AerScheduler is $${PRICE_PER_AIRCRAFT}/aircraft/month flat with every module included and no annual contract required. Aviatize's Core plan starts at $29/aircraft/month billed annually, with Plus (~$59/aircraft/month) and Premium (~$89/aircraft/month) tiers above it. Both include unlimited users.`,
+    },
+    {
+      q: "Does AerScheduler charge extra for billing, maintenance, or training modules?",
+      a: `No. Scheduling, wet and dry Hobbs invoicing, Stripe payments, QuickBooks Online sync, maintenance tracking, FAA ADs, work orders, training records, native iOS and Android apps, and the REST API and MCP server are all included at $${PRICE_PER_AIRCRAFT}/aircraft/month.`,
+    },
+    {
+      q: "Does AerScheduler work for a single aircraft owner as well as a flight school?",
+      a: `Yes. You can start with one airplane for $${PRICE_PER_AIRCRAFT}/month using the "I own an airplane" onboarding flow, or scale to a multi-aircraft school, club or maintenance shop on the same platform.`,
     },
   ],
   "foreflight-logbook": [
