@@ -106,7 +106,7 @@ export default function AircraftUtilizationReportPage() {
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             For every aircraft, over the same window, you want:
           </p>
-          <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-[#fafbfc]">
+          <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-[#f6f4ef]">
             <div className="px-5 py-4">
               <dt className="text-sm font-semibold text-foreground">Booked hours</dt>
               <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -227,7 +227,7 @@ export default function AircraftUtilizationReportPage() {
             ))}
           </dl>
 
-          <div className="mt-12 rounded-2xl border border-border bg-[#fafbfc] p-8 text-center">
+          <div className="mt-12 rounded-2xl border border-border bg-[#f6f4ef] p-8 text-center">
             <p className="text-lg font-semibold text-foreground">
               Find out what each tail actually earns.
             </p>

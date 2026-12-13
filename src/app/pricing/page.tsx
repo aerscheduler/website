@@ -146,30 +146,25 @@ export default function PricingPage() {
   const quote = TESTIMONIALS[0];
 
   return (
-    <div className="bg-white text-[#0b0b0d]">
+    <div className="bg-[#faf9f6] text-[#141413]">
       <JsonLd data={faqJsonLd(PRICING_FAQS)} />
 
-      {/* Hero: the claim on the left, the price worked out live on the right. */}
-      <section className="relative isolate overflow-hidden">
-        <div
-          className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-          aria-hidden
-        />
+      {/* Hero: warm alabaster editorial split, claim on the left and live price on the right. */}
+      <section className="border-b border-black/[0.06] bg-[#f6f4ef]">
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
           <Breadcrumbs items={[{ name: "Pricing", href: "/pricing" }]} />
           <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
               <h1 className="animate-fade-up">
-                <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#1b1c1f] shadow-sm sm:text-sm">
-                  <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#78716c]">
                   Flight school software pricing
                 </span>
                 <span className="sr-only">: </span>
-                <span className="mt-6 block text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4rem]">
+                <span className="mt-4 block font-editorial text-balance text-[2.75rem] font-normal leading-[1.02] tracking-[-0.026em] text-[#141413] sm:text-6xl lg:text-[4.1rem]">
                   ${PRICE_PER_AIRCRAFT} per aircraft a month, with every user included
                 </span>
               </h1>
-              <p className="animate-fade-up-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-black/55 sm:text-xl">
+              <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-lg leading-relaxed text-[#57534e] sm:text-xl">
                 Every module is in the plan. Simulators and classrooms are free,
                 there is no setup fee and no contract, and a {TRIAL_DAYS}-day
                 free trial starts today.
@@ -304,7 +299,7 @@ export default function PricingPage() {
             ))}
             <div className="grid gap-2 border-y border-black/[0.08] py-6 md:grid-cols-[0.8fr_2fr_auto] md:items-center md:gap-8">
               <dt className="flex items-center gap-2 text-[15px] font-semibold text-primary">
-                <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                <span className="size-1.5 rounded-full bg-[#141413]" aria-hidden />
                 AerScheduler
               </dt>
               <dd className="text-[15px] leading-relaxed">

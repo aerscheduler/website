@@ -36,7 +36,7 @@ const COMPANY = [
  */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-[#fafbfc]">
+    <footer className="border-t border-border bg-[#f3f1ec]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
           <div className="sm:col-span-2">

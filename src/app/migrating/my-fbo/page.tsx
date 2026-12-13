@@ -102,7 +102,7 @@ export default function MigratingMyFboPage() {
       </section>
 
       {/* Do this first */}
-      <section className="bg-[#fafbfc] border-b border-border">
+      <section className="bg-[#f6f4ef] border-b border-border">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex items-start gap-3">
             <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -156,7 +156,7 @@ export default function MigratingMyFboPage() {
       </section>
 
       {/* Why AerScheduler */}
-      <section className="border-b border-border bg-[#fafbfc]">
+      <section className="border-b border-border bg-[#f6f4ef]">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="text-3xl font-semibold tracking-tight text-brand-surface">
             Why schools pick AerScheduler
@@ -236,7 +236,7 @@ export default function MigratingMyFboPage() {
               </div>
             ))}
           </dl>
-          <div className="mt-10 rounded-xl border border-border bg-[#fafbfc] p-6 text-center">
+          <div className="mt-10 rounded-xl border border-border bg-[#f6f4ef] p-6 text-center">
             <p className="font-semibold text-foreground">Ready when you are</p>
             <p className="mt-2 text-sm text-muted-foreground">
               {TRIAL_DAYS}-day trial · ${PRICE_PER_AIRCRAFT}/aircraft/mo · No sales call

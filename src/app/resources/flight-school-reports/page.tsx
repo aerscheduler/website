@@ -131,7 +131,7 @@ export default function FlightSchoolReportsPage() {
                   {category.label}
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">{category.blurb}</p>
-                <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-[#fafbfc]">
+                <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-[#f6f4ef]">
                   {category.reports.map((report) => (
                     <div key={report.name} className="px-5 py-4">
                       <dt className="text-sm font-semibold text-foreground">
@@ -264,7 +264,7 @@ export default function FlightSchoolReportsPage() {
             ))}
           </dl>
 
-          <div className="mt-12 rounded-2xl border border-border bg-[#fafbfc] p-8 text-center">
+          <div className="mt-12 rounded-2xl border border-border bg-[#f6f4ef] p-8 text-center">
             <p className="text-lg font-semibold text-foreground">
               See your own numbers, not a demo dataset.
             </p>

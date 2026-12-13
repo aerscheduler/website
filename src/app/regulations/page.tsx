@@ -89,7 +89,7 @@ export default function RegulationsHub() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-[#faf9f6]">
         <div className="mx-auto max-w-5xl space-y-16 px-4 py-14 sm:px-6">
           {TOPICS.map((t) => {
             const regs = regsInTopic(t.slug);

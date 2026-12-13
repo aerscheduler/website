@@ -237,24 +237,19 @@ export default function IntegrationsPage() {
   const logoOf = (name: string) => INTEGRATIONS.find((i) => i.name === name);
 
   return (
-    <div className="bg-white text-[#0b0b0d]">
-      <section className="relative isolate overflow-hidden">
-        <div
-          className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-          aria-hidden
-        />
+    <div className="bg-[#faf9f6] text-[#141413]">
+      <section className="border-b border-black/[0.06] bg-[#f6f4ef]">
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
           <Breadcrumbs items={[{ name: "Integrations", href: "/integrations" }]} />
           <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#1b1c1f] shadow-sm sm:text-sm">
-                <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+              <p className="animate-fade-up font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#78716c]">
                 Integrations
               </p>
-              <h1 className="animate-fade-up mt-6 text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4rem]">
+              <h1 className="animate-fade-up mt-4 font-editorial text-balance text-[2.75rem] font-normal leading-[1.02] tracking-[-0.026em] text-[#141413] sm:text-6xl lg:text-[4.1rem]">
                 Flight school software integrations
               </h1>
-              <p className="animate-fade-up-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-black/55 sm:text-xl">
+              <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-lg leading-relaxed text-[#57534e] sm:text-xl">
                 Payments, accounting, calendars, video calls for ground lessons, the
                 FAA registry and aviation weather, connected in the same self-serve
                 product on every plan, not as an enterprise add-on.

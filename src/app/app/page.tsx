@@ -75,7 +75,7 @@ export default function AppPage() {
         </div>
       </section>
 
-      <section className="bg-[#fafbfc]">
+      <section className="bg-[#f6f4ef]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight text-brand-surface">
             Built for the ramp, not a shrunk desktop

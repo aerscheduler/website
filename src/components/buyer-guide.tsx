@@ -130,7 +130,7 @@ export function BuyerGuide({
         </div>
 
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-          <nav aria-label="On this page" className="rounded-xl border border-border bg-[#fafbfc] p-5">
+          <nav aria-label="On this page" className="rounded-xl border border-border bg-[#f6f4ef] p-5">
             <p className="text-sm font-semibold text-foreground">On this page</p>
             <ol className="mt-3 space-y-1.5 text-sm">
               {sections.map((s) => (
@@ -173,7 +173,7 @@ export function BuyerGuide({
             </dl>
           </section>
 
-          <div className="mt-12 rounded-xl border border-border bg-[#fafbfc] p-6 text-center">
+          <div className="mt-12 rounded-xl border border-border bg-[#f6f4ef] p-6 text-center">
             <p className="font-semibold text-foreground">Try it on your own fleet</p>
             <p className="mt-2 text-sm text-muted-foreground">
               {TRIAL_DAYS} days free · ${PRICE_PER_AIRCRAFT} per aircraft a month after · No sales

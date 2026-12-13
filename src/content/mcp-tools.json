@@ -166,6 +166,26 @@
       "audience": "People who own an aircraft the shop works on"
     },
     {
+      "name": "getMyFlightLog",
+      "group": "Flight log",
+      "audience": "Personal pilots, students, renters, and instructors"
+    },
+    {
+      "name": "createMyFlightLogEntry",
+      "group": "Flight log",
+      "audience": "Personal pilots, students, renters, and instructors"
+    },
+    {
+      "name": "updateMyFlightLogEntry",
+      "group": "Flight log",
+      "audience": "Personal pilots, students, renters, and instructors"
+    },
+    {
+      "name": "getMyFaaGoal",
+      "group": "Flight log",
+      "audience": "Personal pilots, students, renters, and instructors"
+    },
+    {
       "name": "createResource",
       "group": "Running the organization",
       "audience": "Admins"

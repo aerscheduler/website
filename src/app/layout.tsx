@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import { Analytics } from "@/components/analytics";
 import { ConsentBanner } from "@/components/consent-banner";
 import { JsonLd } from "@/components/json-ld";
@@ -17,6 +17,13 @@ import "./globals.css";
 const instrument = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-instrument",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-editorial",
   display: "swap",
 });
 
@@ -145,7 +152,7 @@ export default function RootLayout({
         reason it is on <body> and not on a wrapper further in.
       */}
       <body
-        className={`${instrument.variable} font-sans antialiased`}
+        className={`${instrument.variable} ${newsreader.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
         <JsonLd data={organizationJsonLd()} />

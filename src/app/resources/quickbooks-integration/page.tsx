@@ -158,7 +158,7 @@ export default function QuickBooksIntegrationPage() {
             ))}
           </dl>
 
-          <div className="mt-12 rounded-2xl border border-border bg-[#fafbfc] p-8 text-center">
+          <div className="mt-12 rounded-2xl border border-border bg-[#f6f4ef] p-8 text-center">
             <p className="text-lg font-semibold text-foreground">
               Ready to sync flight school billing to QuickBooks?
             </p>

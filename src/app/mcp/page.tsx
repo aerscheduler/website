@@ -69,25 +69,20 @@ const FAQS = [
 
 export default function McpPage() {
   return (
-    <div className="bg-white text-[#0b0b0d]">
+    <div className="bg-[#faf9f6] text-[#141413]">
       <JsonLd data={faqJsonLd(FAQS)} />
-      <section className="relative isolate overflow-hidden">
-        <div
-          className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-          aria-hidden
-        />
+      <section className="border-b border-black/[0.06] bg-[#f6f4ef]">
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
           <Breadcrumbs items={[{ name: "MCP server", href: "/mcp" }]} />
           <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#1b1c1f] shadow-sm sm:text-sm">
-                <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+              <p className="animate-fade-up font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#78716c]">
                 MCP server
               </p>
-              <h1 className="animate-fade-up mt-6 text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4rem]">
+              <h1 className="animate-fade-up mt-4 font-editorial text-balance text-[2.75rem] font-normal leading-[1.02] tracking-[-0.026em] text-[#141413] sm:text-6xl lg:text-[4.1rem]">
                 Run your flight school from ChatGPT, Claude or Gemini
               </h1>
-              <p className="animate-fade-up-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-black/55 sm:text-xl">
+              <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-lg leading-relaxed text-[#57534e] sm:text-xl">
                 Connect your AI assistant to AerScheduler and ask it to book flights, find a free aircraft, write up a
                 squawk, see what maintenance is coming due, or pull last month&apos;s numbers. Included in every plan.
               </p>
@@ -170,7 +165,7 @@ export default function McpPage() {
         </div>
       </section>
 
-      <section aria-labelledby="mcp-permissions" className="border-t border-black/[0.06] bg-[#fafbfc]">
+      <section aria-labelledby="mcp-permissions" className="border-t border-black/[0.06] bg-[#f6f4ef]">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-28">
           <Reveal>
             <h2 id="mcp-permissions" className="text-3xl font-medium tracking-[-0.03em] sm:text-4xl">

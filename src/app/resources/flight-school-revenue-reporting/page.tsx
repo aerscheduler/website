@@ -118,7 +118,7 @@ export default function FlightSchoolRevenueReportingPage() {
             The same revenue report regroups on demand, because the useful
             breakdown depends entirely on the question:
           </p>
-          <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-[#fafbfc]">
+          <dl className="mt-6 divide-y divide-border rounded-xl border border-border bg-[#f6f4ef]">
             {[
               {
                 by: "By aircraft",
@@ -228,7 +228,7 @@ export default function FlightSchoolRevenueReportingPage() {
             ))}
           </dl>
 
-          <div className="mt-12 rounded-2xl border border-border bg-[#fafbfc] p-8 text-center">
+          <div className="mt-12 rounded-2xl border border-border bg-[#f6f4ef] p-8 text-center">
             <p className="text-lg font-semibold text-foreground">
               See where the money actually comes from.
             </p>

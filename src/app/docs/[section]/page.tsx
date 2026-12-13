@@ -134,7 +134,7 @@ export default async function DocSectionPage({ params }: Props) {
                       <li key={article.slug}>
                         <Link
                           href={articleHref(section.slug, article.slug)}
-                          className="group flex items-start gap-3 p-4 hover:bg-[#fafbfc]"
+                          className="group flex items-start gap-3 p-4 hover:bg-[#f6f4ef]"
                         >
                           <div className="min-w-0 flex-1">
                             <p className="text-[15px] font-semibold text-foreground">
@@ -155,7 +155,7 @@ export default async function DocSectionPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="border-t border-border bg-[#fafbfc]">
+        <div className="border-t border-border bg-[#f6f4ef]">
           <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
             <div className="flex flex-wrap gap-3">
               <Button href="/docs" variant="secondary">

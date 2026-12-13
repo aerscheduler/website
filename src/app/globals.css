@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
 /*
-  AerScheduler marketing. Tokens mirror the React console (web/src/styles.css).
-  Light Stripe-energy marketing surface; brand blue #1967D2 is the only accent.
+  AerScheduler marketing. Warm Editorial Minimalism: alabaster paper grounds,
+  optical serif display titles (Newsreader), geometric sans body (Instrument Sans),
+  obsidian ink actions, and aviation blue #1967D2 reserved for quiet accents.
 */
 :root {
   --radius: 8px;
 
-  --background: #ffffff;
-  --foreground: #30313d;
+  --background: #faf9f6;
+  --foreground: #141413;
   --card: #ffffff;
-  --muted: #f0f2f5;
-  --muted-foreground: #5b6472;
-  --primary: #1967d2;
-  --primary-foreground: #ffffff;
+  --muted: #efede8;
+  --muted-foreground: #57534e;
+  --primary: #141413;
+  --primary-foreground: #f6f4ef;
   --brand: #1967d2;
-  --brand-surface: #10233f;
-  --brand-surface-2: #1a3763;
-  --border: #e3e5ea;
+  --brand-surface: #141413;
+  --brand-surface-2: #242321;
+  --border: #e5e1d8;
   --success: #0a7047;
 
   --sh-sm: 0 1px 1px 0 rgba(16, 24, 40, 0.04), 0 1px 3px 0 rgba(16, 24, 40, 0.05);
@@ -50,7 +51,8 @@
   --color-brand-surface-2: var(--brand-surface-2);
   --color-border: var(--border);
   --color-success: var(--success);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-editorial), Georgia, serif;
   --radius-sm: 6px;
   --radius-md: var(--radius);
   --radius-lg: 12px;
@@ -241,30 +243,32 @@ body {
   }
 }
 
+/* Warm Editorial Typography: every page title (h1) and major section heading (h2)
+   across the site uses Newsreader at optical regular weight (400), while compact
+   uppercase eyebrows and UI labels stay in Instrument Sans. */
+main h1 {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.026em;
+}
+
+main h1 .font-sans {
+  font-family: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+main h2:not(.uppercase):not(.font-sans):not([class*="text-xs"]):not([class*="text-sm"]):not([class*="text-base"]) {
+  font-family: var(--font-editorial), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
 /* ---------------------------------------------------------------------------
-   Page hero wash
-
-   `.hero-mesh` is on 24 hero blocks: pricing, product, features, integrations,
-   docs, the API reference, compare, login, about, every resource guide. It had
-   no rule anywhere in the stylesheet, so all of them were rendering an empty
-   div and showing plain white where a wash was intended.
-
-   These sit behind breadcrumbs, an H1 and body copy that runs the full width,
-   and a bloom under a paragraph is how a page ends up hard to read. So this is
-   a broad, calm wash: weight in the top right where the content usually is
-   not, nothing strong on the left, and a soft lift at the top edge so the hero
-   separates from the header above it.
-
-   Call sites scale it between opacity-40 and opacity-70, so the alphas here are
-   the ceiling rather than the typical case. Static, with no drift: these are
-   page headers.
+   Page hero wash (Warm Alabaster Editorial ground)
    ------------------------------------------------------------------------- */
 .hero-mesh {
-  background:
-    radial-gradient(ellipse 80% 60% at 88% 6%, rgba(56, 189, 248, 0.26), transparent 62%),
-    radial-gradient(ellipse 62% 55% at 97% 46%, rgba(25, 103, 210, 0.18), transparent 58%),
-    radial-gradient(ellipse 70% 60% at 2% 98%, rgba(147, 213, 250, 0.13), transparent 64%),
-    linear-gradient(to bottom, rgba(236, 244, 253, 0.5) 0%, transparent 46%);
+  background: #f6f4ef;
+  opacity: 1 !important;
 }
 
 /* Long-form legal pages (privacy / terms) */
@@ -403,10 +407,10 @@ body {
 .band-sky {
   background: linear-gradient(
     100deg,
-    rgba(11, 26, 50, 0.96) 0%,
-    rgba(17, 42, 80, 0.86) 34%,
-    rgba(28, 68, 126, 0.62) 66%,
-    rgba(46, 100, 172, 0.36) 100%
+    rgba(16, 16, 15, 0.90) 0%,
+    rgba(20, 20, 19, 0.78) 38%,
+    rgba(24, 23, 21, 0.54) 70%,
+    rgba(24, 23, 21, 0.30) 100%
   );
 }
 
@@ -414,10 +418,10 @@ body {
 .band-horizon {
   background: linear-gradient(
     to bottom,
-    rgba(16, 35, 63, 0.55) 0%,
+    rgba(16, 16, 15, 0.45) 0%,
     transparent 22%,
     transparent 62%,
-    rgba(10, 22, 42, 0.5) 100%
+    rgba(16, 16, 15, 0.50) 100%
   );
 }
 
@@ -554,13 +558,13 @@ body {
    clipped to the glyphs; the scroll timeline slides the bright half across.
    Without scroll-driven animation, or with motion off, it is simply solid. */
 .statement-fill {
-  color: #0b0b0d;
+  color: #141413;
 }
 
 @supports (animation-timeline: view()) {
   .statement-fill {
     color: transparent;
-    background: linear-gradient(90deg, #0b0b0d 0 50%, rgba(11, 11, 13, 0.14) 50% 100%);
+    background: linear-gradient(90deg, #141413 0 50%, rgba(20, 20, 19, 0.16) 50% 100%);
     background-size: 200% 100%;
     background-position: 100% 0;
     -webkit-background-clip: text;

@@ -112,7 +112,7 @@ export const proseComponents = {
     </div>
   ),
   thead: (props: ComponentPropsWithoutRef<"thead">) => (
-    <thead className="bg-[#fafbfc] text-[13px] uppercase tracking-[0.06em] text-muted-foreground" {...props} />
+    <thead className="bg-[#f6f4ef] text-[13px] uppercase tracking-[0.06em] text-muted-foreground" {...props} />
   ),
   th: (props: ComponentPropsWithoutRef<"th">) => (
     <th className="border-b border-border px-4 py-2.5 font-semibold" {...props} />

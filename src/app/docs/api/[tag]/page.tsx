@@ -119,7 +119,7 @@ export default async function ApiTagPage({ params }: Props) {
 
         {/* Prev / next, so every reference page links onward rather than being
             a leaf that a reader (or a crawler) dead-ends on. */}
-        <div className="border-t border-border bg-[#fafbfc]">
+        <div className="border-t border-border bg-[#f6f4ef]">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 sm:flex-row sm:items-stretch sm:justify-between sm:px-6">
             {previous ? (
               <Link

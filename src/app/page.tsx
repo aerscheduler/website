@@ -13,14 +13,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/button";
 import { FeatureSection } from "@/components/landing/feature-sections";
-import { HeroHeadline } from "@/components/landing/hero-headline";
 import { AUDIENCES } from "@/lib/audiences";
 import {
   HOME_SECTIONS,
-  HeroWindow,
-  MobileAppCard,
   PriceStatement,
-  PricingBand,
   ShortQuote,
   TESTIMONIALS,
 } from "@/components/landing/home-blocks";
@@ -75,10 +71,17 @@ export const metadata: Metadata = {
  *    they mean something.
  *
  * Kept on purpose: "Five modules. One operation." (Tony's favourite; leave it
- * exactly as it is) and the mobile app card.
+ * exactly as it is).
  */
 
-const PAGE_BG = "bg-white";
+const PAGE_BG = "bg-[#faf9f6]";
+
+const HERO_NOUNS: { v: string; noun: string }[] = [
+  { v: "default", noun: "flight school" },
+  { v: "shop", noun: "maintenance shop" },
+  { v: "club", noun: "flying club" },
+  { v: "maintenance", noun: "fleet" },
+];
 
 /**
  * Reads `?for=` and marks <html> before anything below it paints, so the matching headline,
@@ -108,58 +111,97 @@ const SUBHEADS: { v: string; text: string }[] = [
 ];
 
 export default function HomePage() {
-  return (
-    <div className={`${PAGE_BG} text-[#0b0b0d]`}>
-      <script dangerouslySetInnerHTML={{ __html: AUDIENCE_SCRIPT }} />
-      {/* Hero: the headline, subhead and calls to action centered over still
-          column lines, then the dispatch board with the mobile app
-          stacked over it, growing flat as the page scrolls. */}
-      <section className="relative isolate overflow-hidden">
-        {/* The same still column lines the hero carried before the rebuild
-            (`.grid-lines`), fading out before the board. Footage, streamlines
-            and an animated grid with beams and a cursor glow were tried and
-            dropped as too busy. */}
-        <div
-          className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-4 pt-16 text-center sm:px-6 lg:pt-24">
-          {/* The category phrase is the first line of the H1, styled as a pill
-              that crossfades between flight school, maintenance and flying club
-              software without changing width. The headline stays still. The
-              server renders "flight school management software" first, because
-              every paid click on the generic ad group lands here. See HeroHeadline. */}
-          <HeroHeadline />
-          {/* Calls to action directly under the promise, where the eye already
-              is. They used to sit alone on the far right, which read as an
-              afterthought. */}
-          {SUBHEADS.map(({ v, text }) => (
-            <p
-              key={v}
-              data-v={v}
-              className="for-v animate-fade-up-delay-2 mx-auto mt-6 max-w-xl text-lg leading-relaxed text-black/55 sm:text-xl"
-            >
-              {text}
-            </p>
-          ))}
-          <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Button href={SIGNUP_URL} size="lg">
-              Start free trial
-              <ChevronRight className="size-4 opacity-80" />
-            </Button>
-            <Button href={DEMO_URL} size="lg" variant="secondary">
-              <PlayCircle className="size-4 opacity-80" />
-              Try the live demo
-            </Button>
-          </div>
-          <p className="animate-fade-up-delay-3 mt-4 text-sm text-black/45">
-            {TRIAL_DAYS}-day free trial · No credit card · No sales call
-          </p>
-        </div>
+  const heroQuote = TESTIMONIALS[0];
 
-        <HeroWindow />
-        {/* The window runs into the page rather than stopping at a line. */}
-        <div className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white`} aria-hidden />
+  return (
+    <div className={`${PAGE_BG} text-[#141413]`}>
+      <script dangerouslySetInnerHTML={{ __html: AUDIENCE_SCRIPT }} />
+      {/* Warm Editorial Minimalist Hero: alabaster ground, optical serif headline,
+          obsidian CTA, and framed 35mm ramp photography. */}
+      <section className="border-b border-black/[0.06] bg-[#f6f4ef] text-[#141413]">
+        <div className="mx-auto grid max-w-[1440px] lg:min-h-[min(calc(100svh-4rem),836px)] lg:grid-cols-2">
+          {/* Left editorial column */}
+          <div className="flex flex-col justify-between px-5 pb-8 pt-9 sm:px-8 sm:pt-12 lg:px-16 lg:pb-12 lg:pt-20">
+            <div>
+              <h1 className="animate-fade-up font-editorial text-[2.75rem] font-normal leading-[1.02] tracking-[-0.025em] text-[#141413] sm:text-6xl lg:text-[4.625rem] lg:leading-[0.99] lg:tracking-[-0.028em]">
+                <span className="sr-only">Flight school management software: </span>
+                The command deck for your{" "}
+                {HERO_NOUNS.map(({ v, noun }) => (
+                  <span key={v} className="for-v" data-v={v}>
+                    {noun}
+                  </span>
+                ))}
+                .
+              </h1>
+
+              {SUBHEADS.map(({ v, text }) => (
+                <p
+                  key={v}
+                  data-v={v}
+                  className="for-v animate-fade-up-delay-1 mt-4 max-w-[30rem] text-[15.5px] leading-[1.58] text-[#57534e] sm:mt-6 sm:text-[18.5px]"
+                >
+                  {text}
+                </p>
+              ))}
+
+              <div className="animate-fade-up-delay-2 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
+                <Button href={SIGNUP_URL} size="lg" className="px-7">
+                  Start {TRIAL_DAYS}-day free trial
+                </Button>
+                <Button
+                  href={DEMO_URL}
+                  variant="ghost"
+                  className="h-auto rounded-none px-0 text-[15px] font-medium text-[#141413] underline decoration-[#141413]/35 underline-offset-[5px] hover:decoration-[#141413]"
+                >
+                  Try the live demo
+                </Button>
+              </div>
+              <p className="animate-fade-up-delay-2 mt-3.5 text-[12.5px] text-[#78716c] sm:text-[13px]">
+                No credit card · No sales call · Native iOS &amp; Android apps
+              </p>
+            </div>
+
+            {/* Quiet editorial proof anchored at foot on desktop */}
+            {heroQuote && (
+              <figure className="mt-10 hidden items-center gap-4 border-t border-[#141413]/10 pt-6 lg:flex">
+                <Image
+                  src={heroQuote.logo.src}
+                  alt={`${heroQuote.school} logo`}
+                  width={heroQuote.logo.width}
+                  height={heroQuote.logo.height}
+                  className="h-9 w-auto shrink-0 opacity-75"
+                />
+                <div>
+                  <blockquote className="text-[13.5px] leading-[1.45] text-[#292524]">
+                    &ldquo;{heroQuote.short}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-1 text-xs text-[#78716c]">
+                    {heroQuote.school} · On AerScheduler since {heroQuote.since}
+                  </figcaption>
+                </div>
+              </figure>
+            )}
+          </div>
+
+          {/* Right / Bottom framed 35mm Leica ramp photograph */}
+          <div className="px-5 pb-8 sm:px-8 lg:py-6 lg:pl-0 lg:pr-6">
+            <div className="relative h-[300px] w-full overflow-hidden rounded-[6px] bg-[#d6d3cd] sm:h-[420px] lg:h-full lg:rounded-[10px]">
+              <Image
+                src="/photos/hero-ramp.jpg"
+                alt="Two white and navy Cessna 172 training aircraft parked on the asphalt ramp outside corrugated steel hangars in early morning light"
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                quality={85}
+                className="object-cover object-[56%_56%]"
+              />
+            </div>
+            <div className="mt-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.04em] text-[#78716c] lg:hidden">
+              <span>Web, iOS &amp; Android</span>
+              <span>${PRICE_PER_AIRCRAFT} / aircraft</span>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Who it is for. Visitors sort themselves before they read anything else,
@@ -185,7 +227,11 @@ export default function HomePage() {
               />
             ))}
           </RevealGroup>
-          {TESTIMONIALS[0] && <ShortQuote t={TESTIMONIALS[0]} />}
+          {heroQuote && (
+            <div className="lg:hidden">
+              <ShortQuote t={heroQuote} />
+            </div>
+          )}
         </div>
       </section>
 
@@ -271,11 +317,21 @@ export default function HomePage() {
         ))}
       </div>
 
-      <PriceStatement id="home-price-statement" />
-
-      <MobileAppCard />
-
-      <PricingBand headingId="home-pricing-heading" />
+      <PriceStatement id="home-price-statement">
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <Button href={SIGNUP_URL} size="lg">
+            Start free trial
+            <ChevronRight className="size-4 opacity-80" />
+          </Button>
+          <Button href={DEMO_URL} size="lg" variant="secondary">
+            <PlayCircle className="size-4 opacity-80" />
+            Try the live demo
+          </Button>
+        </div>
+        <p className="mt-4 text-sm text-black/45">
+          {TRIAL_DAYS}-day free trial · No credit card · No sales call
+        </p>
+      </PriceStatement>
     </div>
   );
 }

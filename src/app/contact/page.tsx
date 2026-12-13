@@ -182,7 +182,7 @@ export default function ContactPage() {
               {/* A form is the wrong shape for "I'm moving my whole school over
                   and I want to know who's helping me". That conversation gets a
                   calendar, not a text box. */}
-              <div className="mt-8 rounded-xl border border-border bg-[#fafbfc] p-5">
+              <div className="mt-8 rounded-xl border border-border bg-[#f6f4ef] p-5">
                 <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
                   <CalendarClock className="size-4 shrink-0 text-primary" aria-hidden />
                   Would rather talk?
@@ -199,7 +199,7 @@ export default function ContactPage() {
                 </Link>
               </div>
 
-              <div className="mt-4 rounded-xl border border-border bg-[#fafbfc] p-5">
+              <div className="mt-4 rounded-xl border border-border bg-[#f6f4ef] p-5">
                 <h2 className="text-sm font-semibold text-foreground">Don&apos;t wait on us</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   You can start a {TRIAL_DAYS}-day trial and have your fleet on

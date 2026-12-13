@@ -197,19 +197,13 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
   const quote = TESTIMONIALS[0];
 
   return (
-    <article className="bg-white text-[#0b0b0d]">
+    <article className="bg-[#faf9f6] text-[#141413]">
       {/* FAQPage only. `Breadcrumbs` already emits its own BreadcrumbList, and
           adding breadcrumbJsonLd here would ship the page two of them. */}
       <JsonLd data={faqJsonLd(faqs)} />
 
-      {/* Hero: split, the argument on the left and the price card on the right.
-          Somebody who searched a rival by name has already decided they want
-          software, so the buttons sit directly under the promise. */}
-      <section className="relative isolate overflow-hidden">
-        <div
-          className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-          aria-hidden
-        />
+      {/* Hero: warm alabaster editorial split, argument on the left and price card on the right. */}
+      <section className="border-b border-black/[0.06] bg-[#f6f4ef]">
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
           <Breadcrumbs
             items={[
@@ -220,16 +214,15 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
           <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-[1fr_1fr] lg:gap-12">
             <div>
               <h1 className="animate-fade-up">
-                <span className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#1b1c1f] shadow-sm sm:text-sm">
-                  <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                <span className="block font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#78716c]">
                   {SITE_NAME} vs {competitor.name}
                 </span>
                 <span className="sr-only">: </span>
-                <span className="mt-6 block text-balance text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.035em] text-[#0b0b0d] sm:text-6xl lg:text-[3.75rem]">
+                <span className="mt-4 block font-editorial text-balance text-[2.7rem] font-normal leading-[1.02] tracking-[-0.026em] text-[#141413] sm:text-6xl lg:text-[3.9rem]">
                   {competitor.heroHeadline}
                 </span>
               </h1>
-              <p className="animate-fade-up-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-black/55 sm:text-xl">
+              <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-lg leading-relaxed text-[#57534e] sm:text-xl">
                 {competitor.heroSubhead ??
                   `Scheduling, billing, maintenance tracking, work orders and reporting in one system, with iOS and Android apps. $${PRICE_PER_AIRCRAFT} per aircraft with every instructor, student and renter included, and you can start today without a demo call.`}
               </p>
@@ -320,7 +313,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
               as the rows, widened by 1rem each side so the text has room. */}
           <Reveal className="relative mt-14 lg:mt-16">
             <div
-              className="pointer-events-none absolute -top-4 bottom-12 hidden rounded-2xl bg-primary/[0.045] md:block"
+              className="pointer-events-none absolute -top-4 bottom-12 hidden rounded-2xl bg-[#f6f4ef] md:block"
               style={{
                 left: "calc((100% - 4rem) * 0.25 + 1rem)",
                 width: "calc((100% - 4rem) * 0.375 + 2rem)",
@@ -330,7 +323,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
             <div className="relative hidden grid-cols-[0.8fr_1.2fr_1.2fr] gap-8 pb-4 text-[13px] font-semibold uppercase tracking-[0.12em] md:grid">
               <span className="text-black/35">&nbsp;</span>
               <span className="flex items-center gap-2 text-primary">
-                <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+                <span className="size-1.5 rounded-full bg-[#141413]" aria-hidden />
                 {SITE_NAME}
               </span>
               <span className="text-black/40">{competitor.name}</span>

@@ -340,7 +340,7 @@ export default function ResourcesPage() {
         {/* The API used to live under Features, where a developer never looks
             for it. It reads as reference material, so it sits with the rest of
             the reading. */}
-        <div className="mt-14 rounded-2xl border border-border bg-[#fafbfc] p-6 sm:p-8">
+        <div className="mt-14 rounded-2xl border border-border bg-[#f6f4ef] p-6 sm:p-8">
           <h2 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-brand-surface">
             <Code2 className="size-5 text-primary" aria-hidden />
             Developers

@@ -45,14 +45,10 @@ export default async function PlatformPage({ params }: Props) {
   const others = AI_PLATFORMS.filter((o) => o.slug !== p.slug);
 
   return (
-    <div className="bg-white text-[#0b0b0d]">
+    <div className="bg-[#faf9f6] text-[#141413]">
       <JsonLd data={faqJsonLd(faqs)} />
 
-      <section className="relative isolate overflow-hidden">
-        <div
-          className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-          aria-hidden
-        />
+      <section className="border-b border-black/[0.06] bg-[#f6f4ef]">
         <div className="relative mx-auto max-w-5xl px-4 pb-14 pt-8 sm:px-6 lg:pb-20 lg:pt-10">
           <Breadcrumbs
             items={[
@@ -113,7 +109,7 @@ export default async function PlatformPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="ask-h" className="border-t border-black/[0.06] bg-[#fafbfc]">
+      <section aria-labelledby="ask-h" className="border-t border-black/[0.06] bg-[#f6f4ef]">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-20">
           <h2 id="ask-h" className="text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
             What you can ask {p.name}
@@ -161,7 +157,7 @@ export default async function PlatformPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="others-h" className="border-t border-black/[0.06] bg-[#fafbfc]">
+      <section aria-labelledby="others-h" className="border-t border-black/[0.06] bg-[#f6f4ef]">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-20">
           <h2 id="others-h" className="text-2xl font-medium tracking-[-0.02em]">
             Use AerScheduler in another AI app

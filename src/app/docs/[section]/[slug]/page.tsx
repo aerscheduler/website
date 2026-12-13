@@ -154,7 +154,7 @@ export default async function DocArticlePage({ params }: Props) {
                   </h2>
                   <dl className="mt-5 space-y-5">
                     {article.faqs.map((faq) => (
-                      <div key={faq.q} className="rounded-xl border border-border bg-[#fafbfc] p-4">
+                      <div key={faq.q} className="rounded-xl border border-border bg-[#f6f4ef] p-4">
                         <dt className="text-[15px] font-semibold text-foreground">{faq.q}</dt>
                         <dd className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
                           {faq.a}
@@ -186,7 +186,7 @@ export default async function DocArticlePage({ params }: Props) {
                 </section>
               )}
 
-              <section className="mt-12 flex flex-col gap-3 rounded-2xl border border-border bg-[#fafbfc] p-5 sm:flex-row sm:items-center sm:justify-between">
+              <section className="mt-12 flex flex-col gap-3 rounded-2xl border border-border bg-[#f6f4ef] p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
                   <MessageCircleQuestion className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
                   <div>
@@ -208,7 +208,7 @@ export default async function DocArticlePage({ params }: Props) {
           </div>
         </div>
 
-        <div className="border-t border-border bg-[#fafbfc]">
+        <div className="border-t border-border bg-[#f6f4ef]">
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-10 sm:flex-row sm:items-stretch sm:justify-between sm:px-6">
             {previous ? (
               <Link

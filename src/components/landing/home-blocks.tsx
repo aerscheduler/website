@@ -232,17 +232,24 @@ export function HeroWindow() {
  * The statement: one fact, huge, filling in as it scrolls into view
  * (`.statement-fill`). With motion off it is simply filled.
  */
-export function PriceStatement({ id }: { id: string }) {
+export function PriceStatement({
+  id,
+  children,
+}: {
+  id: string;
+  children?: ReactNode;
+}) {
   return (
     <section aria-labelledby={id}>
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <h2
           id={id}
-          className="statement-fill text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-7xl lg:text-[6.5rem]"
+          className="statement-fill font-editorial text-balance text-5xl font-normal leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-[6.25rem]"
         >
           ${PRICE_PER_AIRCRAFT} per aircraft. Every instructor, student and
           renter included. No sales call.
         </h2>
+        {children}
       </div>
     </section>
   );
@@ -268,7 +275,7 @@ export function MobileAppCard() {
           <SkyScrim />
           <div className="relative grid items-center gap-12 px-6 py-14 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-14 lg:py-16">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a8a29e]">
                 Mobile app
               </p>
               <h2
@@ -329,30 +336,26 @@ export function PricingBand({
 }) {
   return (
     <section
-      className="relative isolate overflow-hidden bg-brand-surface text-white"
+      className="relative isolate overflow-hidden bg-[#141413] text-[#f6f4ef]"
       aria-labelledby={headingId}
     >
-      <div
-        className="absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_0%,rgba(56,130,246,0.28),transparent_70%),radial-gradient(50%_70%_at_0%_100%,rgba(14,165,233,0.16),transparent_70%)]"
-        aria-hidden
-      />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-28">
         <Reveal>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-300">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a8a29e]">
             {eyebrow}
           </p>
           <h2
             id={headingId}
-            className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl lg:leading-[1.08]"
+            className="mt-3 max-w-2xl font-editorial text-4xl font-normal tracking-[-0.025em] text-[#f6f4ef] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.04]"
           >
             ${PRICE_PER_AIRCRAFT} per aircraft per month, with unlimited users
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#f6f4ef]/70">
             A ten-aircraft school pays ${PRICE_PER_AIRCRAFT * 10} a month.
             Start with a {TRIAL_DAYS}-day free trial, no credit card required.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button href={SIGNUP_URL} size="lg" className="bg-white text-brand-surface hover:bg-white/90">
+            <Button href={SIGNUP_URL} size="lg" className="bg-[#f6f4ef] text-[#141413] hover:bg-white">
               Start free trial
               <ChevronRight className="size-4 opacity-80" />
             </Button>
@@ -366,19 +369,19 @@ export function PricingBand({
           ))}
         </Reveal>
         <Reveal delay={100}>
-          <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-7 backdrop-blur-sm sm:p-8">
-            <p className="text-sm font-semibold text-white">Included in every plan</p>
+          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-7 sm:p-8">
+            <p className="text-sm font-medium text-[#f6f4ef]">Included in every plan</p>
             <ul className="mt-5 space-y-3">
               {INCLUDED.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm text-white/80">
-                  <Check className="mt-0.5 size-4 shrink-0 text-sky-300" />
+                <li key={item} className="flex items-start gap-2.5 text-sm text-[#f6f4ef]/80">
+                  <Check className="mt-0.5 size-4 shrink-0 text-[#a8a29e]" />
                   {item}
                 </li>
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-sm">
-              <span className="text-white/60">Use it from ChatGPT, Claude or Gemini</span>
-              <Link href="/mcp" className="inline-flex items-center gap-1 font-semibold text-white hover:underline">
+              <span className="text-[#f6f4ef]/60">Use it from ChatGPT, Claude or Gemini</span>
+              <Link href="/mcp" className="inline-flex items-center gap-1 font-medium text-[#f6f4ef] hover:underline">
                 MCP server
                 <ChevronRight className="size-3.5" />
               </Link>

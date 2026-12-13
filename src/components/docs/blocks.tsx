@@ -38,12 +38,12 @@ const MDX_BODY = "[&>*:first-child]:mt-0 [&_p]:leading-relaxed";
 /* ------------------------------------------------------------------ */
 
 const CALLOUTS = {
-  note: { icon: Info, label: "Note", tone: "border-border bg-[#fafbfc]", accent: "text-muted-foreground" },
-  tip: { icon: Lightbulb, label: "Tip", tone: "border-primary/20 bg-primary/[0.04]", accent: "text-primary" },
+  note: { icon: Info, label: "Note", tone: "border-border bg-[#f6f4ef]", accent: "text-muted-foreground" },
+  tip: { icon: Lightbulb, label: "Tip", tone: "border-[#141413]/15 bg-[#f6f4ef]", accent: "text-[#141413]" },
   warning: {
     icon: AlertTriangle,
     label: "Careful",
-    tone: "border-border bg-[#fafbfc]",
+    tone: "border-border bg-[#f6f4ef]",
     accent: "text-brand-surface",
   },
   important: {
@@ -211,7 +211,7 @@ export function Screenshot({ id, className }: { id: string; className?: string }
         </div>
       ) : (
         <div
-          className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-[#fafbfc] px-6 py-12 text-center"
+          className="flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-[#f6f4ef] px-6 py-12 text-center"
         >
           <ImageIcon className="size-5 text-muted-foreground/60" aria-hidden />
           <p className="text-[13px] font-medium text-foreground">{spec.screen}</p>
@@ -280,7 +280,7 @@ export function DocCard({
  */
 export function Summary({ children }: { children: ReactNode }) {
   return (
-    <div className="mt-6 flex items-start gap-2 rounded-xl border border-border bg-[#fafbfc] p-4">
+    <div className="mt-6 flex items-start gap-2 rounded-xl border border-border bg-[#f6f4ef] p-4">
       <ArrowRight className="mt-1 size-4 shrink-0 text-primary" aria-hidden />
       <div className={cn(MDX_BODY, "text-[14.5px] text-foreground [&_p]:text-foreground")}>
         {children}

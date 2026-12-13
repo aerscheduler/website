@@ -273,8 +273,8 @@ export function SiteHeader() {
         // inset-0 (not h-dvh) tracks the visual viewport on iOS. Opaque white
         // while open so backdrop-blur is not on the same node as the overlay.
         open
-          ? "inset-0 z-[60] flex flex-col bg-white overscroll-none lg:inset-x-0 lg:top-0 lg:bottom-auto lg:z-40"
-          : "inset-x-0 top-0 bg-white/85 backdrop-blur-md"
+          ? "inset-0 z-[60] flex flex-col bg-[#f6f4ef] overscroll-none lg:inset-x-0 lg:top-0 lg:bottom-auto lg:z-40"
+          : "inset-x-0 top-0 bg-[#f6f4ef]/90 backdrop-blur-md"
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-7xl shrink-0 items-center gap-4 px-4 sm:px-6">
@@ -388,7 +388,7 @@ export function SiteHeader() {
                     {/* The three pages that belong to every module. Filing the
                         roster under Scheduling or the app under Mobile-only
                         would misdescribe all five. */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-[#fafbfc] px-5 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-[#f6f4ef] px-5 py-3">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-xs text-muted-foreground">
                           Across every module:
@@ -445,7 +445,7 @@ export function SiteHeader() {
                         ))}
                       </ul>
                     </div>
-                    <div className="flex items-center justify-between gap-3 border-t border-border bg-[#fafbfc] px-5 py-3">
+                    <div className="flex items-center justify-between gap-3 border-t border-border bg-[#f6f4ef] px-5 py-3">
                       <p className="text-xs text-muted-foreground">
                         On every plan, no premium tier
                       </p>
@@ -497,7 +497,7 @@ export function SiteHeader() {
                         gone; the hub keeps a seat here instead, beside the
                         catalog, because "already a customer and stuck" is a
                         different errand from everything in the columns above. */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-[#fafbfc] px-5 py-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-[#f6f4ef] px-5 py-3">
                       <p className="text-xs text-muted-foreground">
                         Guides, documentation, comparisons and the REST API
                       </p>

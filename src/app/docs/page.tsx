@@ -142,7 +142,7 @@ export default function DocsHubPage() {
                       <li key={entry.href}>
                         <Link
                           href={entry.href}
-                          className="group flex items-start gap-3 p-4 hover:bg-[#fafbfc]"
+                          className="group flex items-start gap-3 p-4 hover:bg-[#f6f4ef]"
                         >
                           <BookOpen className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
                           <div className="min-w-0 flex-1">

@@ -128,17 +128,13 @@ export function FeaturePage({ feature }: { feature: Feature }) {
   const quote = TESTIMONIALS[0];
 
   return (
-    <div className="bg-white text-[#0b0b0d]">
+    <div className="bg-[#faf9f6] text-[#141413]">
       {/* FAQPage only. `Breadcrumbs` emits its own BreadcrumbList, and adding
           one here would ship the page two of them. */}
       {faqs.length > 0 && <JsonLd data={faqJsonLd(faqs)} />}
 
-      {/* Hero: split, the claim on the left and the running preview on the right. */}
-      <section className="relative isolate overflow-hidden">
-        <div
-          className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[720px] opacity-60 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]"
-          aria-hidden
-        />
+      {/* Hero: warm alabaster editorial split, claim on the left and running preview on the right. */}
+      <section className="border-b border-black/[0.06] bg-[#f6f4ef]">
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
           <Breadcrumbs
             items={[
@@ -151,22 +147,20 @@ export function FeaturePage({ feature }: { feature: Feature }) {
               {productModule && !isHub ? (
                 <Link
                   href={featureHref(productModule.hub)}
-                  className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#1b1c1f] shadow-sm hover:border-black/20 sm:text-sm"
+                  className="animate-fade-up inline-flex items-center gap-1 font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#78716c] transition-colors hover:text-[#141413]"
                 >
-                  <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
                   {productModule.title}
                   <ChevronRight className="size-3.5 opacity-60" />
                 </Link>
               ) : (
-                <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-semibold tracking-tight text-[#1b1c1f] shadow-sm sm:text-sm">
-                  <span className="size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                <p className="animate-fade-up font-sans text-xs font-medium uppercase tracking-[0.14em] text-[#78716c]">
                   {productModule ? `${productModule.title} module` : feature.eyebrow}
                 </p>
               )}
-              <h1 className="animate-fade-up mt-6 text-balance text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]">
+              <h1 className="animate-fade-up mt-4 font-editorial text-balance text-[2.6rem] font-normal leading-[1.03] tracking-[-0.026em] text-[#141413] sm:text-5xl lg:text-[3.75rem]">
                 {landing?.h1 ?? feature.title}
               </h1>
-              <p className="animate-fade-up-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-black/55 sm:text-xl">
+              <p className="animate-fade-up-delay-2 mt-5 max-w-xl text-lg leading-relaxed text-[#57534e] sm:text-xl">
                 {feature.summary}
               </p>
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3">

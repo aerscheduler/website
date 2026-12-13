@@ -65,7 +65,7 @@ export default function FeaturesIndexPage() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-[#faf9f6]">
         <div className="mx-auto max-w-6xl divide-y divide-border px-4 sm:px-6">
           {MODULES.map((productModule) => {
             const hub = FEATURES[productModule.hub];
@@ -105,7 +105,7 @@ export default function FeaturesIndexPage() {
                       <Link
                         key={slug}
                         href={featureHref(slug)}
-                        className="group rounded-xl border border-border bg-[#fafbfc] p-5 transition-colors hover:border-primary/30 hover:bg-white"
+                        className="group rounded-xl border border-border bg-[#f6f4ef] p-5 transition-colors hover:border-primary/30 hover:bg-white"
                       >
                         <p className="font-semibold text-foreground group-hover:text-primary">
                           {f.navLabel}
@@ -127,7 +127,7 @@ export default function FeaturesIndexPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-[#fafbfc]">
+      <section className="border-t border-border bg-[#f6f4ef]">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 className="text-2xl font-semibold tracking-tight text-brand-surface">
             Across every module

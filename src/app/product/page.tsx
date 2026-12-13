@@ -104,7 +104,7 @@ export default function ProductPage() {
       />
 
       {/* Fleet + people + billing grid */}
-      <section className="border-t border-border bg-[#fafbfc]">
+      <section className="border-t border-border bg-[#f6f4ef]">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-brand-surface">
             Built around how flight schools actually operate.
@@ -186,7 +186,7 @@ function ProductSection({
   return (
     <section
       className={`border-b border-border ${
-        dark ? "bg-brand-surface text-white" : "bg-white"
+        dark ? "bg-brand-surface text-[#f6f4ef]" : "bg-[#faf9f6]"
       }`}
     >
       <div
@@ -197,7 +197,7 @@ function ProductSection({
         <div className={reverse ? "lg:order-2" : ""}>
           <p
             className={`text-sm font-semibold ${
-              dark ? "text-sky-300" : "text-primary"
+              dark ? "text-[#a8a29e]" : "text-[#78716c]"
             }`}
           >
             {eyebrow}
@@ -226,7 +226,7 @@ function ProductSection({
               >
                 <Check
                   className={`mt-0.5 size-4 shrink-0 ${
-                    dark ? "text-sky-300" : "text-primary"
+                    dark ? "text-[#a8a29e]" : "text-[#78716c]"
                   }`}
                 />
                 {item}

@@ -36,7 +36,7 @@ export default async function ChangelogPage() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-[#faf9f6]">
         <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6">
           {entries.length === 0 ? (
             <p className="text-muted-foreground">Nothing here yet. Check back soon.</p>

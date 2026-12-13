@@ -86,7 +86,7 @@ export default async function AdLibraryPage() {
         </div>
       </section>
 
-      <section className="bg-white">
+      <section className="bg-[#faf9f6]">
         <div className="mx-auto max-w-5xl space-y-14 px-4 py-14 sm:px-6">
           {stats && (
             <p className="text-sm text-muted-foreground tabular-nums">

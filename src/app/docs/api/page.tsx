@@ -197,7 +197,7 @@ export AERSCHEDULER_KEY=ask_live_…`}
         </div>
 
         {/* ------------------------------------------------------------------ */}
-        <div className="border-t border-border bg-[#fafbfc]" id="reference">
+        <div className="border-t border-border bg-[#f6f4ef]" id="reference">
           <ApiDocsMobileNav />
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="lg:flex lg:gap-10">
@@ -286,7 +286,7 @@ export AERSCHEDULER_KEY=ask_live_…`}
         </div>
 
         {/* ------------------------------------------------------------------ */}
-        <div className="border-t border-border bg-[#fafbfc]">
+        <div className="border-t border-border bg-[#f6f4ef]">
           <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
             <h2 className="text-2xl font-semibold tracking-tight text-brand-surface">
               Time zones, and why bookings are strict about them
@@ -347,7 +347,7 @@ export AERSCHEDULER_KEY=ask_live_…`}
         </div>
 
         {/* ------------------------------------------------------------------ */}
-        <div className="border-t border-border bg-[#fafbfc]">
+        <div className="border-t border-border bg-[#f6f4ef]">
           <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
             <h2 className="text-2xl font-semibold tracking-tight text-brand-surface">Rate limits</h2>
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
@@ -435,7 +435,7 @@ export AERSCHEDULER_KEY=ask_live_…`}
         </div>
 
         {/* ------------------------------------------------------------------ */}
-        <div className="border-t border-border bg-[#fafbfc]">
+        <div className="border-t border-border bg-[#f6f4ef]">
           <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
             <h2 className="text-2xl font-semibold tracking-tight text-brand-surface">
               Common questions
