@@ -16960,6 +16960,95 @@
         ]
       }
     },
+    "/resources/expenses/summary": {
+      "get": {
+        "tags": [
+          "Resources"
+        ],
+        "summary": "Fleet expense and profitability summary",
+        "description": "Org-wide expense totals, cost-per-hour, fuel averages, pre-tax billed revenue, and net profit across all active fleet aircraft. Requires owner, admin, dispatcher, or technician.",
+        "responses": {
+          "200": {
+            "description": "Org-wide fleet expense and profitability summary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/FleetAircraftExpenseSummary"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid startDate or endDate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getFleetExpenseSummary",
+        "parameters": [
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Include expenses and flights on or after this ISO 8601 date."
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Include expenses and flights on or before this ISO 8601 date."
+          }
+        ]
+      }
+    },
     "/resources/{id}/fuel": {
       "post": {
         "tags": [
@@ -22458,6 +22547,22 @@
                     "type": "string",
                     "maxLength": 120
                   },
+                  "expiresAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time",
+                    "description": "Optional expiration date (ISO 8601 date or date-time) for time-limited papers, or null."
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 300,
+                    "description": "Optional short note about the paper (max 300 characters), or null."
+                  },
                   "fileNames": {
                     "type": "array",
                     "items": {
@@ -22482,8 +22587,8 @@
         "tags": [
           "Resources"
         ],
-        "summary": "Rename or recategorize a paper",
-        "description": "Changes label, visibility, or category. Does not replace the bytes. Requires owner, admin, dispatcher, or technician.",
+        "summary": "Rename, recategorize, or set expiry on a paper",
+        "description": "Changes label, visibility, category, expiry date, or notes. Does not replace the bytes. Requires owner, admin, dispatcher, or technician.",
         "responses": {
           "200": {
             "description": "The paper.",
@@ -22496,6 +22601,16 @@
                       "$ref": "#/components/schemas/ResourceFile"
                     }
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -22598,6 +22713,22 @@
                   "label": {
                     "type": "string",
                     "maxLength": 120
+                  },
+                  "expiresAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date-time",
+                    "description": "Expiration date (ISO 8601), or null to clear."
+                  },
+                  "notes": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 300,
+                    "description": "Short note (max 300 characters), or null to clear."
                   }
                 }
               }
@@ -22675,6 +22806,771 @@
               "type": "integer"
             },
             "description": "The paper id."
+          }
+        ]
+      }
+    },
+    "/resources/{id}/expenses": {
+      "get": {
+        "tags": [
+          "Resources"
+        ],
+        "summary": "List expenses on an aircraft",
+        "description": "Operating and ownership expenses recorded against one aircraft, newest first. Requires owner, admin, dispatcher, or technician.",
+        "responses": {
+          "200": {
+            "description": "The aircraft's expenses.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AircraftExpense"
+                      }
+                    },
+                    "pagination": {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "listAircraftExpenses",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The aircraft resource id."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fuel",
+                "hangar",
+                "insurance",
+                "maintenance",
+                "annual",
+                "tie_down",
+                "avionics",
+                "oil_supplies",
+                "financing",
+                "taxes_registration",
+                "other"
+              ]
+            },
+            "description": "Filter by expense category."
+          },
+          {
+            "name": "costType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "variable",
+                "fixed"
+              ]
+            },
+            "description": "Filter by cost classification (`variable` or `fixed`)."
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Include expenses incurred on or after this ISO 8601 date."
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Include expenses incurred on or before this ISO 8601 date."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Free-text search across vendor, description, and category."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1000
+            },
+            "description": "Rows to return, 1,1000. Defaults to 1000; a larger value is clamped rather than rejected."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            },
+            "description": "Rows to skip, for paging. Defaults to 0."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Field to order by before paging, as a dot path into the row , `total`, `user.firstName`. Omit to keep the endpoint's own order. Numbers and ISO timestamps order as numbers and instants, not as text, and empty values always sort last regardless of direction. Ordering happens before the page is cut, so it orders the whole collection rather than the page you are holding."
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "asc"
+            },
+            "description": "`asc` (default) or `desc`. Only meaningful with `sort`."
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Resources"
+        ],
+        "summary": "Record an expense on an aircraft",
+        "description": "Creates an aircraft expense and optionally mints S3 presigned POST URLs (`uploadUrls`) when `fileNames` are provided. `receiptFileUrls` in the body is refused. Requires owner, admin, dispatcher, or technician. Receipt uploads are turned off in the public demo.",
+        "responses": {
+          "201": {
+            "description": "The recorded expense, plus `uploadUrls` when `fileNames` were supplied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AircraftExpense"
+                    },
+                    "uploadUrls": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PresignedPost"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed, or receipt uploads are disabled in the public demo.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "createAircraftExpense",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The aircraft resource id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "The expense details.",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "fuel",
+                      "hangar",
+                      "insurance",
+                      "maintenance",
+                      "annual",
+                      "tie_down",
+                      "avionics",
+                      "oil_supplies",
+                      "financing",
+                      "taxes_registration",
+                      "other"
+                    ]
+                  },
+                  "costType": {
+                    "type": "string",
+                    "enum": [
+                      "variable",
+                      "fixed"
+                    ],
+                    "description": "Defaults to `fixed` for hangar, insurance, annual, tie_down, financing, taxes_registration; `variable` otherwise."
+                  },
+                  "amountCents": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000000,
+                    "description": "Amount in minor units (cents)."
+                  },
+                  "currency": {
+                    "type": "string",
+                    "maxLength": 10,
+                    "description": "Lowercase ISO currency code. Defaults to `usd`."
+                  },
+                  "incurredAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "When the expense was incurred (ISO 8601)."
+                  },
+                  "vendor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120,
+                    "description": "Vendor or FBO name."
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 500,
+                    "description": "Optional description or invoice note."
+                  },
+                  "hobbsAtExpense": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "description": "Hobbs reading at expense time, in tenths of an hour."
+                  },
+                  "tachAtExpense": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "description": "Tach reading at expense time, in tenths of an hour."
+                  },
+                  "gallons": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "description": "Fuel quantity in tenths of a gallon (e.g. 425 = 42.5 gal)."
+                  },
+                  "splitMode": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "equal_owners",
+                      "custom"
+                    ],
+                    "description": "Owner split mode: `none` (default), `equal_owners`, or `custom`."
+                  },
+                  "fileNames": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 5,
+                    "description": "Optional receipt file names (jpg, jpeg, png, heic, heif, pdf). The server mints S3 keys and returns `uploadUrls`."
+                  }
+                },
+                "required": [
+                  "category",
+                  "amountCents",
+                  "incurredAt"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/{id}/expenses/summary": {
+      "get": {
+        "tags": [
+          "Resources"
+        ],
+        "summary": "Get per-tail expense and profitability summary",
+        "description": "Computes total/fixed/variable expenses, category breakdown, hours flown, cost per flight hour, average fuel price per gallon, pre-tax billed revenue, net profit, and equal-owner share for one aircraft. Requires owner, admin, dispatcher, or technician.",
+        "responses": {
+          "200": {
+            "description": "Per-tail expense and profitability summary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AircraftExpenseSummary"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid aircraft id or date range.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "getAircraftExpenseSummary",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The aircraft resource id."
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Include expenses and flights on or after this ISO 8601 date."
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Include expenses and flights on or before this ISO 8601 date."
+          }
+        ]
+      }
+    },
+    "/resources/{id}/expenses/{expenseId}": {
+      "patch": {
+        "tags": [
+          "Resources"
+        ],
+        "summary": "Update an aircraft expense",
+        "description": "Updates one recorded expense and optionally appends presigned receipt uploads via `fileNames`. Requires owner, admin, dispatcher, or technician.",
+        "responses": {
+          "200": {
+            "description": "The updated expense, plus `uploadUrls` when `fileNames` were supplied.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AircraftExpense"
+                    },
+                    "uploadUrls": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PresignedPost"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "That expense is not on this aircraft.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "updateAircraftExpense",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The aircraft resource id."
+          },
+          {
+            "name": "expenseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The expense id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Fields to update.",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "fuel",
+                      "hangar",
+                      "insurance",
+                      "maintenance",
+                      "annual",
+                      "tie_down",
+                      "avionics",
+                      "oil_supplies",
+                      "financing",
+                      "taxes_registration",
+                      "other"
+                    ]
+                  },
+                  "costType": {
+                    "type": "string",
+                    "enum": [
+                      "variable",
+                      "fixed"
+                    ]
+                  },
+                  "amountCents": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100000000
+                  },
+                  "currency": {
+                    "type": "string",
+                    "maxLength": 10
+                  },
+                  "incurredAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "vendor": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 120
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "maxLength": 500
+                  },
+                  "hobbsAtExpense": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "tachAtExpense": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "gallons": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "splitMode": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "equal_owners",
+                      "custom"
+                    ]
+                  },
+                  "fileNames": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 5,
+                    "description": "Optional additional receipt file names to presign and append (max 5 total per expense)."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Resources"
+        ],
+        "summary": "Delete an aircraft expense",
+        "description": "Soft-deletes the expense and cleans up any attached S3 receipts. Requires owner, admin, dispatcher, or technician.",
+        "responses": {
+          "204": {
+            "description": "Success. No body."
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "That expense is not on this aircraft.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "deleteAircraftExpense",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The aircraft resource id."
+          },
+          {
+            "name": "expenseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The expense id."
           }
         ]
       }
@@ -25771,6 +26667,126 @@
               "default": "asc"
             },
             "description": "`asc` (default) or `desc`. Only meaningful with `sort`."
+          }
+        ]
+      }
+    },
+    "/maintenance/compliance/export": {
+      "get": {
+        "tags": [
+          "Maintenance"
+        ],
+        "summary": "Export compliance records binder",
+        "description": "Exports permanent 14 CFR 91.417 compliance records with AC 120-78B SHA-256 integrity digests as an RFC-4180 CSV attachment (`format=csv`, default) or structured JSON binder (`format=json`). Requires owner, admin, dispatcher, or technician.",
+        "responses": {
+          "200": {
+            "description": "Compliance binder as CSV (`format=csv`) or structured JSON (`format=json`).",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaintenanceComplianceExportBinder"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid format, resourceId, or date filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "exportComplianceRecords",
+        "parameters": [
+          {
+            "name": "resourceId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Restrict to one or more aircraft resource ids (comma-separated)."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Free-text filter over inspection/AD name, source ref, mechanic name, and method of compliance."
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Only records complied with on or after this date."
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Only records complied with on or before this date."
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "csv",
+                "json"
+              ]
+            },
+            "description": "Export format: `csv` (default) or `json`."
           }
         ]
       }
@@ -47749,6 +48765,34 @@
               "null"
             ]
           },
+          "expiresAt": {
+            "format": "date-time",
+            "description": "Optional expiration date for time-limited papers (insurance, registration, W&B, etc.).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "description": "Optional short note about the paper (max 300 characters).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiryStatus": {
+            "description": "Computed expiry status: `expired`, `expiring_soon` (within 30 days), `current`, or null when `expiresAt` is null.",
+            "enum": [
+              "expired",
+              "expiring_soon",
+              "current",
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "ownerVisible": {
             "type": "boolean",
             "description": "Shown to the aircraft's owners in their portal. Only ever true on a customer's aircraft (`use: shop`)."
@@ -47785,6 +48829,524 @@
           "hasFile": {
             "type": "boolean",
             "description": "True when a file was stored."
+          }
+        },
+        "additionalProperties": true
+      },
+      "AircraftExpense": {
+        "type": "object",
+        "description": "One operating or ownership expense recorded against an aircraft (fuel, hangar, insurance, maintenance, annual, avionics, financing, etc.).",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Unique identifier, stable for the life of the record."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the record was created."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the record last changed."
+          },
+          "deletedAt": {
+            "format": "date-time",
+            "description": "Soft-delete timestamp, null for active expenses.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resourceId": {
+            "type": "integer",
+            "description": "Aircraft resource id."
+          },
+          "category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "fuel",
+              "hangar",
+              "insurance",
+              "maintenance",
+              "annual",
+              "tie_down",
+              "avionics",
+              "oil_supplies",
+              "financing",
+              "taxes_registration",
+              "other"
+            ]
+          },
+          "costType": {
+            "type": "string",
+            "description": "Cost classification: `variable` or `fixed`.",
+            "enum": [
+              "variable",
+              "fixed"
+            ]
+          },
+          "amountCents": {
+            "type": "integer",
+            "description": "Expense amount in minor units (cents)."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Lowercase ISO currency code, default `usd`."
+          },
+          "incurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the expense was incurred."
+          },
+          "vendor": {
+            "description": "Vendor or FBO name (max 120 chars).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Optional description or invoice note (max 500 chars).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hobbsAtExpense": {
+            "description": "Hobbs reading at expense time, in tenths of an hour.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tachAtExpense": {
+            "description": "Tach reading at expense time, in tenths of an hour.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "gallons": {
+            "description": "Fuel quantity in tenths of a gallon (e.g. 425 = 42.5 gal).",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "splitMode": {
+            "type": "string",
+            "description": "Owner split mode: `none`, `equal_owners`, or `custom`.",
+            "enum": [
+              "none",
+              "equal_owners",
+              "custom"
+            ]
+          },
+          "receiptFileUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Signed GET URLs for attached receipt photos or PDFs."
+          },
+          "recordedBy": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Staff member who recorded the expense.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Organization user id."
+              },
+              "user": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "User id."
+                  },
+                  "name": {
+                    "description": "Full name.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "AircraftExpenseCategoryBreakdown": {
+        "type": "object",
+        "description": "Expense total and count for one category.",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Expense category.",
+            "enum": [
+              "fuel",
+              "hangar",
+              "insurance",
+              "maintenance",
+              "annual",
+              "tie_down",
+              "avionics",
+              "oil_supplies",
+              "financing",
+              "taxes_registration",
+              "other"
+            ]
+          },
+          "costType": {
+            "type": "string",
+            "description": "Cost classification: `variable` or `fixed`.",
+            "enum": [
+              "variable",
+              "fixed"
+            ]
+          },
+          "totalCents": {
+            "type": "integer",
+            "description": "Sum of expenses in this category, in cents."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Number of expenses in this category."
+          }
+        },
+        "additionalProperties": true
+      },
+      "AircraftExpenseSummary": {
+        "type": "object",
+        "description": "Per-tail operating cost-per-hour and profitability summary over an optional date window.",
+        "properties": {
+          "resourceId": {
+            "type": "integer",
+            "description": "Aircraft resource id."
+          },
+          "startDate": {
+            "format": "date-time",
+            "description": "Window start if filtered, else null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endDate": {
+            "format": "date-time",
+            "description": "Window end if filtered, else null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "totalExpensesCents": {
+            "type": "integer",
+            "description": "Total expenses in cents."
+          },
+          "fixedExpensesCents": {
+            "type": "integer",
+            "description": "Total fixed expenses in cents."
+          },
+          "variableExpensesCents": {
+            "type": "integer",
+            "description": "Total variable expenses in cents."
+          },
+          "expenseCount": {
+            "type": "integer",
+            "description": "Number of recorded expenses."
+          },
+          "byCategory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AircraftExpenseCategoryBreakdown"
+            },
+            "description": "Breakdown by expense category, sorted by total descending."
+          },
+          "hoursFlown": {
+            "type": "number",
+            "description": "Flight hours flown in the window (decimal hours)."
+          },
+          "costPerHourCents": {
+            "description": "Total expenses per flight hour in cents, or null when hoursFlown is 0.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "fixedPerHourCents": {
+            "description": "Fixed expenses per flight hour in cents, or null when hoursFlown is 0.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "variablePerHourCents": {
+            "description": "Variable expenses per flight hour in cents, or null when hoursFlown is 0.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "totalGallons": {
+            "type": "number",
+            "description": "Total fuel gallons recorded (decimal gallons)."
+          },
+          "avgFuelPricePerGallonCents": {
+            "description": "Weighted average fuel price per gallon in cents, or null when no fuel gallons recorded.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "revenueBilledCents": {
+            "type": "integer",
+            "description": "Pre-tax revenue billed for flights and work orders on this aircraft in the window, in cents."
+          },
+          "netProfitCents": {
+            "type": "integer",
+            "description": "revenueBilledCents minus totalExpensesCents, in cents."
+          },
+          "profitPerHourCents": {
+            "description": "Net profit per flight hour in cents, or null when hoursFlown is 0.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ownerCount": {
+            "type": "integer",
+            "description": "Number of recorded aircraft owners (ResourceOwner rows)."
+          },
+          "equalOwnerShareCents": {
+            "description": "Equal share of total expenses per owner in cents, or null when ownerCount is 0.",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      },
+      "FleetAircraftExpenseSummary": {
+        "type": "object",
+        "description": "Org-wide fleet expense and profitability summary across all active fleet aircraft.",
+        "properties": {
+          "startDate": {
+            "format": "date-time",
+            "description": "Window start if filtered, else null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endDate": {
+            "format": "date-time",
+            "description": "Window end if filtered, else null.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "totals": {
+            "type": "object",
+            "description": "Aggregated fleet totals across all active fleet aircraft.",
+            "properties": {
+              "totalExpensesCents": {
+                "type": "integer",
+                "description": "Total fleet expenses in cents."
+              },
+              "fixedExpensesCents": {
+                "type": "integer",
+                "description": "Total fleet fixed expenses in cents."
+              },
+              "variableExpensesCents": {
+                "type": "integer",
+                "description": "Total fleet variable expenses in cents."
+              },
+              "expenseCount": {
+                "type": "integer",
+                "description": "Total number of recorded expenses."
+              },
+              "byCategory": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AircraftExpenseCategoryBreakdown"
+                }
+              },
+              "hoursFlown": {
+                "type": "number",
+                "description": "Total fleet flight hours (decimal hours)."
+              },
+              "costPerHourCents": {
+                "description": "Fleet cost per flight hour in cents, or null when hoursFlown is 0.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "fixedPerHourCents": {
+                "description": "Fleet fixed cost per flight hour in cents, or null when hoursFlown is 0.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "variablePerHourCents": {
+                "description": "Fleet variable cost per flight hour in cents, or null when hoursFlown is 0.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "totalGallons": {
+                "type": "number",
+                "description": "Total fleet gallons recorded."
+              },
+              "avgFuelPricePerGallonCents": {
+                "description": "Fleet weighted average fuel price per gallon in cents.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "revenueBilledCents": {
+                "type": "integer",
+                "description": "Total fleet pre-tax billed revenue in cents."
+              },
+              "netProfitCents": {
+                "type": "integer",
+                "description": "Total fleet net profit in cents."
+              },
+              "profitPerHourCents": {
+                "description": "Fleet net profit per flight hour in cents, or null when hoursFlown is 0.",
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": true
+          },
+          "aircraft": {
+            "type": "array",
+            "description": "Per-tail breakdown for each active fleet aircraft.",
+            "items": {
+              "type": "object",
+              "description": "One aircraft's expense and profitability summary.",
+              "properties": {
+                "resourceId": {
+                  "type": "integer",
+                  "description": "Aircraft resource id."
+                },
+                "tailNumber": {
+                  "type": "string",
+                  "description": "Aircraft registration / tail number."
+                },
+                "make": {
+                  "type": "string",
+                  "description": "Aircraft manufacturer."
+                },
+                "model": {
+                  "type": "string",
+                  "description": "Aircraft model."
+                },
+                "totalExpensesCents": {
+                  "type": "integer",
+                  "description": "Total expenses in cents."
+                },
+                "fixedExpensesCents": {
+                  "type": "integer",
+                  "description": "Fixed expenses in cents."
+                },
+                "variableExpensesCents": {
+                  "type": "integer",
+                  "description": "Variable expenses in cents."
+                },
+                "expenseCount": {
+                  "type": "integer",
+                  "description": "Number of expenses."
+                },
+                "byCategory": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AircraftExpenseCategoryBreakdown"
+                  }
+                },
+                "hoursFlown": {
+                  "type": "number"
+                },
+                "costPerHourCents": {
+                  "description": "Cost per flight hour in cents.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "fixedPerHourCents": {
+                  "description": "Fixed cost per flight hour in cents.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "variablePerHourCents": {
+                  "description": "Variable cost per flight hour in cents.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "totalGallons": {
+                  "type": "number"
+                },
+                "avgFuelPricePerGallonCents": {
+                  "description": "Weighted average fuel price per gallon in cents.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "revenueBilledCents": {
+                  "type": "integer",
+                  "description": "Pre-tax billed revenue in cents."
+                },
+                "netProfitCents": {
+                  "type": "integer",
+                  "description": "Net profit in cents."
+                },
+                "profitPerHourCents": {
+                  "description": "Net profit per flight hour in cents.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "ownerCount": {
+                  "type": "integer",
+                  "description": "Number of recorded owners."
+                },
+                "equalOwnerShareCents": {
+                  "description": "Equal share per owner in cents.",
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": true
+            }
           }
         },
         "additionalProperties": true
@@ -49157,9 +50719,104 @@
               "type": "string"
             }
           },
+          "recordHash": {
+            "description": "SHA-256 hex digest over the canonical compliance fields (AC 120-78B tamper detection). Null for legacy rows created before integrity hashing shipped.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "integrityVerified": {
+            "description": "True when the recomputed SHA-256 digest matches `recordHash`, false if any canonical field drifted, or null for legacy unhashed records.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "reminderId": {
             "type": "integer",
-            "description": "The inspection (reminder) this record signed off. On list rows."
+            "description": "The inspection (reminder) this record signed off."
+          }
+        },
+        "additionalProperties": true
+      },
+      "MaintenanceComplianceExportBinder": {
+        "type": "object",
+        "description": "FAA AC 120-78B / 14 CFR 91.417 structured JSON compliance binder export.",
+        "properties": {
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "UTC timestamp when the binder was generated."
+          },
+          "organization": {
+            "type": "object",
+            "description": "Organization that owns the compliance records.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Organization id."
+              },
+              "name": {
+                "type": "string",
+                "description": "Organization name."
+              }
+            },
+            "additionalProperties": true
+          },
+          "aircraft": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Aircraft metadata when filtered to a single `resourceId`, otherwise null.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Resource id."
+              },
+              "tailNumber": {
+                "description": "Tail number or simulator name.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "make": {
+                "description": "Aircraft make.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "model": {
+                "description": "Aircraft model.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "standard": {
+            "type": "string",
+            "description": "Compliance standard identifier.",
+            "example": "FAA AC 120-78B / 14 CFR 91.417"
+          },
+          "recordCount": {
+            "type": "integer",
+            "description": "Total number of exported records."
+          },
+          "verifiedCount": {
+            "type": "integer",
+            "description": "Number of exported records whose SHA-256 digest verified."
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaintenanceComplianceRecord"
+            },
+            "description": "Exported compliance records with SHA-256 hashes and verification flags."
           }
         },
         "additionalProperties": true

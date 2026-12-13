@@ -28,6 +28,8 @@ export type CompetitorSlug =
   | "flight-circle"
   | "coflyt"
   | "aviatize"
+  | "aircraftmx"
+  | "wingbase"
   | "schedule-pointe"
   | "flightlogger"
   | "talon-systems"
@@ -1373,6 +1375,234 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     ],
   },
 
+  /* ---------------------------------------------------------------- */
+  /* AircraftMX                                                        */
+  /* Facts from aircraftmxapp.com, checked 2026-12-13:                 */
+  /* - $149/year per aircraft, 30-day free trial, sharing with         */
+  /*   co-owners/mechanics included.                                   */
+  /* - Features: maintenance/inspections, ADs/SBs, squawks, AI         */
+  /*   logbook transcription, ChatMX history Q&A, expense logging      */
+  /*   with receipt capture and CSV export, shared calendar.           */
+  /* - Not built for commercial renter billing, Stripe collection,     */
+  /*   checkout/currency gating, or QuickBooks Online sync.            */
+  /* ---------------------------------------------------------------- */
+  aircraftmx: {
+    slug: "aircraftmx",
+    name: "AircraftMX",
+    navLabel: "vs AircraftMX",
+    seoTitle: "AircraftMX Alternative With Scheduling, Billing & Expenses",
+    seoDescription: `Compare AerScheduler and AircraftMX for managing a personal aircraft, partnership, club or rental fleet: scheduling, expenses and cost per hour, wet or dry Hobbs billing, inspections, FAA ADs, AC 120-78B maintenance records, and an MCP server at $${PRICE_PER_AIRCRAFT}/mo per aircraft.`,
+    ogDescription:
+      "Maintenance tracking and expenses plus full renter scheduling, Hobbs invoicing, Stripe payments and QuickBooks Online sync.",
+    heroHeadline: "Maintenance and expenses, plus renter billing and full operations",
+    heroSubhead: `AircraftMX focuses on private-owner maintenance tracking, paper logbook transcription and expense logging at $149/year per tail. AerScheduler covers aircraft expenses, papers, inspections, squawks and FAA ADs, and adds online renter checkouts, wet or dry Hobbs invoicing, Stripe payments, QuickBooks Online sync and a hosted MCP server for $${PRICE_PER_AIRCRAFT}/mo per aircraft with ${TRIAL_DAYS} days free.`,
+    heroVisual: "app",
+    phoneTitle: "What AircraftMX publishes",
+    phoneTag: "$149/yr",
+    phoneLines: [
+      ["Price", "$149/year per aircraft (~$12.42/mo), sharing included"],
+      ["Free trial", "30 days, no credit card"],
+      ["Strengths", "AI logbook transcription, ChatMX Q&A, expenses, ADs"],
+      ["Renter billing & Stripe", "Not published"],
+    ],
+    intro: `AircraftMX is a sharp tool for an owner digitizing decades of paper logbooks and tracking personal maintenance expenses. Where partnerships, clubs and owners who rent out their airplane switch to AerScheduler is when flights need to turn into collected money and enforced rules: who is checked out on the tail, whether their medical is current, what they owe off the Hobbs meter, and whether the aircraft is grounded before they ever book it. You still track fuel, hangar, insurance and repair expenses alongside your true cost per flight hour, with ${TRIAL_DAYS} days free to try it.`,
+    angles: {
+      scheduling: {
+        title: "Scheduling that enforces\ncheckouts and currency",
+        body: "Approve co-owners or renters per aircraft, verify medicals and flight reviews before a booking saves, and block grounded tails automatically on web, iOS and Android.",
+        note: "AircraftMX offers a shared partnership calendar. AerScheduler adds per-tail renter checkouts, currency gates, multi-day rules and real-time dispatch.",
+      },
+      billing: {
+        title: "Operating expenses\nand flight billing in one place",
+        body: "Log fuel, hangar, insurance, annuals and repairs to see true cost per flight hour, and bill approved renters or partners straight off Hobbs or tach via Stripe and QuickBooks Online.",
+        note: "AircraftMX tracks owner expenses and exports CSV. AerScheduler tracks expenses AND collects flight invoices, prepaid balances and recurring dues automatically.",
+      },
+      maintenance: {
+        title: "AC 120-78B records,\nADs and shop work orders",
+        body: "Track inspections by tach, Hobbs or calendar month, monitor daily-updated FAA ADs, keep append-only compliance records with SHA-256 digests and one-click export, and collaborate with mechanics.",
+        note: "Both track inspections, squawks and ADs. AerScheduler adds SHA-256 tamper-evident compliance exports and full maintenance shop work orders.",
+      },
+    },
+    reasons: [
+      "You want to rent out your airplane or collect hourly charges from partners via Stripe, not just log expenses",
+      "You want per-aircraft renter checkouts, currency enforcement and automatic maintenance grounding",
+      "You want QuickBooks Online sync, split billing, and true per-aircraft profitability (revenue minus expenses)",
+      "You want a hosted MCP server so ChatGPT, Claude or Gemini can read and act on your entire aircraft account",
+    ],
+    rows: [
+      [
+        "Price",
+        PRICE_ROW_OURS,
+        "$149/year per aircraft, sharing included, 30-day free trial",
+        "Buying it",
+      ],
+      [
+        "Aircraft expenses & cost per hour",
+        "Log fuel, hangar, insurance, maintenance, annuals and receipts; live cost/hour and per-tail profitability",
+        "Receipt capture, auto-categorization, tax-deductible flags and CSV export",
+        "Money",
+      ],
+      [
+        "Renter billing & Stripe payments",
+        "Wet or dry Hobbs/tach invoicing, Stripe cards & ACH, prepaid accounts, split billing, overnight minimums",
+        "Not published",
+        "Money",
+      ],
+      [
+        "QuickBooks Online sync",
+        "Included on every plan",
+        "Not published",
+        "Money",
+      ],
+      [
+        "Scheduling & checkout rules",
+        "Self-booking on web/iOS/Android with renter checkouts, currency checks and auto-grounding",
+        "Shared visual reservation calendar with maintenance blocks",
+        "Running the day",
+      ],
+      [
+        "Aircraft papers & vault",
+        "Airworthiness cert, registration, POH, W&B, insurance, Form 337, logbook scans with expiry tracking",
+        "Digital logbook archive and document storage",
+        "Maintenance",
+      ],
+      [
+        "Inspections, ADs & compliance export",
+        "Tach/Hobbs/calendar countdowns, daily FAA AD library, SHA-256 compliance log & CSV/binder export",
+        "Timed inspections, ADs/SBs, AI paper logbook transcription and ChatMX assistant",
+        "Maintenance",
+      ],
+      [
+        "AI integration",
+        "Hosted OAuth 2.1 MCP server for ChatGPT, Claude, Gemini and Cursor on every plan",
+        "Built-in ChatMX maintenance history Q&A",
+        "Connecting",
+      ],
+    ],
+    disclaimer: disclaimerFor("AircraftMX"),
+    proofsTitle: "One system from personal plane to rental fleet",
+    proofs: [PROOF_CLOSE_OUT, PROOF_SPLIT, PROOF_MULTI_DAY],
+    notFitTitle: "When you should stay on AircraftMX",
+    notFit: [
+      "You own one airplane for personal flying only, never bill renters or partners by the hour, and want AI OCR transcription of decades of paper logbooks at $149/year",
+      "You primarily want built-in oil-consumption trend charts and paper-logbook search rather than a booking and billing platform",
+    ],
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Wingbase                                                          */
+  /* Facts from wingbase.io, checked 2026-12-13:                       */
+  /* - Solo: $24/mo ($240/yr).                                         */
+  /* - Partnership: $48/mo ($480/yr) per subscribing co-owner          */
+  /*   (2-6 co-owners).                                                */
+  /* - Fleet: $96/mo per tail ($960/yr).                               */
+  /* - 7-day free trial.                                               */
+  /* - Features: AI photo Hobbs/tach flight logging, maintenance       */
+  /*   countdowns, ADs, trip expenses, shared calendar, weather, docs. */
+  /* ---------------------------------------------------------------- */
+  wingbase: {
+    slug: "wingbase",
+    name: "Wingbase",
+    navLabel: "vs Wingbase",
+    seoTitle: "Wingbase Alternative for Aircraft Owners & Partnerships ($20/mo Flat)",
+    seoDescription: `Compare AerScheduler and Wingbase for managing a personal aircraft or partnership. Flat $${PRICE_PER_AIRCRAFT}/mo per aircraft with unlimited co-owners and renters (not per-owner seat fees), ${TRIAL_DAYS}-day free trial, expenses, Hobbs billing, inspections and FAA ADs.`,
+    ogDescription:
+      `Flat $${PRICE_PER_AIRCRAFT}/mo per aircraft with unlimited co-owners versus Wingbase's $24 Solo and $48/mo per co-owner partnership pricing.`,
+    heroHeadline: "$20 per aircraft with unlimited co-owners, not $48 per partner",
+    heroSubhead: `Wingbase charges $24/mo for a solo owner and $48/mo per subscribing co-owner on Partnership (or $96/mo per tail on Fleet) after a 7-day trial. AerScheduler is $${PRICE_PER_AIRCRAFT}/mo per aircraft flat with unlimited co-owners, renters, instructors and mechanics, full expense tracking, Hobbs invoicing, maintenance and FAA ADs, and a ${TRIAL_DAYS}-day free trial.`,
+    heroVisual: "price",
+    phoneTitle: "What Wingbase publishes",
+    phoneTag: "$48/partner",
+    phoneLines: [
+      ["Solo plan", "$24/mo ($240/yr) for 1 owner"],
+      ["Partnership plan", "$48/mo ($480/yr) per subscribing co-owner"],
+      ["Fleet plan", "$96/mo ($960/yr) per tail"],
+      ["Free trial", "7 days"],
+    ],
+    intro: `Wingbase is a sleek modern app for private aircraft owners and syndicates. The catch is the math once you share your airplane: at $48/month per subscribing co-owner, a three-partner Cessna runs $144/month, and a fleet jumps to $96/month per tail. AerScheduler keeps the price at $${PRICE_PER_AIRCRAFT}/month per aircraft with unlimited co-owners, renters and mechanics included, adds full wet/dry Hobbs billing, Stripe payments, QuickBooks Online sync, expenses and cost-per-hour tracking, and gives you ${TRIAL_DAYS} days free to test it with your partners.`,
+    angles: {
+      scheduling: {
+        title: "Unlimited co-owners\non one live schedule",
+        body: "Invite every partner, spouse, instructor or approved renter at no per-seat cost. Bookings enforce checkouts, currency, and automatic grounding when maintenance is due.",
+        note: "Wingbase Partnership charges $48/mo per subscribing co-owner. AerScheduler includes unlimited co-owners and renters in the $20/mo aircraft price.",
+      },
+      billing: {
+        title: "Track expenses and collect\nflight hours automatically",
+        body: "Log fuel, hangar, insurance and annuals to see true cost per flight hour and equal partner shares, and draft Hobbs or tach invoices collected via Stripe and synced to QuickBooks Online.",
+        note: "Wingbase tracks shared trip expenses for reconciliation. AerScheduler tracks operating expenses AND collects flight invoices, prepaid balances and recurring club dues automatically.",
+      },
+      maintenance: {
+        title: "Inspections, papers\nand daily FAA ADs",
+        body: "Track annuals, 100-hours, pitot-static, transponder and ELT by tach, Hobbs or calendar month, store registration, POH, W&B and insurance with expiry tracking, and export SHA-256 signed compliance logs.",
+        note: "Both cover inspections, ADs and aircraft documents; AerScheduler adds tamper-evident AC 120-78B compliance exports and maintenance shop work orders.",
+      },
+    },
+    reasons: [
+      "You share an airplane with 2 to 6 partners and want $20/mo total instead of $48/mo per subscribing co-owner",
+      "You want a 90-day free trial instead of 7 days to test scheduling, expenses and billing with your group",
+      "You want automated Stripe collection for hourly flight time, monthly fixed shares, or approved renters",
+      "You want QuickBooks Online sync, native iOS and Android apps, and a hosted MCP server for AI assistants",
+    ],
+    rows: [
+      [
+        "1 solo aircraft",
+        `$${PRICE_PER_AIRCRAFT}/mo flat, ${TRIAL_DAYS}-day free trial`,
+        "$24/mo ($240/yr), 7-day free trial",
+        "Buying it",
+      ],
+      [
+        "1 aircraft with 4 co-owners",
+        `$${PRICE_PER_AIRCRAFT}/mo total (unlimited co-owners included)`,
+        "$48/mo per subscribing co-owner ($192/mo if all 4 subscribe)",
+        "Buying it",
+      ],
+      [
+        "Fleet / multi-aircraft",
+        `$${PRICE_PER_AIRCRAFT}/mo per tail`,
+        "$96/mo per tail on Fleet",
+        "Buying it",
+      ],
+      [
+        "Expenses & shared ownership costs",
+        "Log fuel, hangar, insurance, repairs and receipts; live cost/hour, partner share preview and per-tail P&L",
+        "Trip expenses (fuel, oil, ramp fees) and shared cost tracking for co-owners",
+        "Money",
+      ],
+      [
+        "Automated billing & Stripe payments",
+        "Wet or dry Hobbs/tach invoicing, Stripe cards & ACH, monthly dues, prepaid accounts, QuickBooks Online sync",
+        "Not published",
+        "Money",
+      ],
+      [
+        "Scheduling & calendar sync",
+        "Live visual board on web/iOS/Android, checkout & currency gates, Google Calendar sync",
+        "Reservation calendar with Google Calendar and iCloud sync",
+        "Running the day",
+      ],
+      [
+        "Maintenance, ADs & aircraft papers",
+        "Inspection countdowns, auto-grounding, daily FAA ADs, SHA-256 compliance export, papers with expiry tracking",
+        "Annual/100-hr/ELT/transponder countdowns, ADs, insurance reminders and document storage",
+        "Maintenance",
+      ],
+      [
+        "Meter & flight logging",
+        "Ramp-in Hobbs/tach capture, built-in personal Flight Log, 56-column ForeFlight CSV import/export, MCP logging",
+        "Mobile camera AI photo reading of Hobbs/tach meters and ForeFlight import",
+        "Connecting",
+      ],
+    ],
+    disclaimer: disclaimerFor("Wingbase"),
+    proofsTitle: "Built for one owner, a 4-way partnership, or a 20-plane fleet",
+    proofs: [PROOF_CLOSE_OUT, PROOF_SPLIT, PROOF_MULTI_DAY],
+    notFitTitle: "When you should stay on Wingbase",
+    notFit: [
+      "You fly solo and specifically love Wingbase's camera-based AI Hobbs/tach photo reader for drafting personal flights",
+      "You want built-in iCloud calendar sync and NOAA PIREP briefings inside the same solo-owner app and do not need Stripe invoicing or renter management",
+    ],
+  },
+
   "foreflight-logbook": {
     slug: "foreflight-logbook",
     kind: "logbook",
@@ -1918,6 +2148,34 @@ export const COMPETITOR_FAQS: Record<
     {
       q: "Does AerScheduler work for a single aircraft owner as well as a flight school?",
       a: `Yes. You can start with one airplane for $${PRICE_PER_AIRCRAFT}/month using the "I own an airplane" onboarding flow, or scale to a multi-aircraft school, club or maintenance shop on the same platform.`,
+    },
+  ],
+  aircraftmx: [
+    {
+      q: "How does AerScheduler compare to AircraftMX for tracking aircraft expenses?",
+      a: "Both track fuel, hangar, insurance, maintenance and repair expenses with receipt attachments. AerScheduler also calculates live cost per flight hour and ties directly into Hobbs/tach invoicing, Stripe payment collection, and QuickBooks Online sync if you rent out your aircraft or bill co-owners.",
+    },
+    {
+      q: "Can AerScheduler manage a single privately owned airplane like AircraftMX?",
+      a: `Yes. Choose "I own an airplane" at signup to skip flight-school menus and manage scheduling, expenses, aircraft papers, inspections, squawks and FAA ADs for $${PRICE_PER_AIRCRAFT}/month with unlimited co-owners, mechanics or renters included.`,
+    },
+    {
+      q: "Does AerScheduler support FAA AC 120-78B maintenance recordkeeping?",
+      a: "Yes. Signed compliance records in AerScheduler are append-only, store the mechanic's certificate type and number, compute a SHA-256 tamper-evident integrity digest, and export cleanly to CSV or a printable 14 CFR §91.417 maintenance binder.",
+    },
+  ],
+  wingbase: [
+    {
+      q: "How much does AerScheduler cost compared to Wingbase for a partnership?",
+      a: `AerScheduler is $${PRICE_PER_AIRCRAFT}/month per aircraft total with unlimited co-owners, renters and mechanics included. Wingbase publishes $24/month for a solo owner, $48/month per subscribing co-owner on its Partnership plan, and $96/month per tail on Fleet.`,
+    },
+    {
+      q: "Does AerScheduler track shared aircraft expenses like Wingbase?",
+      a: "Yes. Log fuel, hangar rent, insurance, maintenance, annuals and tie-down receipts per aircraft, view fixed vs. variable cost per flight hour and equal partner shares, and optionally collect payments automatically through Stripe.",
+    },
+    {
+      q: "How long is AerScheduler's free trial compared to Wingbase?",
+      a: `AerScheduler gives you a ${TRIAL_DAYS}-day free trial with no credit card required, compared to Wingbase's 7-day free trial.`,
     },
   ],
   "foreflight-logbook": [

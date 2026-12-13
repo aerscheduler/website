@@ -60,15 +60,24 @@ it off on the 12th, put the 3rd in **Completed on**. The next annual is measured
 you type, not from when you typed it.
 </Callout>
 
-## Keeping a compliance record
+## Keeping a compliance record (FAA AC 120-78B)
 
 <Callout type="important">
-A compliance record here is a tracking record. It does not replace the maintenance record
-entry required by 14 CFR 43.9 and 43.11. Make your logbook entry as usual.
+Signed compliance records are append-only, record the mechanic's certificate type and
+number, and store a tamper-evident SHA-256 digest aligned with FAA AC 120-78B principles
+for Part 91 electronic maintenance records (14 CFR 91.417). Export a copy anytime from
+**Compliance log** to keep an independent backup or present records to an FAA inspector.
+Part 121, 135, 141, and 145 certificate holders must follow their own FSDO-accepted
+recordkeeping procedures.
 </Callout>
 
 Under the notes there is a **Keep a compliance record** switch. Turn it on and the sign-off
-also writes a permanent entry: what was done, both meter readings, and who certified it.
+also writes a permanent entry: what was done, both meter readings, who certified it, and
+a SHA-256 integrity hash verified whenever the record is viewed or exported.
+
+Use **Export CSV** or **Print 91.417 Binder** on the Compliance log (or on an individual
+aircraft's Maintenance tab) to produce a clean, inspector-ready maintenance logbook export
+with verification badges.
 
 It is already on for an inspection marked as an Airworthiness Directive, because for those
 the record is the point of signing off at all. For an oil change, leave it off; nothing

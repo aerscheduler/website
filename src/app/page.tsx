@@ -94,7 +94,7 @@ const AUDIENCE_SCRIPT = `try{var f=new URLSearchParams(location.search).get("for
 const SUBHEADS: { v: string; text: string }[] = [
   {
     v: "default",
-    text: `Scheduling, billing, training records, maintenance tracking and shop work orders in one system, with iOS and Android apps. $${PRICE_PER_AIRCRAFT} per aircraft, with every instructor, student and renter included.`,
+    text: `Scheduling, billing, aircraft expenses, training records, maintenance tracking and shop work orders in one system, with iOS and Android apps and a built-in MCP server for ChatGPT, Claude and Gemini. $${PRICE_PER_AIRCRAFT} per aircraft, with unlimited users included.`,
   },
   {
     v: "shop",

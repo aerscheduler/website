@@ -1281,6 +1281,25 @@ export const DOC_SECTIONS: DocSection[] = [
         seoQuery: "AerScheduler QuickBooks Online integration for flight schools",
       },
       {
+        slug: "track-aircraft-expenses",
+        title: "Track aircraft expenses, cost per hour and profitability",
+        description:
+          "Record fuel, hangar rent, insurance, annuals, repairs and receipts per tail to see fixed vs. variable cost per flight hour, equal partner shares, and per-aircraft net profit.",
+        kind: "task",
+        audience: ["Owners", "Admins", "Dispatchers", "Technicians"],
+        seoQuery: "track aircraft operating expenses cost per flight hour profitability",
+        faqs: [
+          {
+            q: "Can I see what my airplane actually costs per flight hour?",
+            a: "Yes. Open Aircraft, choose the tail, and open Expenses. AerScheduler totals fixed and variable expenses for your date range and divides by hours flown to show total, fixed and variable cost per hour.",
+          },
+          {
+            q: "Can students or renters see my aircraft expenses?",
+            a: "No. Aircraft expenses and profitability are only visible to owners, admins, dispatchers and technicians.",
+          },
+        ],
+      },
+      {
         slug: "billing-troubleshooting",
         title: "Billing troubleshooting and FAQ",
         description:

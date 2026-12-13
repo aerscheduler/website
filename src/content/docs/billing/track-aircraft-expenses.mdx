@@ -1,0 +1,53 @@
+<Summary>
+Open any aircraft, then <Where app="web">Expenses</Where>. Record fuel, hangar rent,
+insurance, annuals, repairs and receipts to see true cost per flight hour, equal partner
+shares, and per-aircraft net profit alongside your billed Hobbs revenue.
+</Summary>
+
+<Roles>Owners, Admins, Dispatchers, Technicians</Roles>
+
+## Log an aircraft expense
+
+<Steps>
+  <Step n={1} title="Open the aircraft">
+    <Where app="web">Aircraft</Where>, then the tail, then <Where app="web">Expenses</Where>
+    in the left rail. On the phone, open the aircraft from <Where app="mobile">Resources</Where>
+    and scroll to **Expenses**.
+  </Step>
+  <Step n={2} title="Click Add expense">
+    Choose the category (Fuel, Hangar, Insurance, Maintenance, Annual, Tie-down, Avionics,
+    Oil &amp; supplies, Financing, Taxes &amp; registration, or Other). Fixed vs. variable
+    defaults automatically from the category and can be overridden when needed.
+  </Step>
+  <Step n={3} title="Enter amount, date, and optional details">
+    Add the total amount, date incurred, vendor, description, optional Hobbs or tach reading,
+    gallons (for fuel receipts, which computes average price per gallon), and an optional
+    photo or PDF of the receipt.
+  </Step>
+</Steps>
+
+## Fixed vs. variable costs and true cost per hour
+
+AerScheduler groups every expense into **Fixed** (hangar, insurance, annual, tie-down,
+financing, taxes &amp; registration) and **Variable** (fuel, maintenance, avionics,
+oil &amp; supplies, other) and pairs the total with the flight hours logged on that tail
+in the selected date range:
+
+- **Cost per flight hour:** total expenses divided by hours flown in the window, with
+  separate fixed-per-hour and variable-per-hour figures.
+- **Average fuel price:** calculated automatically whenever you enter gallons on fuel
+  receipts.
+- **Equal partner share:** when co-owners are listed on the tail, the summary shows each
+  owner's equal share of total expenses in the period.
+- **Per-tail profitability:** for schools, clubs and rental operators, billed flight
+  revenue on the tail is compared against expenses to show net profit and profit per hour.
+
+## Who can view and record expenses
+
+Owners, admins, dispatchers and technicians can record and review expenses on fleet
+aircraft. Students and renters cannot see an aircraft's operating costs or profitability.
+
+<Callout type="note">
+Expenses track what the aircraft costs to own and operate. Billing a student or renter for
+a flight still happens through Invoices or the Account Ledger.
+</Callout>
