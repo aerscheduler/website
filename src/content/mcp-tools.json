@@ -61,6 +61,26 @@
       "audience": "Everyone"
     },
     {
+      "name": "rampOut",
+      "group": "The schedule",
+      "audience": "Members once aircraft exist"
+    },
+    {
+      "name": "rampIn",
+      "group": "The schedule",
+      "audience": "Members once aircraft exist"
+    },
+    {
+      "name": "confirmReview",
+      "group": "The schedule",
+      "audience": "Members once aircraft exist"
+    },
+    {
+      "name": "listMyOpenSlots",
+      "group": "The schedule",
+      "audience": "Students, renters, and non-staff instructors"
+    },
+    {
       "name": "getResourceAvailability",
       "group": "The schedule",
       "audience": "Everyone"
@@ -68,7 +88,7 @@
     {
       "name": "getMyAvailability",
       "group": "The schedule",
-      "audience": "Everyone"
+      "audience": "Students and renters"
     },
     {
       "name": "listAircraft",
@@ -78,27 +98,27 @@
     {
       "name": "listInvoicesForMember",
       "group": "My account",
-      "audience": "Everyone"
+      "audience": "Non-staff members"
     },
     {
       "name": "getMyMembership",
       "group": "My account",
-      "audience": "Everyone"
+      "audience": "Students and renters"
     },
     {
       "name": "listCurrencies",
       "group": "My account",
-      "audience": "Everyone"
+      "audience": "Non-staff members"
     },
     {
       "name": "listEnrollments",
       "group": "My account",
-      "audience": "Everyone"
+      "audience": "Students and non-staff instructors"
     },
     {
       "name": "getEnrollmentProgress",
       "group": "Training",
-      "audience": "Everyone"
+      "audience": "Students and non-staff instructors"
     },
     {
       "name": "listCandidateLessons",
@@ -116,9 +136,14 @@
       "audience": "Instructors and admins"
     },
     {
+      "name": "signFlightLogEntry",
+      "group": "Flight log",
+      "audience": "Instructors"
+    },
+    {
       "name": "createSquawk",
       "group": "Maintenance",
-      "audience": "Everyone"
+      "audience": "Members once aircraft exist"
     },
     {
       "name": "listSquawks",
@@ -138,7 +163,7 @@
     {
       "name": "setResourceGrounding",
       "group": "Maintenance",
-      "audience": "Admins and technicians"
+      "audience": "Admins and technicians once aircraft exist"
     },
     {
       "name": "listWorkOrders",
@@ -149,6 +174,11 @@
       "name": "createWorkOrder",
       "group": "Maintenance",
       "audience": "Owners, admins and technicians"
+    },
+    {
+      "name": "createAircraftExpense",
+      "group": "Running the organization",
+      "audience": "Owners, admins, dispatchers, and technicians"
     },
     {
       "name": "listMyAircraft",
@@ -236,6 +266,16 @@
       "name": "call_operation",
       "title": "Call an AerScheduler operation",
       "description": "Call any AerScheduler API operation you are allowed to use, by operationId. Put path and query parameters in `arguments` by name, and the request body in `arguments.body`, exactly as describe_operation lists them. Say what you are about to change before calling anything that is not a read."
+    },
+    {
+      "name": "upload_file",
+      "title": "Upload a file to an AerScheduler presigned S3 URL",
+      "description": "Completes a file upload (aircraft paper, expense receipt, medical PDF, squawk photo, work-order or invoice attachment) by POSTing base64-encoded bytes to a presigned S3 POST `{ url, fields }` returned by an AerScheduler endpoint. Only accepts AerScheduler's own S3 bucket URLs (max 15 MB)."
+    },
+    {
+      "name": "switch_organization",
+      "title": "Switch active organization",
+      "description": "Switches this OAuth MCP connection to another organization the signed-in user belongs to (pass an `organizationId` from `listOrganizations`), or pass `null` to switch to Personal Pilot mode (flight logbook and FAA Part 61 goals only). Not available for single-org API keys."
     }
   ]
 }

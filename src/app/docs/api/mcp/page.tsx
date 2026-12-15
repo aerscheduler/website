@@ -21,11 +21,13 @@ import { MCP_GENERIC_TOOLS, MCP_TOOL_COUNT, getMcpToolGroups } from "@/lib/mcp-t
 
 const MCP_URL = `${API_BASE_URL}/mcp`;
 
-/** Plain words for the server's three general tools. A new or renamed one fails the build here. */
+/** Plain words for the server's general tools. A new or renamed one fails the build here. */
 const GENERIC_TOOL_WORDS: Record<string, string> = {
   find_operations: "search the operations you may use, by keyword or area.",
   describe_operation: "the description and input schema of one operation.",
   call_operation: "call any of them by operationId.",
+  upload_file: "upload a file (receipt, aircraft paper, medical, or photo) to a presigned AerScheduler S3 URL.",
+  switch_organization: "switch an OAuth connection to another organization you belong to, or to personal pilot mode, without reconnecting.",
 };
 for (const g of MCP_GENERIC_TOOLS) {
   if (!GENERIC_TOOL_WORDS[g.name]) throw new Error(`[mcp docs] no words for the general tool ${g.name}`);
