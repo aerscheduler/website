@@ -45,10 +45,14 @@ happened, so it can look as if the block was never real.
 "Jamie Smith is grounded." or "Jamie Smith is grounded for unpaid invoices. Paying them lifts
 it."
 
-The refusal always names the person. Two flavors:
+The refusal always names the person. Three flavors:
 
 - **Grounded for unpaid invoices**, which AerScheduler applies by itself. It says so, because
   paying the invoices lifts it with no admin involved.
+- **Grounded for an incomplete flight** (`"You have an incomplete flight awaiting close-out."`),
+  which AerScheduler applies automatically when your school turns on
+  [automatic grounding for incomplete flights](/docs/scheduling/auto-ground-incomplete-flights).
+  Finishing the pending close-out or sign-off lifts it automatically.
 - **Grounded by an admin**, where the reason is deliberately not quoted back. It may be
   personal, and the person reading the message is often not the person who is grounded.
 

@@ -59,6 +59,10 @@ Worth knowing:
 
 - **Cancelled bookings are excluded from Utilization and Flight log entirely.** They held the aircraft, so people
   expect them in the booked figure and do not find them. They have their own report, which is the third one here.
+- On **Flight log**, the **Billing status** column separates every flight into eight states (`Paid`, `Unpaid`,
+  `Not Invoiced`, `Awaiting Sign-Off`, `Voided / Canceled`, `Zero-Charge / Incomplete`, `No Charge`, and
+  `Not Closed Out`) so **Flown, not invoiced** isolates real unbilled revenue. See
+  [Complete zero-charge flights and read flight billing statuses](/docs/billing/zero-charge-closeout).
 - On **Utilization**, Efficiency is flown divided by booked. It reads low on overnight trips even when the aircraft
   was earning hard, because an overnight booking holds the resource for the whole trip. Group by Overnight to read
   the two populations apart, and compare Billed rather than Flown on trips, because an overnight minimum is charged

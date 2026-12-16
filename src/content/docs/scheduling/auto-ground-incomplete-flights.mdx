@@ -1,0 +1,122 @@
+<Summary>
+Turn on **Ground students and renters for incomplete flights** under
+<Where app="web">Settings → Booking preferences</Where> (or **Ground for incomplete flights** under
+<Where app="mobile">Organization Settings → Scheduling</Where> in the mobile app) to automatically
+block students and renters from booking another aircraft while they have an unclosed or unsigned
+flight. The restriction lifts automatically once the flight is signed off, completed with no charge,
+or canceled. Instructors and manual groundings are never affected.
+</Summary>
+
+<Roles>Owners, Admins</Roles>
+
+## Turn on automatic grounding for incomplete flights
+
+The setting is **off** by default. Only owners and admins can change it.
+
+<Steps>
+<Step n={1} title="Open Booking preferences">
+On the web console, go to <Where app="web">Settings → Booking preferences</Where>. On the mobile
+app, open <Where app="mobile">Organization Settings → Scheduling</Where>.
+</Step>
+
+<Step n={2} title="Switch on incomplete-flight grounding">
+On the web console, turn on **Ground students and renters for incomplete flights**. On the mobile
+app, turn on **Ground for incomplete flights**. The preference saves immediately.
+</Step>
+
+<Step n={3} title="AerScheduler checks existing flights right away">
+The moment you turn the switch on, AerScheduler sweeps your organization and grounds any student or
+renter who already has an incomplete flight. A background sweep also runs periodically, and
+AerScheduler checks again live whenever a member tries to book an aircraft or claim an open slot.
+</Step>
+</Steps>
+
+## What counts as an incomplete flight
+
+AerScheduler treats a reservation as incomplete in two situations:
+
+1. **Started, past scheduled end, and not ramped in.** The flight left the ramp (or a ground or
+   room lesson started) and its scheduled end time has passed, but nobody has recorded the return
+   readings or briefing time yet.
+2. **Closed out and awaiting sign-off.** The flight has been ramped in (or the briefing time has
+   been recorded), and one or more required crew sign-offs are still missing.
+
+Three kinds of bookings never trigger automatic grounding:
+
+- **Canceled bookings.**
+- **Maintenance and Other bookings.**
+- **Bookings already signed off or administratively completed** with **Complete (no charge)**.
+
+A booking that was never started (for example, a no-show that nobody ramped out) does not trigger
+grounding until someone actually starts it.
+
+## Who is affected, and what is blocked
+
+| | |
+|---|---|
+| Affected roles | Students and renters seated on the incomplete reservation |
+| Never affected | Instructors (even on a dual flight awaiting sign-off) |
+| Blocked | Aircraft bookings, whether self-booked or booked by staff |
+| Not blocked | Ground school, simulators, classrooms, and bookings with no resource |
+
+When a grounded student or renter tries to book an aircraft, the form refuses the booking and shows
+the exact reason: `"You have an incomplete flight awaiting close-out."` On the web console, the
+banner includes an **Open my schedule** link so the pilot can jump straight to their pending
+close-out.
+
+## Manual and unpaid-invoice groundings are preserved
+
+Automatic grounding never overwrites or accidentally removes another restriction:
+
+- **Already grounded manually or for unpaid invoices.** AerScheduler leaves the member's existing
+  grounding and reason untouched. It only writes the incomplete-flight reason when the member is
+  currently ungrounded.
+- **Releasing the restriction.** Automatic ungrounding only clears the exact incomplete-flight
+  reason. A grounding typed by an owner, admin, or dispatcher stays in place until staff lift it by
+  hand.
+- **Unpaid-invoice re-check.** Whenever AerScheduler lifts an incomplete-flight grounding, it
+  immediately re-checks your school's **Ground members with unpaid invoices** threshold. If the
+  member still meets that threshold, their account switches straight to unpaid-invoice grounding
+  instead of becoming bookable.
+
+<Callout type="note">
+If you also use [Ground members with unpaid invoices](/docs/billing/chase-unpaid-invoices), both
+rules work together safely without clearing each other's restrictions.
+</Callout>
+
+## How the restriction clears
+
+The grounding clears on its own as soon as the member has **no** remaining incomplete flights. Any
+of these actions reconciles the member's status immediately:
+
+- **Every required pilot signs off** the flight with their PIN (or one-tap sign-off if PINs are
+  turned off).
+- **Staff complete a zero-charge or scrubbed flight** using **Complete (no charge)** without
+  waiting for pilot sign-offs. See
+  [Complete zero-charge flights and read flight billing statuses](/docs/billing/zero-charge-closeout).
+- **The incomplete reservation is canceled** (when still eligible to cancel).
+- **An owner or admin turns the setting off.** Turning the switch off releases every member who was
+  grounded for an incomplete flight right away, while leaving manual groundings alone and
+  re-checking unpaid-invoice thresholds.
+
+<Callout type="tip">
+If a student has two incomplete flights, finishing one leaves them grounded until the second one is
+also signed off, completed with no charge, or canceled.
+</Callout>
+
+## Related
+
+<CardGrid>
+<DocCard href="/docs/billing/zero-charge-closeout" title="Complete zero-charge flights">
+Close out scrubbed or $0 flights with Complete (no charge) and lift incomplete-flight grounding.
+</DocCard>
+<DocCard href="/docs/scheduling/booking-rules-and-settings" title="Booking rules and settings">
+Every school-wide toggle under Settings → Booking preferences.
+</DocCard>
+<DocCard href="/docs/getting-started/ground-archive-or-remove-a-member" title="Ground, archive or remove a member">
+Manual grounding, archiving, and how grounding differs from removing someone.
+</DocCard>
+<DocCard href="/docs/billing/chase-unpaid-invoices" title="Chase an unpaid invoice">
+Automatic grounding when a member reaches your unpaid-invoice threshold.
+</DocCard>
+</CardGrid>

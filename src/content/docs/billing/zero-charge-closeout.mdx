@@ -1,0 +1,147 @@
+<Summary>
+When a flight is scrubbed or carries strictly $0 in billable charges, an owner, admin, or
+dispatcher can click **Complete (no charge)** on the reservation (web console or mobile app) to
+close it out without waiting for pilot PIN sign-offs or raising an invoice. In
+<Where app="web">Reports → Flight log</Where>, the **Billing status** column separates every flight
+into one of eight clear states so **Flown, not invoiced** only surfaces real unbilled revenue.
+</Summary>
+
+<Roles>Owners, Admins, Dispatchers</Roles>
+
+## When to use Complete (no charge)
+
+An aircraft ramped out for a flight that never departed (weather scrub, maintenance issue, or ramp
+return) cannot be canceled once it has left the ramp. Previously, staff had to chase every pilot on
+the booking for a PIN sign-off just to get a $0 booking off the queue.
+
+**Complete (no charge)** lets owners, admins, and dispatchers finish that close-out administratively
+with an optional reason. No Stripe invoice and no account ledger charge are created.
+
+A reservation qualifies for **Complete (no charge)** when all of the following are true:
+
+- It is **not canceled**, **not a Maintenance booking**, and **not already completed** or signed
+  off.
+- It has **already been closed out** (ramped in with meter readings, or briefing recorded on a
+  ground or room booking).
+- It has **no live invoice or ledger charge** against it.
+- Its **billable charges are strictly $0**:
+  - matching Hobbs and tach out/in readings with zero billable instruction time,
+  - a ground lesson or room booking with zero briefing time (or no billable instruction),
+  - every payer on the booking waived, or
+  - all calculated charges equal $0 (for example, $0 rates or $0 overrides).
+
+<Callout type="warning">
+If a flight has any positive billable time or charge, **Complete (no charge)** is refused. To write
+off a real flight, waive the payers or override the rates to $0 first, or complete normal close-out
+and adjust or void the invoice afterwards.
+</Callout>
+
+## Complete a zero-charge flight
+
+### On the web console
+
+<Steps>
+<Step n={1} title="Ramp in or record zero times first">
+Open the reservation on <Where app="web">Schedule</Where>. If the aircraft is still ramped out,
+click **Ramp in** and enter the matching Hobbs and tach readings (and 0 instruction time if
+applicable). For a ground or room booking, record 0 instruction time under **Review times**.
+</Step>
+
+<Step n={2} title="Click Complete (no charge)">
+In the Close-out section, click **Complete (no charge)**. The button appears for owners, admins,
+and dispatchers once the reservation is closed out with zero billable charges and waiting on
+sign-offs.
+</Step>
+
+<Step n={3} title="Add an optional reason and confirm">
+In the confirmation dialog, enter an optional note under **Reason (optional)** (for example,
+`"weather scrub"` or `"magneto check failed before takeoff"`), then click **Complete (no charge)**.
+</Step>
+</Steps>
+
+### On the mobile app
+
+<Steps>
+<Step n={1} title="Open the reservation">
+Open the closed-out zero-charge booking from the schedule or reservations list, or open the
+**Complete Reservation** sheet.
+</Step>
+
+<Step n={2} title="Tap Complete (no charge)">
+Tap **Complete (no charge)**, add an optional note if helpful, and confirm.
+</Step>
+</Steps>
+
+### What happens after you confirm
+
+- The Close-out section switches to a read-only **Completed (no charge)** state showing your name,
+  the completion timestamp, and any note you entered.
+- The administrative completion is recorded in the reservation activity timeline and the
+  organization audit log.
+- **No Stripe invoice and no ledger charge** are created.
+- If your school uses
+  [automatic grounding for incomplete flights](/docs/scheduling/auto-ground-incomplete-flights), any
+  incomplete-flight grounding on the students or renters on that booking clears immediately (unless
+  they still have another incomplete flight).
+
+## Read the Billing status column in Flight log
+
+<Where app="web">Reports → Flight log</Where> includes a **Billing status** column (and matching
+**Billing status** filter) that classifies every flight into one of eight states:
+
+| Billing status | What it means |
+|---|---|
+| **Paid** | Signed off, and every live flight invoice (or prepaid package invoice) is paid, or a live account ledger charge stands against it. |
+| **Unpaid** | Signed off, with at least one live flight invoice (or prepaid package invoice) still awaiting payment. |
+| **Not Invoiced** | Signed off with billable charges owed, and no invoice or ledger charge has ever been created. This is real unbilled revenue. |
+| **Awaiting Sign-Off** | Closed out with billable time recorded, still waiting on required pilot sign-offs before billing can run. |
+| **Voided / Canceled** | Signed off and previously billed, but every flight invoice was voided or refunded, or every ledger charge was reversed, with no replacement bill standing. |
+| **Zero-Charge / Incomplete** | Closed out with zero billable time (such as a scrub with matching Hobbs out/in or 0 briefing time), still waiting on pilot sign-offs or **Complete (no charge)**. |
+| **No Charge** | Completed (signed off or closed with **Complete (no charge)**) with nothing owed: zero billable time, administratively completed with no charge, or all payers waived. |
+| **Not Closed Out** | Not ramped in yet (or missing briefing time on a ground lesson), so flight hours are not recorded yet. |
+
+<Callout type="tip">
+To clean up old scrubbed flights in one pass, open <Where app="web">Reports → Flight log</Where>,
+filter **Billing status** to **Zero-Charge / Incomplete**, and open each row to click **Complete
+(no charge)**.
+</Callout>
+
+## How Flown, not invoiced works now
+
+On the **Needs attention** tile on <Where app="web">Dashboard</Where> and
+<Where app="web">Reports → Overview</Where>, **Flown, not invoiced** filters the Flight log to
+**Billing status = Not Invoiced**.
+
+That isolates signed-off flights with billable charges that never produced an invoice or ledger
+charge:
+
+- Unclosed flights stay in **Not Closed Out** (tracked separately under **Awaiting close-out**).
+- Closed-out flights waiting on pilot PINs stay in **Awaiting Sign-Off** (tracked separately under
+  **Awaiting sign-off**).
+- Scrubbed or zero-time flights sit in **Zero-Charge / Incomplete** until finished, then **No
+  Charge** once signed off or completed with **Complete (no charge)**.
+- Flights whose invoice was voided or whose ledger charge was reversed sit in **Voided / Canceled**,
+  so an intentional void does not permanently inflate your unbilled count.
+
+<Callout type="note">
+If you voided an invoice by mistake or need to re-bill a flight after correcting readings, filter
+<Where app="web">Reports → Flight log</Where> by **Billing status = Voided / Canceled** to find it,
+then open the reservation and raise a new invoice.
+</Callout>
+
+## Related
+
+<CardGrid>
+<DocCard href="/docs/billing/close-out-a-flight-and-bill-it" title="Close out a flight so it invoices">
+The normal ramp-out, ramp-in, and PIN sign-off path for billable flights.
+</DocCard>
+<DocCard href="/docs/billing/why-a-flight-was-not-invoiced" title="Why a flight was not invoiced">
+Troubleshoot real signed-off flights showing as Not Invoiced.
+</DocCard>
+<DocCard href="/docs/reports/needs-attention" title="Work the Needs attention list">
+What every count on the dashboard Needs attention tile measures.
+</DocCard>
+<DocCard href="/docs/scheduling/auto-ground-incomplete-flights" title="Automatically ground pilots for incomplete flights">
+How Complete (no charge) immediately lifts incomplete-flight grounding.
+</DocCard>
+</CardGrid>

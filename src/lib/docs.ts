@@ -676,6 +676,51 @@ export const DOC_SECTIONS: DocSection[] = [
         seoQuery: "confirmation PIN sign off flight reservation",
       },
       {
+        slug: "auto-ground-incomplete-flights",
+        title: "Automatically ground pilots for incomplete flights",
+        description:
+          "Turn on automatic grounding so students and renters with an unclosed or unsigned flight cannot book another aircraft until close-out is completed. Instructors and manual groundings are never affected.",
+        kind: "task",
+        audience: ["Owners", "Admins", "Dispatchers", "Students", "Renters"],
+        seoQuery: "automatically ground students with incomplete flight close out",
+        keywords: [
+          "auto ground",
+          "incomplete flight",
+          "grounding",
+          "awaiting sign-off",
+          "awaiting close-out",
+          "unclosed flight",
+        ],
+        faqs: [
+          {
+            q: "Does this ever ground instructors?",
+            a: "No. Only students and renters seated on an incomplete reservation are grounded by this rule. An instructor flying dual with a student is never grounded, even if the instructor has not signed off yet.",
+          },
+          {
+            q: "What if a pilot was already grounded manually or for unpaid invoices?",
+            a: "Manual groundings and unpaid-invoice groundings are preserved. Automatic grounding only applies when a member is not already grounded, and automatic release only clears the incomplete-flight reason. When that restriction clears, AerScheduler re-checks your unpaid-invoice threshold so overdue accounts stay grounded.",
+          },
+          {
+            q: "Does this block a grounded pilot from ground school or simulator sessions?",
+            a: "No. Member grounding only blocks aircraft bookings. A grounded student or renter can still be scheduled for classroom ground lessons, simulator sessions, or bookings with no resource.",
+          },
+          {
+            q: "What happens if we turn the setting off?",
+            a: "Turning off Ground students and renters for incomplete flights immediately lifts the incomplete-flight restriction for every member grounded by it. Manual groundings stay untouched, and unpaid-invoice thresholds are re-checked for each released member.",
+          },
+          {
+            q: "What if a flight was scrubbed with zero Hobbs time and the pilot is no longer around to sign off?",
+            a: "An owner, admin, or dispatcher can open the closed-out zero-charge booking and click Complete (no charge). That finishes the flight without waiting for pilot PIN sign-offs and clears any incomplete-flight grounding right away.",
+          },
+        ],
+        related: [
+          "/docs/billing/zero-charge-closeout",
+          "/docs/scheduling/booking-rules-and-settings",
+          "/docs/getting-started/ground-archive-or-remove-a-member",
+          "/docs/billing/chase-unpaid-invoices",
+        ],
+      },
+      {
         slug: "close-out-a-ground-lesson",
         title: "Close out a ground lesson or a booking with no aircraft",
         description:
@@ -1090,6 +1135,54 @@ export const DOC_SECTIONS: DocSection[] = [
         kind: "task",
         audience: ["Owners", "Admins", "Dispatchers", "Instructors", "Students", "Renters"],
         seoQuery: "how to close out a flight and create the invoice",
+      },
+      {
+        slug: "zero-charge-closeout",
+        title: "Complete zero-charge flights and read flight billing statuses",
+        description:
+          "Close out a scrubbed or $0 flight with Complete (no charge) without waiting for pilot PIN sign-offs, and read the eight Billing status values in the Flight log report.",
+        kind: "task",
+        audience: ["Owners", "Admins", "Dispatchers", "Instructors"],
+        seoQuery: "complete zero charge scrubbed flight without PIN sign off flight billing status",
+        keywords: [
+          "complete no charge",
+          "zero-charge",
+          "zero balance",
+          "scrubbed flight",
+          "billing status",
+          "flight log",
+          "flown not invoiced",
+          "voided canceled",
+          "awaiting sign-off",
+        ],
+        faqs: [
+          {
+            q: "Who can use Complete (no charge)?",
+            a: "Owners, admins, and dispatchers. Instructors, students, and renters cannot administratively complete a reservation.",
+          },
+          {
+            q: "Can I use Complete (no charge) on a flight that logged real Hobbs time?",
+            a: "Only if the total billable charges are strictly $0 (for example, every payer was waived or rates were overridden to $0). If any positive charge is owed or a live invoice or ledger charge exists, the server refuses the action so billable time is never silently written off.",
+          },
+          {
+            q: "Why don't I see Complete (no charge) on a ramped-out aircraft?",
+            a: "Ramp the aircraft in first with matching Hobbs and tach readings (or enter 0 instruction time on a ground lesson). Complete (no charge) appears once the reservation is closed out with zero billable charges and waiting on sign-offs.",
+          },
+          {
+            q: "Does Complete (no charge) create a $0 invoice or ledger charge?",
+            a: "No. No Stripe invoice and no ledger charge are created. The booking shows Completed (no charge) with your name and optional note, appears as No Charge in the Flight log report, and clears any incomplete-flight grounding on rostered students or renters.",
+          },
+          {
+            q: "Why did a flight with a voided invoice stop showing up under Flown, not invoiced?",
+            a: "In the Flight log report, a flight whose invoice was voided or whose ledger charge was reversed now carries the Voided / Canceled billing status instead of Not Invoiced. That keeps Flown, not invoiced focused on signed-off flights with unbilled revenue. Filter Flight log by Billing status = Voided / Canceled whenever you want to audit voided flights.",
+          },
+        ],
+        related: [
+          "/docs/billing/close-out-a-flight-and-bill-it",
+          "/docs/billing/why-a-flight-was-not-invoiced",
+          "/docs/reports/needs-attention",
+          "/docs/scheduling/auto-ground-incomplete-flights",
+        ],
       },
       {
         slug: "why-a-flight-was-not-invoiced",

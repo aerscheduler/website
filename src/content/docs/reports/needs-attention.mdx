@@ -25,7 +25,7 @@ There are eleven possible items. Each is a filter over a real report, and each c
 |---|---|
 | Overdue invoices | Invoices past their due date and still unpaid |
 | Receivables 90+ days | Debt older than 90 days, whether on an invoice or a ledger |
-| Flown, not invoiced | Flights that were closed out but never turned into an invoice |
+| Flown, not invoiced | Signed-off flights with billable charges and no invoice or ledger charge (**Billing status = Not Invoiced**) |
 | Awaiting close-out | Flown in the last 60 days and still waiting to be closed out |
 | Awaiting sign-off | Closed out in the last 60 days, but a pilot still owes their sign-off |
 | Grounded resources | Aircraft currently grounded |
@@ -74,9 +74,14 @@ forward and the report opens on the last 30 days.
 A zero in the "Clear:" line is a real finding. It says the school has none of that thing outstanding right now, not
 that the check failed.
 
-The one to be careful about is "Flown, not invoiced" reading zero when you expected a backlog. Voiding an invoice
-puts its flight back into that count, and closing out a flight is what puts it into scope in the first place. See
-[Why a flight was not invoiced](/docs/billing/why-a-flight-was-not-invoiced).
+The one to be careful about is "Flown, not invoiced" reading zero when you expected a backlog. It
+filters the Flight log strictly to **Billing status = Not Invoiced**: signed-off flights with
+billable charges that never had an invoice or ledger charge created. Flights with a voided invoice
+or reversed ledger charge sit under **Voided / Canceled**, scrubbed or administratively completed
+zero-charge flights sit under **Zero-Charge / Incomplete** or **No Charge**, and unsigned flights
+sit under **Awaiting Sign-Off**. See
+[Complete zero-charge flights and read flight billing statuses](/docs/billing/zero-charge-closeout)
+and [Why a flight was not invoiced](/docs/billing/why-a-flight-was-not-invoiced).
 
 ## Items that are missing for your role
 
