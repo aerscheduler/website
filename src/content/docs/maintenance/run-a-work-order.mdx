@@ -126,7 +126,7 @@ aircraft does not have: it goes on the aircraft's meter log as a reading.
 Moving a job somebody pays for to **Completed** while it has charges on it and no invoice asks
 first, because a finished job that was never billed is easy to lose.
 
-- **Raise the invoice** opens the invoice; the job completes once it is sent.
+- **Preview invoice** opens the draft; the job completes once it is sent.
 - **Complete without an invoice** is for a job you are not billing: a staff member's own
   aircraft, a warranty job. The job reads **Not billed**, and the **Billing** card says so, with
   **Bill it after all** to change your mind.
@@ -332,7 +332,7 @@ for an item since removed, is listed under **Not for a specific item**.
 - **Sales tax** follows your organization's rule for that kind of line. Choose **Taxable** or **Not
   taxable** on a line to decide it yourself. A taxable line needs a sales tax rate to charge it
   at: until your organization has one, the line form says so with a link to set it, and
-  **Raise invoice** is turned off, with the reason when you hover over it. See
+  **Preview invoice** is turned off, with the reason when you hover over it. See
   [Charge sales tax](/docs/billing/charge-sales-tax) for the rules.
 - **What the owner declined or put off is not billed.** Its lines stay on the job, struck through
   and marked **Not billed**, and are left out of the total and off the invoice. That goes for
@@ -350,8 +350,18 @@ charged at that rate.
 
 <Roles>Owners, Admins</Roles>
 
-When the work is done, click **Raise invoice** at the bottom of **Work and charges**, beside the
-total. The dialog prices
+Once you have a person to bill and a priced line, click **Preview invoice** beside the total in
+**Work and charges**. You can do this before connecting Stripe or getting the owner's email.
+Previewing creates no invoice and sends nothing.
+
+Under **Before sending**, complete any missing steps.
+
+- If the owner has no address on file, enter **Owner email** and click **Save email**. This
+  updates that customer on every aircraft they own at your shop. Saving sends nothing.
+- If Stripe is not connected, the organization owner can click **Connect Stripe** to open
+  billing settings in another tab. Finish setup there, then return to the preview.
+
+The dialog prices
 the bill exactly as it will be raised: each line with its tax, your service fee, and the total.
 Under **Also on the invoice** it shows what the bill carries besides the lines: the work order
 number, the aircraft (tail, make and model), the Hobbs and tach in and out, and a description

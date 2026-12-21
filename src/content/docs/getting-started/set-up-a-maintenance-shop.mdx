@@ -49,7 +49,7 @@ Everything below this section is the new-signup path, for a shop that is not on 
 
 Nothing. Same account as any other signup. The card you pick on the first screen is what
 sets you up as a shop rather than a flight school. Have the aircraft in front of you if you
-can: its Hobbs and tach as it arrived, and the owner's email.
+can: its Hobbs and tach as it arrived. You can add the owner’s email later.
 
 ## Set up the shop
 
@@ -70,7 +70,13 @@ can: its Hobbs and tach as it arrived, and the owner's email.
   <Step n={4} title="Add the aircraft in your hangar">
     Type the tail and pick it from the list to fill in the make, model and year from the FAA
     registry. Put in the Hobbs and tach as it arrived, and the owner's name, email and phone.
-    The owner is who the work is billed to.
+    The owner is who the work is billed to. Their email is optional. You can add it when
+    you preview the invoice.
+
+    To try a job first, choose **Try a sample customer**, then **Open sample work order**.
+    A new tab opens a demo job with labor and parts already priced. Choose **Preview invoice**
+    to review it. The demo cannot send the invoice. Close that tab to return to your shop
+    with everything you typed still in place.
   </Step>
   <Step n={5} title="Open its first work order">
     Tap what the owner asked for (Annual inspection, Squawk and so on) or type it, and say
@@ -90,8 +96,9 @@ ticked from the job itself, so doing it from the job's own **Add** menu counts t
    go.
 3. **Send it to the owner.** Every owner is emailed to approve, decline or put off each
    finding; prices go only to the person billed.
-4. **Raise the invoice.** Labor and parts go on one invoice with the work order number, the
-   tail and the meters. This needs billing connected first, under
+4. **Preview and raise the invoice.** Once the job has a priced line, choose **Preview invoice**
+   to see the total, even if you have no findings to send. Add a missing owner email here.
+   To send the invoice, the organization owner connects Stripe under
    <Where app="web">Settings → Billing</Where>.
 
 Close the steps with the **×** whenever you like. See
