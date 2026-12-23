@@ -1,3 +1,4 @@
+import pilotTools from "@/lib/pilot-tools.json";
 import type { MetadataRoute } from "next";
 import { FEATURE_LIST } from "@/lib/features";
 import { COMPETITOR_LIST, competitorHref } from "@/lib/competitors";
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticRoutes: { path: string; priority: number; changeFrequency: "weekly" | "monthly" }[] = [
+    ...pilotTools.map(({slug}) => ({path: "/resources/"+slug, priority: 0.85, changeFrequency: "monthly" as const})),
     { path: "", priority: 1, changeFrequency: "weekly" },
     { path: "/pricing", priority: 0.95, changeFrequency: "monthly" },
     // High-intent: "flight school software demo / try / no signup" are shopping

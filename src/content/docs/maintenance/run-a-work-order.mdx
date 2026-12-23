@@ -285,6 +285,12 @@ a technician enters their own hours and the parts they fitted. Click **Add** and
 under **Charges**, or use an item's menu, **Add labor or a part for it**, to add a line already
 under that item. Click a line to change it.
 
+To record a second visit for the same discrepancy, open that item's menu again and choose
+**Add labor or a part for it**. Enter **What was done**, **Hours**, **Technician** and **Day**,
+then click **Add line**. Each visit keeps its own hours and date. For example, 1.5 hours of
+diagnosis on Monday and 0.5 hours of testing on Wednesday remain separate. If you need exact
+start and stop times, include them in **What was done**.
+
 The form asks only for what the line is: what was done, and its hours and rate or its quantity
 and price. Everything else is a row of buttons under it, each showing its value, and a line that
 keeps the usual values never needs them: the **kind**, the **item** it is for, the
@@ -346,6 +352,14 @@ All of a job's labor lines stay separate, each saying its hours, and its rate wh
 charged at that rate.
 </Callout>
 
+### See parts on order across jobs
+
+Open <Where app="web">Reports → Maintenance shop → Labor and parts</Where> and filter
+**Part status** to **Ordered**. Widen the date range to include older orders. Choose
+**Save as** to keep a view called “Parts on order.” This list draws from parts added to
+work orders. [Saved parts](/docs/maintenance/save-parts-you-use-often) is a catalog of
+parts you can reuse on future jobs.
+
 ## Raise the invoice
 
 <Roles>Owners, Admins</Roles>
@@ -353,6 +367,10 @@ charged at that rate.
 Once you have a person to bill and a priced line, click **Preview invoice** beside the total in
 **Work and charges**. You can do this before connecting Stripe or getting the owner's email.
 Previewing creates no invoice and sends nothing.
+
+If you use [QuickBooks Online](/docs/billing/send-paid-invoices-to-quickbooks), send the
+invoice to the customer from AerScheduler. With sync enabled, an eligible paid invoice posts
+to QuickBooks Online as a **Sales Receipt**. The open invoice stays in AerScheduler.
 
 Under **Before sending**, complete any missing steps.
 

@@ -171,9 +171,9 @@ export function FeaturePage({ feature }: { feature: Feature }) {
                   {logbook ? "Start my free logbook" : "Start free trial"}
                   <ChevronRight className="size-4 opacity-80" />
                 </Button>
-                <Button href={logbook ? "/docs/scheduling/personal-flight-log-and-foreflight-export" : DEMO_URL} variant="secondary" size="lg">
+                <Button href={logbook ? "/resources/pilot-logbook-analyzer" : DEMO_URL} variant="secondary" size="lg">
                   {!logbook && <PlayCircle className="size-4 opacity-80" />}
-                  {logbook ? "How to import flights" : "Try the live demo"}
+                  {logbook ? "Try the logbook analyzer" : "Try the live demo"}
                 </Button>
               </div>
               <p className="animate-fade-up-delay-3 mt-4 text-sm text-black/45">

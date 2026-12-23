@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/sync-openapi.mjs && node scripts/sync-mcp-tools.mjs && node scripts/check-docs-auth.mjs && node scripts/check-docs.mjs && node scripts/check-llms.mjs && node scripts/check-regulations.mjs && node scripts/check-aircraft-tax.mjs && node --test src/lib/mdx-markdown.test.mjs src/lib/ad-glance.test.mjs && node scripts/build-search-index.mjs && next build && node scripts/check-llms.mjs --built",
-    "dev": "node scripts/build-search-index.mjs && next dev --turbopack",
+    "build": "node scripts/build-pilot-tools.mjs && node scripts/sync-openapi.mjs && node scripts/sync-mcp-tools.mjs && node scripts/check-docs-auth.mjs && node scripts/check-docs.mjs && node scripts/check-llms.mjs && node scripts/check-regulations.mjs && node scripts/check-aircraft-tax.mjs && node --test src/lib/mdx-markdown.test.mjs src/lib/ad-glance.test.mjs && node scripts/build-search-index.mjs && next build && node scripts/check-llms.mjs --built",
+    "dev": "node scripts/build-pilot-tools.mjs && node scripts/build-search-index.mjs && next dev --turbopack",
     "search:index": "node scripts/build-search-index.mjs",
     "start": "next start",
     "lint": "next lint",
@@ -15,7 +15,8 @@
     "check:aircraft-tax": "node scripts/check-aircraft-tax.mjs",
     "sync:ecfr": "node scripts/sync-ecfr.mjs",
     "test:llms": "node --test src/lib/mdx-markdown.test.mjs",
-    "docs:screenshots": "node scripts/capture-docs-screenshots.mjs"
+    "docs:screenshots": "node scripts/capture-docs-screenshots.mjs",
+    "test:pilot-tools": "node --test scripts/pilot-tools.test.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",
@@ -43,6 +44,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "0.25.12",
     "eslint": "^9",
     "eslint-config-next": "15.3.5",
     "playwright": "^1.62.1",

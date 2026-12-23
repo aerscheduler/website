@@ -1,0 +1,280 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #141413;
+  background: #fff;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#root {
+  display: flow-root;
+  padding: clamp(16px, 4vw, 32px);
+}
+#root > :first-child {
+  margin-top: 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 0 0 8px;
+  letter-spacing: -0.03em;
+}
+p,
+small {
+  font-size: 14px;
+  color: #57534e;
+  margin: 6px 0 16px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  border: 1px solid #d8d4cb;
+  border-radius: 8px;
+  background: white;
+  padding: 11px 14px;
+  color: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+label {
+  display: block;
+  font-weight: 600;
+  min-width: 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+input[type="date"] {
+  max-width: 200px;
+}
+textarea {
+  resize: vertical;
+}
+button,
+.accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+button {
+  cursor: pointer;
+  background: #141413;
+  color: white;
+  border-color: #141413;
+}
+button:hover {
+  opacity: 0.8;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #1967d2;
+  outline-offset: 2px;
+}
+.secondary {
+  background: white;
+  color: #141413;
+  border-color: #d8d4cb;
+}
+.ghost,
+.accent {
+  background: none;
+  color: #165db8;
+  border: none;
+  padding: 8px 0;
+}
+.drop {
+  border: 1.5px dashed #b1c3dc;
+  border-radius: 12px;
+  text-align: center;
+  padding: 30px 10px 16px;
+  background: #f7fafe;
+}
+.drop h2 {
+  margin: 9px auto 0;
+}
+.drop .actions {
+  justify-content: center;
+  margin: 16px auto 6px;
+}
+.actions,
+.row,
+.aircraft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.row,
+.aircraft {
+  justify-content: space-between;
+}
+.aircraft {
+  padding: 9px 0;
+  border-bottom: 1px solid #efede8;
+  font-size: 14px;
+}
+.aircraft span {
+  color: #57534e;
+}
+.row small {
+  margin: 0;
+}
+.metrics,
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.inputs {
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+}
+.metrics > div {
+  padding: 16px;
+  border-radius: 10px;
+  background: #f6f5f1;
+}
+.metrics > div:first-child {
+  background: #ecf3ff;
+  color: #165db8;
+}
+.metrics b {
+  display: block;
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: -0.04em;
+}
+section {
+  padding-top: 18px;
+  border-top: 1px solid #e5e1d8;
+  margin: 20px 0;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e1d8;
+  text-align: right;
+}
+th:first-child {
+  text-align: left;
+}
+thead {
+  background: #f6f5f1;
+}
+.paper {
+  min-width: 690px;
+}
+.paper th,
+.paper td {
+  border: 1px solid #b8b5ad;
+  height: 30px;
+  text-align: left;
+}
+.paper th:last-child {
+  width: 22%;
+}
+.warning,
+[role="alert"] {
+  background: #fff5de;
+  color: #734900;
+  border-radius: 10px;
+  margin-top: 12px;
+  padding: 14px;
+  font-size: 14px;
+}
+details + details {
+  margin-top: 10px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+progress {
+  width: 100%;
+  accent-color: #1967d2;
+}
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+  #root {
+    padding: 0;
+  }
+  button,
+  .actions {
+    display: none;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  table {
+    font-size: 10pt;
+  }
+  th,
+  td {
+    padding: 5px;
+  }
+  tr,
+  .metrics {
+    break-inside: avoid;
+  }
+}
+[hidden],
+.mobile-hint {
+  display: none;
+}
+@media screen and (max-width: 750px) {
+  .counts {
+    white-space: normal;
+    font-size: 13px;
+  }
+  .counts th,
+  .counts td {
+    padding: 8px 4px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .mobile-hint {
+    display: block;
+    margin: 3px 0;
+    font-size: 12px;
+  }
+  .scroll th:first-child {
+    position: sticky;
+    left: 0;
+    background: #f6f5f1;
+  }
+  .paper th:first-child {
+    position: static;
+  }
+}
+@media screen {
+  .print-only {
+    display: none;
+  }
+}

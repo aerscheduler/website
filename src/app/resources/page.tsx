@@ -1,3 +1,4 @@
+import pilotTools from "@/lib/pilot-tools.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, ChevronRight, Code2 } from "lucide-react";
@@ -41,6 +42,11 @@ const GUIDE_CLUSTERS: {
   blurb: string;
   items: { href: string; title: string; body: string }[];
 }[] = [
+  {
+    title: "Free pilot tools",
+    blurb: "Check flight hours, prepare for a checkride or move your logbook. No signup required.",
+    items: pilotTools.map(({slug,label,description}) => ({href: "/resources/"+slug, title: label, body: description})),
+  },
   {
     title: "Choosing a platform",
     blurb:

@@ -750,6 +750,12 @@ function staticRoutes(dir = appRoot, prefix = "") {
   return out;
 }
 
+for (const tool of JSON.parse(readFileSync(path.join(root,"src/lib/pilot-tools.json"),"utf8"))) {
+  const href = "/resources/" + tool.slug;
+  push({id: "page:"+href, type:"guide", title:tool.label, href, path:["Free pilot tools"],
+    description:tool.description, keywords:tool.title, body:truncate(tool.steps.join(" "))});
+}
+
 const routes = staticRoutes();
 const indexedRoutes = new Set(records.map((r) => r.href.split("#")[0]));
 

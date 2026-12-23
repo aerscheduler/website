@@ -1,3 +1,4 @@
+import pilotTools from "@/lib/pilot-tools.json";
 
 // developers.ts imports only the ResourceLink *type* back from here, which is
 // erased at compile time, so this pair is not a runtime cycle.
@@ -24,6 +25,10 @@ export type ResourceGroup = {
  * `/resources`.
  */
 export const RESOURCE_GROUPS: ResourceGroup[] = [
+  {
+    title: "Free pilot tools",
+    items: pilotTools.map(({slug,label,description}) => ({href: "/resources/"+slug, label, description})),
+  },
   {
     // Product documentation sits at the head of the menu because it answers a
     // different question from everything below it. The guides underneath are
@@ -287,6 +292,7 @@ export const NAV_RESOURCE_GROUPS: ResourceGroup[] = [
   {
     title: "Guides",
     items: linksByHref(
+      "/resources/pilot-logbook-analyzer",
       "/airworthiness-directives",
       "/regulations",
       "/resources/flight-school-scheduling-software",
@@ -332,6 +338,7 @@ export const FOOTER_RESOURCE_LINKS: ResourceLink[] = [
     description: "Guides, comparisons, and documentation.",
   },
   ...linksByHref(
+    "/resources/pilot-logbook-analyzer",
     "/airworthiness-directives",
     "/compare/flight-schedule-pro",
     "/compare/flight-circle",

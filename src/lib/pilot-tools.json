@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "pilot-logbook-analyzer",
+    "mode": "analyzer",
+    "label": "Pilot logbook analyzer",
+    "title": "Free Pilot Logbook Analyzer | Check a CSV Before Import",
+    "description": "Check flight hours, aircraft history, missing fields and possible duplicates in a ForeFlight, Garmin Pilot, LogTen Pro or MyFlightbook export.",
+    "heading": "How to check your flight log before switching apps",
+    "steps": [
+      "Export your original logbook as CSV or tab-separated text. If you have a spreadsheet, export just the sheet containing flights. A ForeFlight export can include an aircraft table above the flights.",
+      "Compare total flight time and each role with the original. If 1.2 solo hours also count as PIC, you still flew 1.2 hours. Check the aircraft table for unexpected classes or missing identifiers.",
+      "Look at each flagged group. Two flights on the same day in the same airplane might be separate lessons. The preview counts both. Resolve accidental duplicates in a copy of your file before importing."
+    ],
+    "faqs": [
+      {
+        "q": "Does this check my school’s logbook?",
+        "a": "This preview only knows the file you select. When you import into your account, AerScheduler also checks for possible matches with existing flights, including school entries."
+      },
+      {
+        "q": "Can I preview without an account?",
+        "a": "Yes. The preview runs on this device. You can try sample flights, clear the preview or leave the page without creating an account."
+      }
+    ]
+  },
+  {
+    "slug": "flight-time-calculator",
+    "mode": "time",
+    "label": "Flight time calculator",
+    "title": "Free Flight Time Calculator | Add Hours and Minutes",
+    "description": "Add flight durations in hours and minutes or decimal hours. See the total as both a clock duration and decimal hours, even beyond 24 hours.",
+    "heading": "Add a page of flight times",
+    "steps": [
+      "Write each duration on its own line. Use 1:30 for an hour and thirty minutes, or 1.5 for the same time in decimal hours. Use a period as the decimal separator.",
+      "For example, 1:30, 0:45 and 2.2 hours add up to 4:27, or 4.45 hours. The calculator rounds the combined duration to the nearest minute before displaying two decimal places.",
+      "Use this for durations. For a flight from 09:00 to 10:30, enter 1:30. Entering both clock readings would add them together."
+    ],
+    "faqs": [
+      {
+        "q": "Is 1.3 hours the same as 1:30?",
+        "a": "No. Multiply the decimal portion by 60. The 0.3 represents 18 minutes, so 1.3 hours is 1:18."
+      },
+      {
+        "q": "Why might a CSV total differ?",
+        "a": "AerScheduler imports each flight in tenths of an hour. Adding unrounded durations first can produce a different total. Use the analyzer to check the per-entry rounding."
+      }
+    ]
+  },
+  {
+    "slug": "iacra-8710-flight-time-calculator",
+    "mode": "totals",
+    "label": "IACRA 8710 flight time calculator",
+    "title": "Free IACRA 8710 Flight Time Calculator by Aircraft Class",
+    "description": "Prepare a worksheet of pilot time by aircraft class for FAA Form 8710-1. Check PIC, SIC, solo, dual, instrument, night and cross-country hours.",
+    "heading": "Preparing your pilot time worksheet",
+    "steps": [
+      "Include aircraft class on each row or in the ForeFlight aircraft table. Resolve OTHER entries before copying any numbers.",
+      "Compare aircraft time by class against your records. Ground and training device hours appear separately. Dual received and dual given describe different roles.",
+      "Check your application with your instructor. A flight with both night and PIC time does not establish how much time was night PIC. This worksheet leaves those intersections for you to verify."
+    ],
+    "faqs": [
+      {
+        "q": "Does this file my IACRA application?",
+        "a": "No. This is a planning worksheet for selected time fields. It does not file an application, validate signatures or certify eligibility."
+      },
+      {
+        "q": "How are blank columns handled?",
+        "a": "A missing time field generally contributes zero. The worksheet skips aircraft rows with no recognizable total and flags the omission. Verify the source before submitting anything."
+      }
+    ],
+    "reference": "https://www.faa.gov/forms/index.cfm/go/document.information/documentid/1031493",
+    "referenceLabel": "FAA Form 8710-1 and instructions"
+  },
+  {
+    "slug": "foreflight-logbook-converter",
+    "mode": "converter",
+    "label": "ForeFlight logbook converter",
+    "title": "Free ForeFlight Logbook CSV Converter and Preview",
+    "description": "Convert supported flight data from a spreadsheet, Garmin Pilot, LogTen Pro or MyFlightbook into a ForeFlight Flights Table CSV. Check the totals first.",
+    "heading": "Prepare a file for ForeFlight",
+    "steps": [
+      "Keep an untouched backup. Check that your export has one flight per row and includes the date, aircraft identifier and total time. Verify the sample before converting your own file.",
+      "The download contains a Flights Table. Match the aircraft identifiers to your aircraft in ForeFlight or complete the Aircraft Table in its current template. Review all fields and add missing information before importing.",
+      "The converter leaves out remarks, signatures, aircraft records, routes, approaches, holds, custom fields and landings without a full-stop count. Check for flights already in ForeFlight before importing. Avoid importing the same file twice."
+    ],
+    "faqs": [
+      {
+        "q": "Will this sync with ForeFlight?",
+        "a": "No. This is a one-time file conversion. Neither account is connected."
+      },
+      {
+        "q": "Can I move from ForeFlight to AerScheduler instead?",
+        "a": "Yes. Save a ForeFlight CSV and select the original in Flight log → Import CSV after signing in. Do not use this reduced download as your backup."
+      }
+    ],
+    "reference": "https://support.foreflight.com/hc/en-us/articles/215641157-How-can-a-digital-logbook-be-imported-into-a-ForeFlight-account",
+    "referenceLabel": "ForeFlight’s import instructions and template"
+  },
+  {
+    "slug": "pilot-currency-calculator",
+    "mode": "currency",
+    "label": "Pilot currency calculator",
+    "title": "Free Pilot Currency Calculator | Recent Takeoffs and Landings",
+    "description": "Review recent takeoffs and full-stop landings by aircraft class. Compare general and night counts from a flight log CSV before consulting your records.",
+    "heading": "Review passenger-carrying experience",
+    "steps": [
+      "Use separate day and night takeoff and full-stop landing columns. Use DayTakeoffs, NightTakeoffs, DayLandingsFullStop and NightLandingsFullStop. Check that each reported landing was a full stop. Aggregate landings are insufficient to establish that.",
+      "For the usual U.S. passenger rule, compare three takeoffs and three landings within the preceding 90 days in the applicable category, class and type if required. Full stops matter for tailwheel airplanes and the night rule. This conservative count may omit qualifying daytime landings.",
+      "Confirm sole manipulation of the controls, exact dates and any applicable exceptions. Verify night events fall from one hour after sunset to one hour before sunrise. The tool cannot verify these conditions or determine whether you can fly."
+    ],
+    "faqs": [
+      {
+        "q": "Why separate aircraft classes?",
+        "a": "An ASEL flight and an AMEL flight appear in separate groups. The worksheet cannot distinguish type ratings or tailwheel requirements within a group."
+      },
+      {
+        "q": "Why might a landing be missing?",
+        "a": "The count uses UTC dates, including the selected day and 89 preceding dates. Check timestamps on the boundary day separately. Flights without a recognized class and simulator sessions are excluded."
+      }
+    ],
+    "reference": "https://www.law.cornell.edu/cfr/text/14/61.57",
+    "referenceLabel": "14 CFR § 61.57, recent flight experience"
+  },
+  {
+    "slug": "flight-hours-goal-tracker",
+    "mode": "progress",
+    "label": "Flight hours goal tracker",
+    "title": "Free Flight Hours Goal Tracker for Pilots",
+    "description": "Compare a personal training goal with your actual flight hours. See remaining PIC, solo, dual, cross-country, instrument or night time from your logbook.",
+    "heading": "Plan your next training milestone",
+    "steps": [
+      "Choose a target with your instructor, such as 25 hours of cross-country time. Select XC and enter 25 as the target.",
+      "A log with 18.4 cross-country hours shows 6.6 hours remaining. Switch categories to check a different goal independently.",
+      "Verify which flights count toward your particular rating. Time may overlap across categories. Don’t add the remaining hours for several categories together to estimate how long training will take."
+    ],
+    "faqs": [
+      {
+        "q": "Can I use my own target?",
+        "a": "Yes. Choose a category and enter hours to one decimal place. No particular training program or rating is assumed."
+      },
+      {
+        "q": "Does reaching my target qualify me for a checkride?",
+        "a": "No. Training requirements include specific operations and other conditions beyond total hours. Review those with your instructor."
+      }
+    ]
+  },
+  {
+    "slug": "printable-pilot-logbook",
+    "mode": "paper",
+    "label": "Printable pilot logbook",
+    "title": "Free Printable Pilot Logbook PDF and Spreadsheet Template",
+    "description": "Print a blank flight log, save a PDF or download a free CSV template for Excel or Google Sheets. Start transferring paper flight records at your own pace.",
+    "heading": "Move a paper logbook into a spreadsheet",
+    "steps": [
+      "Choose Print or save PDF and select landscape orientation, or download the CSV for your spreadsheet. Keep original signed pages and endorsements.",
+      "Use one row per flight. Enter dates as YYYY-MM-DD, times as decimal hours and classes such as ASEL or AMEL. For 1 hour 24 minutes enter 1.4. Avoid summary rows.",
+      "Reconcile one page at a time. Save a UTF-8 CSV and use the analyzer to check totals before importing. Keep an independent backup."
+    ],
+    "faqs": [
+      {
+        "q": "Will the CSV open in Excel?",
+        "a": "Yes. Import it as comma-separated text. Check the date format before saving and avoid automatic time conversions."
+      },
+      {
+        "q": "Does this replace signed records?",
+        "a": "No. The printable sheet is a working copy. Retain your original signatures, endorsements and any required documentation."
+      }
+    ]
+  },
+  {
+    "slug": "night-flight-time-calculator",
+    "mode": "night",
+    "label": "Night flight time calculator",
+    "title": "Free Night Flight Time Calculator | Civil Twilight in UTC",
+    "description": "Calculate the overlap between one flight and one civil-twilight night interval. Enter UTC dates and times and see the result in minutes and decimal hours.",
+    "heading": "Calculate a flight that crosses midnight",
+    "steps": [
+      "Find the applicable civil twilight times for your flight. Convert all four times to UTC and enter the full dates, including any change of day.",
+      "A flight from 23:30 to 01:00 the next day overlaps a night interval from 00:15 to 10:00 by 45 minutes. The result is 0.75 hours.",
+      "Use one interval under 24 hours. Split complex trips and verify the applicable twilight boundaries along your route. This tool does not look up astronomical times or adjust time zones."
+    ],
+    "faqs": [
+      {
+        "q": "Does this calculate passenger night currency?",
+        "a": "No. The general U.S. definition of night uses civil twilight. The passenger night recency rule uses a separate window from one hour after sunset to one hour before sunrise."
+      },
+      {
+        "q": "Does it use my computer’s local time?",
+        "a": "No. All four fields are interpreted as UTC so a change of local time or daylight saving does not change the duration."
+      }
+    ],
+    "reference": "https://www.law.cornell.edu/cfr/text/14/1.1",
+    "referenceLabel": "14 CFR § 1.1, definition of night"
+  }
+]

@@ -46,3 +46,6 @@ next-env.d.ts
 # Committing it means every docs edit shows a 800 KB diff nobody reads, and a
 # stale copy that disagrees with the pages it claims to index.
 /public/search-index.json
+
+# Sandboxed pilot tools are built from src/pilot-tools.
+/public/pilot-tools.html
