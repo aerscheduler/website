@@ -117,9 +117,9 @@ const FEATURE_SEO: Record<
       "Stripe, Google Calendar, and QuickBooks Online available now. Integrations on every plan.",
   },
   logbook: {
-    title: "Digital Pilot Logbook Software (ForeFlight & IACRA 8710-1)",
+    title: "Free Pilot Logbook App for Web, iOS & Android",
     description:
-      "Career pilot logbook synced with flight school close-outs, ForeFlight and MyFlightbook CSV import/export, live 14 CFR §61.57 FAA currency, IACRA Form 8710-1, and digital CFI signatures.",
+      "Log flights free, import ForeFlight, LogTen Pro, Garmin Pilot or MyFlightbook files and track pilot hours. No flight school or credit card required.",
   },
 };
 

@@ -6,6 +6,7 @@ import { FOOTER_RESOURCE_LINKS } from "@/lib/resources";
 
 const PRODUCT = [
   { href: "/features", label: "Features" },
+  { href: "/features/logbook", label: "Free pilot logbook" },
   { href: "/pricing", label: "Pricing" },
   { href: "/integrations", label: "Integrations" },
   { href: "/docs", label: "Docs" },

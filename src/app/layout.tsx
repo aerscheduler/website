@@ -8,7 +8,6 @@ import { SiteHeader } from "@/components/site-header";
 import {
   organizationJsonLd,
   siteNavigationJsonLd,
-  softwareApplicationJsonLd,
   websiteJsonLd,
 } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, OG_DEFAULTS } from "@/lib/site";
@@ -157,7 +156,6 @@ export default function RootLayout({
       >
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
-        <JsonLd data={softwareApplicationJsonLd()} />
         <JsonLd data={siteNavigationJsonLd()} />
         <SiteHeader />
         <main>{children}</main>

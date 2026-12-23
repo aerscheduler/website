@@ -27,7 +27,7 @@ import {
   type Competitor,
 } from "@/lib/competitors";
 import { faqJsonLd } from "@/lib/seo";
-import { DEMO_URL, PRICE_PER_AIRCRAFT, SIGNUP_URL, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
+import { DEMO_URL, PRICE_PER_AIRCRAFT, SIGNUP_URL, signupUrl, SITE_NAME, TRIAL_DAYS } from "@/lib/site";
 
 /**
  * One renderer for every competitor comparison page.
@@ -177,8 +177,8 @@ const LOGBOOK_SWITCH_ITEMS = [
     body: "Download your CSV or tab-delimited TSV export from {name} on your computer or phone.",
   },
   {
-    title: "Preview with zero duplicates",
-    body: "Upload or paste it into AerScheduler. Every row is checked with a SHA-256 fingerprint before anything writes.",
+    title: "Review possible matches",
+    body: "Preview a sample, then compare each possible match with saved flights. Skip a repeat or keep both if you flew twice.",
   },
   {
     title: "Run the DPE checkride audit",
@@ -227,7 +227,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
                   `Scheduling, billing, maintenance tracking, work orders and reporting in one system, with iOS and Android apps. $${PRICE_PER_AIRCRAFT} per aircraft with every instructor, student and renter included, and you can start today without a demo call.`}
               </p>
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3">
-                <Button href={SIGNUP_URL} size="lg">
+                <Button href={isLogbook ? signupUrl("logbook") : SIGNUP_URL} size="lg">
                   {isLogbook ? "Start free logbook" : "Start free trial"}
                   <ChevronRight className="size-4 opacity-80" />
                 </Button>
@@ -238,7 +238,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
               </div>
               <p className="animate-fade-up-delay-3 mt-4 text-sm text-black/45">
                 {isLogbook
-                  ? "Free for individual pilots · No credit card · Import CSV/TSV in 60 seconds"
+                  ? "Free for individual pilots · No credit card · CSV and TSV imports"
                   : `${TRIAL_DAYS}-day free trial · No credit card · No sales call`}
               </p>
             </div>
@@ -486,6 +486,13 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
       {/* The close: the price, the trial, the full quote. Somebody comparing one
           product is usually comparing three, so the other pages are handed over
           here rather than through a search result. */}
+      {isLogbook ? (
+        <section className="mx-auto max-w-3xl px-4 py-20 text-center">
+          <h2 className="mb-6 text-3xl font-medium">Start your free pilot logbook</h2>
+          <Button href={signupUrl("logbook")} size="lg">Create my free logbook</Button>
+          <Link href="/integrations" className="mt-5 block text-primary hover:underline">All logbook integrations</Link>
+        </section>
+      ) : (
       <PricingBand headingId="compare-pricing-heading">
         <div className="mt-8">
           <p className="text-sm font-semibold text-white">Comparing a few others?</p>
@@ -517,6 +524,7 @@ export function ComparePage({ competitor }: { competitor: Competitor }) {
           </div>
         </div>
       </PricingBand>
+      )}
     </article>
   );
 }

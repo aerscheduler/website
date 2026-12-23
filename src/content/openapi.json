@@ -2260,6 +2260,16 @@
                   "showInDirectory": {
                     "type": "boolean"
                   },
+                  "preferences": {
+                    "type": "object",
+                    "description": "Organization-wide behavior switches. Send only the keys you are changing.",
+                    "properties": {
+                      "groundMembersForIncompleteFlights": {
+                        "type": "boolean",
+                        "description": "Automatically ground students and renters who have an incomplete flight awaiting close-out or sign-off. Turning this on sweeps existing incomplete flights; turning it off immediately releases members grounded for that reason."
+                      }
+                    }
+                  },
                   "bookingPolicy": {
                     "type": "object",
                     "description": "Org-wide booking rules. Send only the keys you are changing; `null` clears a rule. Minimum notice, booking horizon, start interval, fixed duration, and buffers apply to every internal schedule booking (member self-book and front desk), not only future public embeds. The four balance gates apply only when the organization is in **ledger** billing mode.",
@@ -9126,6 +9136,122 @@
                 "required": [
                   "reason"
                 ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/reservations/{id}/completeZeroBalance": {
+      "post": {
+        "tags": [
+          "Reservations"
+        ],
+        "summary": "Administratively complete a zero-balance reservation",
+        "description": "Marks a closed-out reservation with strictly zero billable charges (such as a zero-time scrub, zero-briefing ground lesson, all-waived crew, or $0 priced flight) as signed off without requiring pilot PINs.\n\n**Strict zero-charge guard.** Refused with `400` if any billable charge is greater than zero or if a live invoice or ledger charge exists.\n\n**Desk only.** Requires the **owner**, **admin**, or **dispatcher** role. Also reconciles incomplete-flight grounding immediately so any student or renter grounded for this booking is released if no other incomplete flights remain.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Reservation"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Booking is cancelled, maintenance, not closed out, already administratively completed, or carries billable charges greater than zero.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No token, an expired token, a malformed one, or a session token naming a membership that is no longer yours (\"Your session is out of date\"). Sign in again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Only an owner, admin, or dispatcher can administratively complete a zero-balance reservation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Reservation not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Reservation changed while completing. Please refresh and try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited. `Retry-After` says how long to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "completeZeroBalanceReservation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The reservation id."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Optional note explaining why this zero-balance reservation was administratively completed.",
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "maxLength": 255,
+                    "description": "Optional note kept on the reservation and its audit record."
+                  }
+                }
               }
             }
           }
@@ -16147,6 +16273,15 @@
             "description": "When true and the caller is staff, skip notice/horizon clipping (dispatch scheduling)."
           },
           {
+            "name": "reservationType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Booking type being scheduled (for example, maintenance). Maintenance skips booking-policy clipping (and flying-day clipping on resources) for authorized roles."
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -16324,6 +16459,15 @@
             "description": "When true and the caller is staff, skip notice/horizon clipping (dispatch scheduling)."
           },
           {
+            "name": "reservationType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Booking type being scheduled (for example, maintenance). Maintenance skips booking-policy clipping (and flying-day clipping on resources) for authorized roles."
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -16499,6 +16643,15 @@
               "type": "boolean"
             },
             "description": "When true and the caller is staff, skip notice/horizon clipping (dispatch scheduling)."
+          },
+          {
+            "name": "reservationType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Booking type being scheduled (for example, maintenance). Maintenance skips booking-policy clipping (and flying-day clipping on resources) for authorized roles."
           },
           {
             "name": "limit",
@@ -30314,7 +30467,7 @@
           "Work orders"
         ],
         "summary": "Price a job's invoice",
-        "description": "**Admins only.** The bill as it would be raised now: the job's billable lines, each with its sales tax, the organization's service fee, and the total. Priced by the same code as the invoice. Lines on an item the owner declined or deferred are left off (`leftOff`).",
+        "description": "**Admins only.** The bill as it would be raised now: the job's billable lines, each with its sales tax, the organization's service fee, and the total. Previewing needs neither a contact email nor a Stripe connection. It creates no invoice and sends nothing. Raising the invoice still requires billing and a reachable recipient. Lines on an item the owner declined or deferred are left off (`leftOff`).",
         "responses": {
           "200": {
             "description": "The priced bill.",
@@ -41154,7 +41307,7 @@
           "Members"
         ],
         "summary": "My personal flight log",
-        "description": "Returns the signed-in pilot's personal flight log across all AerScheduler schools plus manual and imported entries, along with live 14 CFR §61.57 / §61.56 currency, IACRA Form 8710-1 totals, automated DPE pre-checkride audit findings, geodesic career route map stats, aircraft breakdown, and signed AC 61-65K endorsements. Works with or without an organization membership. Hours are in tenths and money is in cents.",
+        "description": "Returns the signed-in pilot's personal flight log across all AerScheduler schools plus manual and imported entries, along with 14 CFR §61.57 / §61.56 currency estimates, IACRA Form 8710-1 totals, automated DPE pre-checkride audit findings, geodesic career route map stats, aircraft breakdown, and signed AC 61-65K endorsements. Works with or without an organization membership. Hours are in tenths and money is in cents. Rolling totals use the logged date through today (UTC). currency.passengerClasses lists categoryClass, label, dayVfr and nightVfr for every aircraft class flown. Each estimate uses the lower of takeoffs and full-stop landings within that class. The legacy dayVfr and nightVfr summaries represent the most restrictive recent class.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -41521,7 +41674,7 @@
             }
           },
           "409": {
-            "description": "Entry is locked by an instructor signature.",
+            "description": "Reservation has not closed out or the entry is locked by an instructor signature.",
             "content": {
               "application/json": {
                 "schema": {
@@ -41548,7 +41701,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Flight log entry fields in tenths of an hour."
+                "description": "Flight log entry fields in tenths of an hour. Flight dates cannot be after today (UTC)."
               }
             }
           }
@@ -41658,7 +41811,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Updated flight log entry fields."
+                "description": "Updated flight log entry fields. Flight dates cannot be after today (UTC)."
               }
             }
           }
@@ -41817,7 +41970,7 @@
             }
           },
           "409": {
-            "description": "Entry is signed by an instructor; only personal remarks may be edited.",
+            "description": "Reservation has not closed out or the entry is signed and only personal remarks can be edited.",
             "content": {
               "application/json": {
                 "schema": {
@@ -41868,7 +42021,7 @@
           "Members"
         ],
         "summary": "Import flights from ForeFlight, LogTen Pro, Garmin Pilot, MyFlightbook, or CSV/TSV",
-        "description": "Auto-detects ForeFlight, LogTen Pro (CSV/TSV), Garmin Pilot, MyFlightbook, or generic logbook files, parses decimal and HH:MM durations, deduplicates via SHA-256 fingerprint, and either previews (dryRun: true) or imports rows transactionally.",
+        "description": "Auto-detects ForeFlight, LogTen Pro (CSV/TSV), Garmin Pilot, MyFlightbook, or generic logbook files, parses decimal, HH:MM and HH:MM:SS hours and separates ForeFlight training devices. Rows with invalid hours or future dates are reported and skipped. Preview with dryRun first. Prior imports with a matching fingerprint are skipped. Review possible matches with existing logbook entries individually, then resubmit the same file with the reviewId and decisions. Skipping a row never modifies an existing entry.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -41879,7 +42032,7 @@
                   "properties": {
                     "data": {
                       "type": "object",
-                      "description": "Detected format, counts (parsed, imported, skipped duplicates, warnings), and preview rows."
+                      "description": "Preview includes reviewId, matches with rowNumber, date, tailNumber, route, totalTenths, existingCount and up to three existing entries, and a sample of rows. On preview importedCount excludes possible matches. On commit importedCount counts inserted entries and skippedMatches counts pilot skips."
                     }
                   }
                 }
@@ -41908,6 +42061,16 @@
           },
           "403": {
             "description": "Authenticated, but not allowed to do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Review changed or missing a choice. Preview the file again. No entries were written.",
             "content": {
               "application/json": {
                 "schema": {
@@ -41955,6 +42118,25 @@
                   "dryRun": {
                     "type": "boolean",
                     "description": "When true, parses and checks duplicates without writing rows."
+                  },
+                  "supportsMatchReview": {
+                    "type": "boolean",
+                    "description": "Mobile clients must support per-row match review. Split files larger than 5,000 flights."
+                  },
+                  "reviewId": {
+                    "type": "string",
+                    "description": "Opaque identifier from the preview for this file and pilot. Required when matches exist."
+                  },
+                  "decisions": {
+                    "type": "object",
+                    "description": "One choice per possible match, keyed by the rowNumber returned in matches. Use skip for an existing flight or import to add a separate flight.",
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "skip",
+                        "import"
+                      ]
+                    }
                   }
                 }
               }
@@ -52267,7 +52449,12 @@
           "preferences": {
             "type": "object",
             "description": "Per-organization behaviour switches.",
-            "properties": {},
+            "properties": {
+              "groundMembersForIncompleteFlights": {
+                "type": "boolean",
+                "description": "When true, students and renters with an incomplete flight awaiting close-out or sign-off are automatically grounded and ungrounded once cleared."
+              }
+            },
             "additionalProperties": true
           },
           "locations": {
@@ -53888,6 +54075,54 @@
               }
             },
             "additionalProperties": true
+          },
+          "adminCompletedAt": {
+            "format": "date-time",
+            "description": "When an owner, admin, or dispatcher administratively completed this zero-balance reservation without pilot sign-offs. Null otherwise.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adminCompletedNote": {
+            "description": "Optional desk note recorded when administratively completing a zero-balance reservation.",
+            "maxLength": 255,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adminCompletedBy": {
+            "description": "The staff member who administratively completed this zero-balance reservation.",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "Organization-user id."
+              },
+              "user": {
+                "type": "object",
+                "description": "The person.",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Name."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "Email."
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true,
+            "type": [
+              "object",
+              "null"
+            ]
           }
         },
         "additionalProperties": true

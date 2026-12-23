@@ -1626,7 +1626,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ["External CFI sign", "Remote signing requires ForeFlight"],
     ],
     intro:
-      "Export your ForeFlight Logbook CSV, drop it into AerScheduler, and preview every flight before importing. Your Aircraft Table, decimal and HH:MM hours, approaches, and remarks map automatically, and you can export back to 56-column ForeFlight CSV whenever you want.",
+      "Bring a ForeFlight CSV into your free pilot logbook. Preview a sample of flights, compare possible matches with school entries and choose what to keep.",
     reasons: [
       "Free personal logbook on web, iOS, and Android, with no EFB subscription required to access your hours",
       "School flights sync straight from Hobbs and tach at ramp-in with zero double entry",
@@ -1700,7 +1700,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
     proofs: [
       {
         title: "Two-way 56-column ForeFlight compatibility",
-        body: "Bring your entire ForeFlight history over with one CSV upload (Aircraft Table included), and export a full 56-column ForeFlight Logbook Import CSV anytime if you ever want a backup in both places.",
+        body: "Import a ForeFlight CSV with its Aircraft Table. Split histories over 5,000 flights into smaller files. You can also export flight entries as a ForeFlight CSV.",
         href: "/docs/scheduling/personal-flight-log-and-foreflight-export",
         label: "Import and export guide",
       },
@@ -1748,7 +1748,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ["Migration", "Exports CSV/TSV directly into AerScheduler"],
     ],
     intro:
-      "Export your LogTen Pro flights as CSV or tab-delimited text and upload the file straight into AerScheduler. LogTen Pro headers map automatically with a dry-run preview and SHA-256 duplicate protection.",
+      "Export LogTen Pro flights as CSV or tab-delimited text. Preview a sample in AerScheduler and decide which possible matches to keep.",
     reasons: [
       "Runs natively on web, iOS, and Android instead of locking your logbook to Apple devices",
       "Free for individual pilots, instead of an annual logbook subscription",
@@ -1858,7 +1858,7 @@ export const COMPETITORS: Record<CompetitorSlug, Competitor> = {
       ["Portability", "Full two-way 21-column CSV with AerScheduler"],
     ],
     intro:
-      "Export your 21-column MyFlightbook CSV and import it into AerScheduler with a dry-run preview and automatic duplicate detection. Export back to MyFlightbook CSV anytime so you never feel locked in.",
+      "Import your MyFlightbook CSV, preview a sample and review possible matches. Download a MyFlightbook CSV whenever you need a copy.",
     reasons: [
       "Clean, modern interface across web, native iOS, and native Android built for speed after engine shutdown",
       "Automatic ramp-in sync when you fly at an AerScheduler school, plus smart aircraft and airport prefill on manual flights",
@@ -2181,11 +2181,11 @@ export const COMPETITOR_FAQS: Record<
   "foreflight-logbook": [
     {
       q: "Can I import my existing ForeFlight Logbook into AerScheduler?",
-      a: "Yes. Export your ForeFlight Logbook CSV and upload or paste it into AerScheduler. The importer auto-detects ForeFlight's format, resolves its Aircraft Table, handles decimal and HH:MM durations, previews every row, and skips duplicates automatically.",
+      a: "Yes. Choose your ForeFlight CSV or paste its contents. AerScheduler reads its Aircraft Table and supports decimal and HH:MM durations. Review a sample and decide which possible matches to keep before importing.",
     },
     {
       q: "Can I still export back to ForeFlight later?",
-      a: "Yes. AerScheduler exports the complete 56-column ForeFlight Logbook Import CSV (including routes, Hobbs/tach meters, full-stop landings, Approach1 through Approach6, BFR/IPC/Checkride flags, and CFI signature remarks) at any time.",
+      a: "Yes. Export a ForeFlight CSV with routes, meters, full-stop landings and up to six approach fields per flight. Keep the original logbook. The file has no separate aircraft table, and signature remarks do not transfer a verified signature.",
     },
     {
       q: "Do I need a flight school account to use AerScheduler Flight Log?",
@@ -2199,7 +2199,7 @@ export const COMPETITOR_FAQS: Record<
   "logten-pro": [
     {
       q: "Can I import my LogTen Pro logbook without retyping flights?",
-      a: "Yes. Export your flights from LogTen Pro as CSV or tab-delimited text (TSV) and drop the file into AerScheduler. Standard LogTen Pro column names map automatically, and a dry-run preview confirms every row before saving.",
+      a: "Yes. Export from LogTen Pro as CSV or tab-delimited text. Preview a sample of the flights and check possible matches before saving.",
     },
     {
       q: "Does AerScheduler charge an annual fee for personal pilots?",
@@ -2217,7 +2217,7 @@ export const COMPETITOR_FAQS: Record<
   myflightbook: [
     {
       q: "Can I move my flights back and forth between MyFlightbook and AerScheduler?",
-      a: "Yes. AerScheduler imports standard MyFlightbook CSV exports with SHA-256 duplicate protection and exports standard 21-column MyFlightbook CSVs (plus 56-column ForeFlight CSVs) anytime.",
+      a: "Yes. Import a MyFlightbook CSV, review possible matches and download your entries in MyFlightbook or ForeFlight CSV format.",
     },
     {
       q: "Is AerScheduler free for individual pilots like MyFlightbook?",

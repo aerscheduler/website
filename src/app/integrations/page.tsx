@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     ...OG_DEFAULTS,
     title: "Flight School & Pilot Logbook Software Integrations",
     description:
-      "Payments, accounting, calendars, video calls, aviation data, two-way pilot logbook imports and exports (ForeFlight, LogTen Pro, Garmin Pilot, MyFlightbook), and AI assistants over MCP.",
+      "Payments, accounting, calendars, video calls, aviation data, pilot logbook file transfers (ForeFlight, LogTen Pro, Garmin Pilot, MyFlightbook), and AI assistants over MCP.",
     url: "/integrations",
   },
 };
@@ -149,7 +149,7 @@ const INTEGRATIONS: {
     status: "two_way_csv",
     blurb: "Two-way 56-column ForeFlight Logbook CSV import and export.",
     detail:
-      "Import your existing ForeFlight Logbook CSV (including its Aircraft Table, decimal and HH:MM durations, approaches, and remarks) with SHA-256 duplicate protection. Export any time in ForeFlight's full 56-column Logbook Import format, including structured Approach1 through Approach6 cells and CFI signatures.",
+      "Import a ForeFlight CSV with aircraft details, durations, approaches and remarks. Review possible matches before saving. Export a CSV with up to six approach fields per flight. Transfers are manual. Keep the original log and verify aircraft details and signatures.",
     logo: "/integrations/foreflight-logbook.svg",
     logoAlt: "ForeFlight Logbook integration icon",
     learnMoreHref: "/compare/foreflight-logbook",
@@ -185,7 +185,7 @@ const INTEGRATIONS: {
     status: "two_way_csv",
     blurb: "Two-way 21-column MyFlightbook CSV import and export.",
     detail:
-      "Import your full MyFlightbook history without losing IMC, simulated instrument, full-stop day/night landings, approaches, or holds, and export back to MyFlightbook's standard 21-column CSV whenever you want a backup.",
+      "Import flights, preview a sample and review possible matches. Download a MyFlightbook CSV when you need a copy of your entries.",
     logo: "/integrations/myflightbook.svg",
     logoAlt: "MyFlightbook integration icon",
     learnMoreHref: "/compare/myflightbook",

@@ -1185,56 +1185,51 @@ export const FEATURE_LANDING: Partial<Record<FeatureSlug, FeatureLanding>> = {
   },
 
   logbook: {
-    h1: "Digital pilot logbook software",
-    statement:
-      "School flights sync automatically at ramp-in, personal flights calculate great-circle NM distance and 50 NM XC credit as you type, and live FAA currency, IACRA 8710-1 totals, a DPE pre-checkride audit, and a career route map stay ready on web, iOS, and Android.",
+    h1: "Free pilot logbook",
+    statement: "Your flight history stays with you when you change schools, aircraft or instructors.",
     proof: [
-      { value: "DPE Audit", label: "Automated pre-checkride scan for 14 CFR §61.51 & §61.1 errors" },
-      { value: "4 Formats", label: "Import ForeFlight, LogTen Pro, Garmin Pilot & MyFlightbook" },
-      { value: "Any CFI", label: "Single-use external CFI sign-off links with no account needed" },
+      { value: "Free for pilots", label: "No school membership or credit card required" },
+      { value: "One logbook", label: "Use the same account on the web, iOS and Android" },
+      { value: "Your own copy", label: "Download your entries as a CSV whenever you like" },
     ],
-    outcomesTitle: "What changes",
+    outcomesTitle: "From your first lesson to your checkride",
     outcomes: [
-      {
-        title: "Zero double-entry, plus automatic 50 NM XC math",
-        body: "When a flight closes out at an AerScheduler school, its Hobbs, tach, aircraft, and instructor land straight in your logbook. On manual flights, type From and To airports to get exact great-circle nautical miles and one-click 50 NM cross-country credit.",
-      },
-      {
-        title: "Catch logbook mistakes before your DPE does",
-        body: "The automated DPE Pre-Checkride Audit flags hour math conflicts, Solo+Dual conflicts, unsigned dual training, blank training remarks, landings without takeoffs, and cross-country legs under 50 NM before practical test day.",
-      },
-      {
-        title: "Get any independent CFI to sign in 15 seconds",
-        body: "Generate a 7-day single-use sign-off link and text it to your instructor. Even if your CFI does not use AerScheduler, they verify your hours, enter their certificate number, and lock the row per 14 CFR §61.51(h) in any mobile browser.",
-      },
-      {
-        title: "Visualize your career route map and print your 8710-1 binder",
-        body: "Explore every airport visited, unique states and regions, total nautical miles flown, and your longest leg on an interactive geodesic map, then print a complete IACRA Form 8710-1 checkride binder with signed AC 61-65K endorsements.",
-      },
+      { title: "Log a flight once", body: "Enter a flight yourself or let it appear automatically when your AerScheduler school closes it out." },
+      { title: "Check your hours", body: "See how much time you flew solo, with an instructor or as pilot in command." },
+      { title: "Collect signatures", body: "Send a flight to your instructor for review, even if they don’t have an AerScheduler account." },
     ],
-    docs: [
-      "/docs/scheduling/personal-flight-log-and-foreflight-export",
-      "/docs/training/what-a-course-is",
+    stepsTitle: "How to import your pilot logbook",
+    steps: [
+      { title: "Export your history", body: "Save a CSV or tab-separated file from your current logbook." },
+      { title: "Open Flight log", body: "Choose Import CSV on the web and select your file." },
+      { title: "Compare possible matches", body: "Check the date, aircraft, route and hours against your existing flights." },
+      { title: "Confirm the count", body: "Skip flights you already logged. Keep both if you flew twice." },
     ],
+    bulletsTitle: "What’s included in the free logbook",
+    docs: ["/docs/scheduling/personal-flight-log-and-foreflight-export"],
     faqs: [
       {
-        q: "Do I have to belong to a flight school to use the logbook?",
-        a: "No. Pick 'I'm tracking my personal flight log' during sign-up to log flights, import ForeFlight, LogTen Pro, Garmin Pilot, or MyFlightbook files, run the DPE pre-checkride audit, view your career route map, and log flights through ChatGPT, Claude, or Gemini over MCP without joining an organization. If you join an AerScheduler school later, your logbook merges automatically.",
+        q: "Is the pilot logbook really free?",
+        a: "Yes. A personal logbook costs $0, including flight entries, imports, exports and instructor signature requests. You don’t need a school, a credit card or a paid AerScheduler subscription. Organizations pay separately for scheduling and operations.",
       },
       {
-        q: "Can I import my existing ForeFlight, LogTen Pro, Garmin Pilot, or MyFlightbook history?",
-        a: "Yes. Upload or paste a CSV or tab-delimited TSV export and AerScheduler auto-detects ForeFlight (including its Aircraft Table), LogTen Pro, Garmin Pilot, MyFlightbook, or generic spreadsheets, previews every row, and skips duplicates automatically using a SHA-256 fingerprint.",
+        q: "Can I move my flights from ForeFlight, Garmin Pilot, LogTen Pro or MyFlightbook?",
+        a: "Yes. Import a CSV or tab-separated export from any of those four logbooks. You can also use a spreadsheet with a date, aircraft and flight time. Files can contain up to 5,000 flights and up to 5 MB. Check your totals against the original before retiring your old logbook.",
       },
       {
-        q: "How do digital CFI signatures work if my instructor is not on AerScheduler?",
-        a: "For instructors at your AerScheduler school, tap Request CFI signature and they sign with their certificate number and PIN. For independent CFIs outside AerScheduler, tap Share external CFI link to generate a single-use 7-day URL they can open on their phone and sign in 15 seconds with no account required. Any edit to flight hours automatically invalidates the link.",
+        q: "Does AerScheduler sync with ForeFlight?",
+        a: "You can import a ForeFlight logbook and export flights to a ForeFlight CSV. Transfers use files you choose, so changes in one app don’t automatically appear in the other. Keep your original file and check aircraft details, approaches and signatures after a transfer.",
       },
       {
-        q: "Can I still export back to ForeFlight or MyFlightbook?",
-        a: "Yes. Download a complete 56-column ForeFlight Logbook Import CSV or 21-column MyFlightbook CSV any time from the web console or the iOS and Android apps.",
+        q: "What if my school already logged a flight?",
+        a: "Flights from AerScheduler schools appear after close-out. When a file row looks like a flight in your logbook, you decide whether to skip it or keep both. Your original entry stays unchanged.",
+      },
+      {
+        q: "Can I track currency in more than one aircraft class?",
+        a: "Yes. Day and night passenger estimates are separate for each recorded class. Check the underlying flights, aircraft qualifications and applicable requirements before flying.",
       },
     ],
-    ctaTitle: "Start your digital pilot logbook",
-    ctaBody: "Synced with your school flights, or standalone on web, iOS, and Android.",
+    ctaTitle: "Start your free pilot logbook",
+    ctaBody: "Add a flight today. You can bring over your earlier entries whenever you’re ready.",
   },
 };

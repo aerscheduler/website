@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/json-ld";
+import { softwareApplicationJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -115,6 +117,7 @@ export default function HomePage() {
 
   return (
     <div className={`${PAGE_BG} text-[#141413]`}>
+      <JsonLd data={softwareApplicationJsonLd()} />
       <script dangerouslySetInnerHTML={{ __html: AUDIENCE_SCRIPT }} />
       {/* Warm Editorial Minimalist Hero: alabaster ground, optical serif headline,
           obsidian CTA, and framed 35mm ramp photography. */}

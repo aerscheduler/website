@@ -58,6 +58,7 @@ export type CampaignSource =
   | "clubs"
   | "scheduling"
   | "training"
+  | "logbook"
   | "reports"
   /** Maintenance shops (work orders, customer aircraft): opens on the shop's own setup. */
   | "shop";

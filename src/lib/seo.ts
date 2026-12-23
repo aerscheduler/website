@@ -14,6 +14,7 @@ import {
 export const PRIMARY_NAV = [
   { name: "Features", href: "/features" },
   { name: "Pricing", href: "/pricing" },
+  { name: "Free pilot logbook", href: "/features/logbook" },
   { name: "App", href: "/app" },
   { name: "Integrations", href: "/integrations" },
   { name: "Resources", href: "/resources" },
@@ -59,6 +60,23 @@ export function websiteJsonLd() {
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
+export function pilotLogbookJsonLd(description: string, signup: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": absoluteUrl("/features/logbook#app"),
+    name: "AerScheduler Pilot Logbook",
+    url: absoluteUrl("/features/logbook"),
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Web, iOS, Android",
+    description,
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: signup },
+    downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
 }

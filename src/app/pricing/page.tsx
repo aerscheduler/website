@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PricingBand, ShortQuote, TESTIMONIALS } from "@/components/landing/home-blocks";
 import { PriceCard } from "@/components/landing/price-quote";
 import { Reveal, RevealGroup } from "@/components/reveal";
-import { faqJsonLd, PRICING_FAQS } from "@/lib/seo";
+import { faqJsonLd, PRICING_FAQS, softwareApplicationJsonLd } from "@/lib/seo";
 import {
   BOOK_DEMO_PATH,
   DEMO_URL,
@@ -149,6 +149,7 @@ export default function PricingPage() {
     <div className="bg-[#faf9f6] text-[#141413]">
       <JsonLd data={faqJsonLd(PRICING_FAQS)} />
 
+      <JsonLd data={softwareApplicationJsonLd()} />
       {/* Hero: warm alabaster editorial split, claim on the left and live price on the right. */}
       <section className="border-b border-black/[0.06] bg-[#f6f4ef]">
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
@@ -168,6 +169,9 @@ export default function PricingPage() {
                 Every module is in the plan. Simulators and classrooms are free,
                 there is no setup fee and no contract, and a {TRIAL_DAYS}-day
                 free trial starts today.
+              </p>
+              <p className="mt-4 text-base">
+                Flying on your own? <Link className="text-primary underline" href="/features/logbook">The personal pilot logbook is free.</Link>
               </p>
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3">
                 <Button href={SIGNUP_URL} size="lg">

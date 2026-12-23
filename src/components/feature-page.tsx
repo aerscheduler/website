@@ -35,6 +35,7 @@ import {
 import { FEATURE_LANDING } from "@/lib/feature-landing";
 import { moduleOf, moduleFeatures, isModuleHub, DEFAULT_PHOTO } from "@/lib/modules";
 import { allArticles } from "@/lib/docs";
+import { pilotLogbookJsonLd } from "@/lib/seo";
 import { RESOURCE_LINKS } from "@/lib/resources";
 import { faqJsonLd } from "@/lib/seo";
 import {
@@ -65,7 +66,7 @@ const FEATURE_SOURCE: Partial<Record<FeatureSlug, CampaignSource>> = {
   integrations: "quickbooks",
   training: "training",
   instruction: "training",
-  logbook: "training",
+  logbook: "logbook",
 };
 
 /**
@@ -123,12 +124,14 @@ export function FeaturePage({ feature }: { feature: Feature }) {
   });
   const explore = [...siblingSlugs, ...alsoSlugs].slice(0, 4).map((slug) => FEATURES[slug]);
 
+  const logbook = feature.slug === "logbook";
   const cta = signupUrl(FEATURE_SOURCE[feature.slug]);
   const faqs = landing?.faqs ?? [];
   const quote = TESTIMONIALS[0];
 
   return (
     <div className="bg-[#faf9f6] text-[#141413]">
+      {logbook && <JsonLd data={pilotLogbookJsonLd(feature.summary, cta)} />}
       {/* FAQPage only. `Breadcrumbs` emits its own BreadcrumbList, and adding
           one here would ship the page two of them. */}
       {faqs.length > 0 && <JsonLd data={faqJsonLd(faqs)} />}
@@ -165,17 +168,18 @@ export function FeaturePage({ feature }: { feature: Feature }) {
               </p>
               <div className="animate-fade-up-delay-3 mt-8 flex flex-wrap items-center gap-3">
                 <Button href={cta} size="lg">
-                  Start free trial
+                  {logbook ? "Start my free logbook" : "Start free trial"}
                   <ChevronRight className="size-4 opacity-80" />
                 </Button>
-                <Button href={DEMO_URL} variant="secondary" size="lg">
-                  <PlayCircle className="size-4 opacity-80" />
-                  Try the live demo
+                <Button href={logbook ? "/docs/scheduling/personal-flight-log-and-foreflight-export" : DEMO_URL} variant="secondary" size="lg">
+                  {!logbook && <PlayCircle className="size-4 opacity-80" />}
+                  {logbook ? "How to import flights" : "Try the live demo"}
                 </Button>
               </div>
               <p className="animate-fade-up-delay-3 mt-4 text-sm text-black/45">
-                ${PRICE_PER_AIRCRAFT}/aircraft/mo · {TRIAL_DAYS}-day free trial · No credit card · No
-                sales call
+                {logbook
+                  ? "Free for individual pilots · No school or credit card required"
+                  : `$${PRICE_PER_AIRCRAFT}/aircraft/mo · ${TRIAL_DAYS}-day free trial · No credit card · No sales call`}
               </p>
             </div>
             <div className="animate-fade-up-delay-3 flex min-w-0 justify-center">
@@ -214,7 +218,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
                 </dl>
               </div>
             </Reveal>
-            {quote && <ShortQuote t={quote} />}
+            {!logbook && quote && <ShortQuote t={quote} />}
           </div>
         </section>
       )}
@@ -370,12 +374,12 @@ export function FeaturePage({ feature }: { feature: Feature }) {
             <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-black/55">{landing.ctaBody}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button href={cta} size="lg">
-                Start free trial
+                {logbook ? "Start my free logbook" : "Start free trial"}
                 <ChevronRight className="size-4 opacity-80" />
               </Button>
-              <Button href={DEMO_URL} variant="secondary" size="lg">
-                <PlayCircle className="size-4 opacity-80" />
-                Try the live demo
+              <Button href={logbook ? "/docs/scheduling/personal-flight-log-and-foreflight-export" : DEMO_URL} variant="secondary" size="lg">
+                {!logbook && <PlayCircle className="size-4 opacity-80" />}
+                {logbook ? "How to import flights" : "Try the live demo"}
               </Button>
             </div>
           </Reveal>
@@ -424,7 +428,7 @@ export function FeaturePage({ feature }: { feature: Feature }) {
         </section>
       )}
 
-      <PricingBand headingId="feature-pricing-heading" />
+      {!logbook && <PricingBand headingId="feature-pricing-heading" />}
     </div>
   );
 }

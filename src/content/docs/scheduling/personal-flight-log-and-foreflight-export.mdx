@@ -1,8 +1,12 @@
 <Summary>
-Maintain your complete career pilot logbook in AerScheduler: school flights sync automatically from close-out, personal flights calculate great-circle NM distance and 50 NM cross-country eligibility as you type, imports work from ForeFlight, LogTen Pro, Garmin Pilot, and MyFlightbook, and live 14 CFR §61.57 currency, IACRA Form 8710-1 totals, an automated DPE pre-checkride audit, a career route map, and both in-school and single-use external CFI signatures all stay up to date. Works with or without a flight school membership.
+Keep a free personal pilot logbook on the web, iOS or Android. Flights from AerScheduler schools appear after close-out. You can also enter flights yourself, import earlier flights, review possible matches and export your history.
 </Summary>
 
 <Roles>Personal Pilots, Students, Renters, Instructors, Owners, Admins, Dispatchers, Technicians</Roles>
+
+## Start a free pilot logbook
+
+[Create a free personal logbook](https://app.aerscheduler.com/signup?src=logbook) and verify your email if prompted. No school membership or credit card is required. If you use the general signup page, choose **I'm tracking my personal flight log**. Already have an account? Sign in with that account to keep all your flights together.
 
 ## Where to find your flight log
 
@@ -10,6 +14,14 @@ Maintain your complete career pilot logbook in AerScheduler: school flights sync
 - **iOS and Android app:** Tap **Flight Log** on Home, or choose **I'm tracking my personal flight log** during sign-up if you are not affiliated with a flight school.
 
 Your flight log belongs to your personal pilot account, not to one school. If you fly at multiple AerScheduler schools, change schools, or fly your own aircraft, every flight stays together in one career logbook. When you belong to an organization, you can switch between **All career** and **This school** at the top of the page.
+
+## Review a flight after close-out
+
+Open **My hours** on Home or open the flight log. **Review flight** opens the latest automatic aircraft entry at your active school from the past 14 days that you have not saved yet. Check the tail, route and time, add your landings and remarks, then save. Older entries stay in the logbook.
+
+- **Needs CFI signature** marks unsigned dual instruction. Open the entry and choose **Request CFI signature** to save your details and put the entry in the school queue. For a saved school flight or manual entry at your current school, you can also request directly from the shortcut. **Signature pending** means the request is already in the queue.
+- On Home, select an upcoming currency date to review the Currency tab. These estimates use your logged activity, including earlier flights you import. Check the underlying entries, aircraft category and class before relying on the dates. School requirements are tracked separately.
+- **PIC** and **Solo** can overlap. A 1.2-hour solo flight logged as PIC can appear in both columns and still contribute just 1.2 hours to flight time. Ground and simulator sessions have separate totals.
 
 ## Automatic school sync and manual flights
 
@@ -41,13 +53,18 @@ When you enter a departure airport (**From**) and destination airport (**To**) o
 
 <Steps>
   <Step n="1" title="Open Import CSV">
-    On the web console, click **Import CSV** on your Flight Log. On iOS or Android, tap the share button in the top-right corner and choose **Import CSV / TSV**.
+    Choose **Import history** from My hours or Flight Log for your first import. For later imports on the web console, click **Import CSV** on your Flight Log. On iOS or Android, tap the share button in the top-right corner and choose **Import CSV / TSV**.
   </Step>
   <Step n="2" title="Select or paste your file">
-    Choose a ForeFlight Logbook export, a Coradine LogTen Pro export (CSV or tab-delimited TSV), a Garmin Pilot CSV, a MyFlightbook CSV, or a generic spreadsheet export (up to 5 MB). AerScheduler auto-detects the format, resolves ForeFlight's Aircraft Table, and converts both decimal (`1.4`) and `HH:MM` (`1:24`) durations.
+    Choose a ForeFlight Logbook export, a Coradine LogTen Pro export (CSV or tab-delimited TSV), a Garmin Pilot CSV, a MyFlightbook CSV, or a generic spreadsheet export (up to 5 MB and 5,000 flights per file). AerScheduler auto-detects the format, resolves ForeFlight's Aircraft Table, and converts both decimal (`1.4`) and `HH:MM` (`1:24`) durations.
   </Step>
-  <Step n="3" title="Review the dry-run preview and import">
-    AerScheduler checks every row against a SHA-256 fingerprint before writing anything, showing how many new flights will be added and how many duplicates will be skipped. Re-importing an updated export later never creates duplicates.
+  <Step n="3" title="Review possible matches">
+    AerScheduler skips matching rows from a previous import. If you flew the same aircraft on the same date, compare the file row with the flight already in your logbook. If a tail number is missing, a matching date, route and duration can also trigger review.
+
+    Choose **Same flight · Skip row** to leave the existing flight unchanged. Choose **Different flight · Import both** if you flew twice that day. Use **Previous match** to change a choice. Neither option changes a signed entry.
+  </Step>
+  <Step n="4" title="Check the total and import">
+    Check the number of flights to add before you confirm. Correct unreadable rows, invalid hours or future dates in the file. If the file or your matches change, preview again. Check for flights with different dates or tail numbers that the preview may have missed.
   </Step>
 </Steps>
 
@@ -68,12 +85,12 @@ Open the **DPE Audit** tab on web (or the **DPE Pre-Checkride Audit** section in
 
 Click **Review entry** on any finding (or tap the row on mobile) to jump directly into that flight and fix it.
 
-## Live FAA currency (14 CFR §61.57 and §61.56)
+## Currency estimates (14 CFR §61.57 and §61.56)
 
-Switch to the **FAA Currency** tab (or **Currency** segment on mobile) to see live status calculated directly from your logged flights:
+Switch to the **FAA Currency** tab (or **Currency** segment on mobile) to see estimates from your logged flights. Each aircraft class has separate day and night estimates. For example, a landing in a multi-engine airplane does not increase your single-engine count. Each estimate shows the lower of the logged takeoff and full-stop landing counts for that class in the last 90 days. Home shows the class next to upcoming dates. Entries without a recognized class stay in your hours total. Check entries marked **Other** and select the correct aircraft class to include them in passenger estimates. The logbook cannot verify every condition, including aircraft type, who manipulated the controls, instrument tracking tasks or device approval. Check the underlying entries and requirements before flying.
 
-- **Day VFR Passenger (14 CFR §61.57(a)):** 3 takeoffs and landings in the preceding 90 days, with exact expiration date.
-- **Night VFR Passenger (14 CFR §61.57(b)):** 3 full-stop night takeoffs and landings in the preceding 90 days.
+- **Day VFR Passenger (14 CFR §61.57(a)):** The estimate uses three takeoffs and three logged full stops in the preceding 90 days. It can undercount qualifying daytime landings when you log touch-and-goes.
+- **Night VFR Passenger (14 CFR §61.57(b)):** 3 night takeoffs and 3 full-stop night landings in the preceding 90 days.
 - **IFR Currency (14 CFR §61.57(c) & (d)):** 6 instrument approaches plus holding within 6 calendar months (or an IPC), including automatic tracking of the 6-month grace period.
 - **Flight Review (14 CFR §61.56):** 24 calendar months from your latest Flight Review or practical test.
 
@@ -98,6 +115,8 @@ On the web console, click **Print checkride binder** to generate a print-ready P
 3. As soon as your instructor submits the signature, the link is permanently consumed and the entry locks just like an in-school signature. If you edit flight hours or training fields before your instructor signs, the link is automatically invalidated so an instructor never signs altered numbers.
 
 ## Export to ForeFlight or MyFlightbook
+
+The shortcut on a reservation exports your full logbook. The CSV contains flight rows without a separate aircraft table. Keep your original log and verify aircraft details and signatures. Before importing into ForeFlight, remove rows you already have there, including flights captured automatically. Check aircraft details and any flight with more than six approaches. Importing the same flight twice can create duplicates.
 
 Open **Export** on the web console (or tap the share button on iOS/Android) to download:
 
